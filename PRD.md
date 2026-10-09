@@ -1,189 +1,376 @@
-# Wortfluss — Product Requirements
+# Wortfluss — PRD
 
-## 1. What this is
+**Owner:** Chinmay Ramesh Kashyap · **Status:** Draft · **Last updated:** 9 October 2026
 
-Wortfluss is a German vocabulary practice app built around one idea: learn
-a word by using it, immediately, in a real sentence — not by memorizing
-it as an isolated flashcard, and not by sitting through grammar
-explanations first. It's a practice platform, not a grammar class.
+---
 
-## 2. Why this exists
+## 1. Background
 
-Two honest reasons, both real:
+Wortfluss began as a personal tool. The author is an adult beginner learning
+German while studying at Hochschule Worms, working through the Klett
+*Netzwerk neu* A1/A2 course. The coursebook supplies the vocabulary; nothing
+supplies effective practice of it.
 
-- **Personal.** It's being built by someone actively learning German
-  through the Netzwerk neu course, as the tool they wished existed
-  alongside it — one that drills the actual textbook vocabulary the way
-  a person really encounters it in conversation, not as a bare word list.
-- **Portfolio.** It's also a case study in product management: scoping
-  decisions, user-facing tradeoffs, writing specs, and shipping
-  disciplined, tested increments — meant to hold up as a work sample.
+Existing vocabulary apps optimise for *recognition* — see a card, recall a
+translation. That produces a learner who can pass a flashcard review and
+still freeze mid-sentence, because the thing being drilled (word ↔
+translation) is not the thing being needed (producing the right form, in a
+sentence, under time pressure).
 
-*(Assumption flagged: the person building this confirmed both purposes
-matter, but hasn't specified whether one should be emphasized over the
-other. Written here as equally real.)*
+The underlying principle the product is built on is the **generation
+effect**: material a learner produces themselves is retained substantially
+better than material they merely review. Every design decision below follows
+from that.
 
-## 3. Who it's for
+The project doubles as a product-management portfolio case study — spec
+writing, scoping, user-facing trade-offs, and shipping tested increments.
+Both purposes are real; neither is decoration for the other.
 
-**Right now:** the builder, testing it themselves as content and features
-are added.
+## 2. Problem statement
 
-**The design target:** an absolute beginner to German — someone who
-might not touch this again tomorrow, might use it once and never come
-back, or might use it daily for months. There is no login and nothing is
-saved between sessions, on purpose (see §7) — every session has to stand
-on its own and make sense to whoever opens it, with zero prior context
-assumed beyond what that single session teaches them.
+> I am an adult beginner learning German from a structured course. I am
+> trying to retain coursebook vocabulary well enough to *produce* it in
+> conversation. But I forget words almost as fast as I meet them, because
+> flashcard tools drill words stripped of the sentence and the grammatical
+> form I would actually need — which means I can recognise a word on a card
+> and still be unable to say it.
 
-## 4. Core learning philosophy
+**Evidence:**
 
-These principles shape every decision below. Each was arrived at through
-actual use and, in a few cases, a mistake that had to be corrected:
+- Generation-effect research: self-produced material is retained
+  significantly better than reviewed material.
+- German verbs are the sharpest case. The dictionary form (*sprechen*) is
+  almost never the form used in speech (*ich spreche*, *du sprichst*). An app
+  that teaches the infinitive teaches a form the learner will rarely utter.
+- Direct observation from this build: an early version introduced 8 of 9
+  verbs infinitive-first. It was rebuilt, and the rule "never introduce a
+  bare infinitive" became non-negotiable.
+- Direct observation, session design: when sentence templates repeated
+  (`Das ist die ___` used by 7 different words), the session stopped
+  teaching and became pattern-matching — the learner fills the slot without
+  reading the sentence.
 
-- **Verbs are taught in use, never as a bare dictionary form.** The first
-  time a learner sees a verb, it's already doing something in a real
-  sentence, with the form they'll actually need highlighted. The
-  dictionary form (infinitive) is there too, but as a small reference
-  underneath — not the headline. (This was shipped backwards once, for
-  8 of 9 verbs, and had to be rebuilt.)
-- **No rule before an example.** Grammar is never explained up front.
-  The learner meets a form, tries to use it, and gets corrected if wrong.
-  Trial and error is the mechanism, not a fallback.
-- **The hardest thing you can be asked to do should only be asked of you
-  once you've had a real chance to warm up.** Free/harder production
-  doesn't happen on word one of a session — it unlocks once a handful of
-  foundational words have already come up.
-- **Getting it wrong should feel safe, not punished.** Answer-checking
-  forgives case, extra whitespace, and the ß/ss spelling variation.
-  Wrong answers get a correction the learner can actually read (nothing
-  disappears before they've had time to look at it) rather than a bare
-  "incorrect."
-- **A lesson is a genuine mix**, not one word type repeated ten times in
-  a row — nouns, verbs, adjectives, and phrases are shuffled together
-  within a session, which forces real recall instead of pattern-matching
-  the category.
+## 3. Goals
 
-## 5. The lesson flow
-
-Every word goes through the same four stages, regardless of type:
-
-1. **Learn.** The word (or, for verbs, a full sentence using it) plus its
-   English meaning. No task yet — just exposure. Advances only on an
-   explicit "Got it" click.
-2. **Guided.** The same sentence, now with the target word blanked out,
-   and the English translation shown alongside as a memory aid. A
-   "Need a hint?" link is available, in two tiers: the first tap reveals
-   the target word's spelling, the second reveals the whole German
-   sentence. The word alone was the *only* tier once, but real use
-   showed that's the one thing a learner is least likely to be stuck
-   on — the English prompt already gives it away. What they're usually
-   stuck on is one of the *other* words in the sentence, which only the
-   second tier actually helps with. Hidden by default, one tap at a
-   time, so it still doesn't give the exercise away outright.
-3. **Translate.** Given only the English meaning, the learner writes the
-   whole German sentence themselves, unaided. The same two-tier hint is
-   available here too.
-4. **Recognize.** Three complete German sentences are shown; the learner
-   picks the one that's actually correct. This replaced an earlier
-   design where the learner had to compose an entirely new sentence
-   from scratch — real use showed that was too big a leap at this stage
-   for both the composing itself and for being asked to invent a
-   *different* sentence than the one just practiced. Multiple choice
-   keeps the reinforcement without demanding original writing this
-   early.
-
-At every stage, checking an answer never silently moves the learner
-forward — right or wrong, a "Next" button appears and waits for them to
-click it.
-
-## 6. Word types
-
-Six types are supported, because the real textbook vocabulary doesn't
-fit a single "word + translation" shape:
-
-| Type | What it is | How it's tested |
+| # | Goal | Measure |
 |---|---|---|
-| noun | A German noun with its article | Fill in the noun (and implicitly, recall the right article) in a real sentence |
-| verb | A regular or irregular verb | Fill in the correct conjugated form in a real sentence |
-| separable verb | A verb whose prefix detaches and moves to the end of the clause (e.g. *zuordnen* → "Ich ordne ... zu") | Two blanks in one sentence: the conjugated stem and the stranded prefix |
-| combo | A verb and a noun taught together in one sentence (e.g. *fahren* + *der Zug*) | Two blanks, one per word, since two vocabulary items are being introduced at once |
-| adjective | A descriptive word, kept in predicate position (e.g. "Der Kaffee ist ___") to avoid case-agreement complexity | Fill in the adjective |
-| phrase | A fixed expression with no meaningful blank to make (e.g. "guten Tag") | Practiced and recalled as a whole unit, not forced into a fill-in-the-blank shape |
+| G1 | Every word is introduced in use, never in isolation | 100% of entries carry a full example sentence; 0 bare-infinitive introductions |
+| G2 | A learner can complete any session without being blocked by untaught vocabulary | 100% of invented example sentences use only already-taught words plus an agreed function-word whitelist |
+| G3 | Sessions feel varied, not templated | No sentence skeleton used by more than 2 words bank-wide; no near-identical word cluster appearing more than twice per session |
+| G4 | Meaningful coverage of the source course | 60–80% of beginner-eligible A1+A2 glossary entries built into the app |
+| G5 | Nothing ships unverified | 100% of logic changes covered by tests run against the live file before merge |
 
-## 7. Session mechanics
+## 4. Non-goals
 
-- A learner picks a word count (10, 25, or 50) and starts. Within that,
-  words are drawn **randomly** from the whole bank each time, not in a
-  fixed order — confirmed as the right call precisely because there's no
-  login and no saved progress: every session is a fresh, independent
-  draw for whoever happens to be using it.
-- Randomness has two guardrails, not one. First: enough foundational
-  vocabulary is always included so the hardest stage (§5, stage 4) never
-  becomes unreachable in a given session. Unguarded randomness was
-  tested and found to break this roughly two-thirds of the time on a
-  10-word session — this isn't a hypothetical concern, it was measured.
-  Second: each session targets a fixed mix of word types (nouns, verbs,
-  adjectives, phrases) rather than letting the draw land wherever it
-  lands — a 10-word session that happened to draw nine phrases and one
-  verb would still "work" mechanically but wouldn't feel like a real
-  mixed lesson (§4's "genuine mix" principle). See `ARCHITECTURE.md` §4
-  for the exact target counts per size.
-- **No accounts, no login, no saved progress**, on purpose. This is a
-  deliberate current scope decision (§9), not an oversight.
+| Excluded | Why |
+|---|---|
+| User accounts / login | Nothing worth protecting exists yet. Sessions are anonymous by design. |
+| Saved progress, streaks, spaced repetition | Requires identity. Deferred until there are real returning users. |
+| Backend or database | A static file serves every current requirement at zero running cost. |
+| Grammar explanations or reference material | Directly contradicts the "practice before rule" principle. |
+| Languages other than German | No second source corpus, no demand. |
+| Native mobile app | The web page is responsive; a wrapper adds distribution cost for no capability. |
+| Live LLM question generation at runtime | Rejected deliberately — see §13, D3. |
 
-## 8. Content and scope
+## 5. Hypothesis
 
-Real vocabulary is sourced from the official Klett "Netzwerk neu" course
-glossaries — A1 and A2 provided, combined roughly 5,300 entries. The
-glossary's own license permits reproduction for personal teaching use,
-which covers this project. B1/B2 will be added if and when those
-glossaries are provided.
+If we introduce each word inside a sentence the learner must **complete
+themselves**, escalating from recognition to recall across four stages,
+then learners will produce correct inflected forms unprompted more often
+than with isolated word-translation drilling, leading to measurably higher
+retention of coursebook vocabulary.
 
-**Current coverage:** 175 words — a hand-built 25-word starter set used
-to prototype the mechanics before real content existed, plus 150 real
-entries from A1 Kapitel 1 in full (sections 1a through "kurz und klar").
-**Target: 500–800 words**, drawing from A1 and A2 mixed together — both
-map to the Beginner tier, and book order is bookkeeping, not curriculum,
-so extraction no longer proceeds strictly chapter-by-chapter. Built in
-chunks of roughly 100 words, each tested and shipped independently.
-Entries that need grammar the app can't teach at the Beginner level yet
-(reflexive verbs, case-governed verbs, subordinating conjunctions,
-comparatives/superlatives) are deferred to `DEFERRED-INTERMEDIATE.md`
-with a reason, not silently dropped — 3 so far.
+**Currently untested.** No usage instrumentation exists (§14).
 
-Beginner-level content stays to nominative case, present tense, and
-simple sentence structure. More complex grammar (other cases, more
-elaborate structure) is reserved for an eventual Intermediate tier,
-specifically because choosing "Intermediate" would itself be the
-learner's signal that they're ready for it.
+## 6. Users & scenarios
 
-## 9. Explicitly out of scope, for now
+**Primary user — the self-directed adult beginner.** Following a structured
+course (or none), wants practice rather than instruction. Low tolerance for
+setup friction. May never return; the product must assume every session is
+someone's first.
 
-Each of these was considered and deliberately deferred, not overlooked:
+**Secondary — the author**, as both daily user and developer, which keeps
+the feedback loop short but introduces a review-capacity risk (§12, R1).
 
-- User accounts, login, or any form of identity
-- Saved progress or session history
-- A backend or database (current state: a single static HTML file)
-- Support for languages other than German
-- Grammar explanations or reference material
-- A dedicated mobile app
+**Secondary — a reviewer of the portfolio** (hiring manager, interviewer)
+reading the repo and docs as a work sample.
 
-The rule for revisiting any of these: build the heavier thing only once
-the need it would serve is real and has actually shown up, not in
-anticipation of it.
+**Scenario 1 — ten minutes before class.** Opens the page, picks 10 words,
+works through them. No login, no setup, no progress to lose. Wants to arrive
+having touched today's vocabulary.
 
-## 10. Open questions / near-term considerations
+**Scenario 2 — stuck mid-sentence.** Is asked to write *"Frau Weber
+translates Italian."* and knows *Italienisch* but not *übersetzt*. Needs an
+escape that teaches rather than one that simply marks them wrong.
 
-- The three session-size options (10/25/50) were fine at 55 words; at
-  175 and heading toward 500–800, a 50-word cap means most content is
-  rarely seen through pure random draws alone. This is exactly what
-  Phase 2's planned curated batch system (pre-built, named word lists
-  per size, validated for composition/glue/variety) is meant to address —
-  not yet built; holding on it until Phase 1's content is reviewed.
-- The multiple-choice "wrong answer" options are generated automatically
-  (see `ARCHITECTURE.md` for how) rather than hand-written per word —
-  worth periodically spot-checking that they stay genuinely plausible as
-  more word types and sentence shapes get added.
-- No error-tracking or usage data exists yet. If real users beyond the
-  builder start using this, that's a reasonable trigger to reconsider
-  §9's "no accounts" stance — not before.
+**Scenario 3 — returning next day.** Opens it again and gets a session that
+feels different from yesterday's, despite the product remembering nothing
+about them.
+
+## 7. Requirements
+
+| ID | User story | Priority | Acceptance criteria |
+|---|---|---|---|
+| R1 | As a learner, I meet each verb in a real sentence with the conjugated form highlighted, so I learn the form I'll actually use | Must | Stage 1 for any verb-type word renders a full sentence with the used form highlighted; infinitive shown small and secondary. 0 exceptions in the bank. |
+| R2 | As a learner, I practise before being told any rule | Must | No grammar explanation renders before a learner has attempted the form. |
+| R3 | As a learner, I'm not marked wrong for spelling I can't easily type | Must | Answer check is case-insensitive, whitespace-tolerant, and treats `ß` and `ss` as equivalent. Lenient on spelling only — never on the word or form being tested. |
+| R4 | As a learner, I get time to read a correction before the screen moves | Must | No stage auto-advances. Every stage waits for an explicit Next, on both correct and incorrect answers. |
+| R5 | As a learner, I can get unstuck without abandoning the session | Must | Two-tier hint: first reveals the target word, second reveals the full sentence. Hidden until requested. |
+| R6 | As a learner, I'm never asked to produce a word the app hasn't taught me | Must | Every invented example sentence uses only already-taught vocabulary plus the agreed function-word whitelist. Publisher-authored sentences from the glossary are exempt and preferred. |
+| R7 | As a learner, the hardest stage only arrives once I've warmed up | Must | Stage 4 unlocks only after the session has presented ≥3 foundational ("glue") words. Never available on word one. |
+| R8 | As a learner, each session feels different from the last | Must | Curated batches selected at random at session start; no batch may duplicate another's word list beyond an agreed overlap threshold. |
+| R9 | As a learner, a session mixes word types rather than repeating one | Must | Each batch passes type-composition validation for its size (§8). |
+| R10 | As a learner, I don't get three near-identical words in one session | Must | Words carry a `family` tag; no more than 2 from the same family per batch. |
+| R11 | As a learner, I see a summary at the end with full conjugation tables | Should | Summary lists every word met; verbs show infinitive prominently with all six present-tense forms below. |
+| R12 | As a learner, I can practise typing German characters separately | Should | Typing Practice mode available from home; no gating, no login, tests motor memory for umlauts/ß and noun capitalisation. |
+| R13 | As a learner on a phone, the app is usable | Should | Layout responsive at phone width; no horizontal scroll. |
+| R14 | As the author, I can add vocabulary without breaking existing content | Must | Full test suite runs against the live file and passes before any merge. |
+| R15 | As a learner, I can choose session length | Could | 10 / 25 / 50 word options at setup. Revisit once the bank exceeds a few hundred words. |
+
+R8–R10 describe the curated batch system's target behavior — not yet
+built (§8 marks it "in progress," on hold pending review of Phase 1's
+content). Random session composition with a glue-word and type-composition
+guarantee is what's actually shipped today; the `family` field R10 depends
+on doesn't exist in the data model yet.
+
+## 8. Scope & phasing
+
+**V1 — shipped.** Single static HTML file, vanilla JS. Four-stage loop,
+six word types (noun, verb, separable verb, combo, adjective, phrase),
+lenient answer checking, two-tier hints, no auto-advance, end-of-session
+summary with conjugation tables, Typing Practice mode, chalkboard theme
+(deep charcoal `#2B2E2E`, chalk cream `#F0EDE4`, soft yellow `#E8C468`,
+Libre Baskerville throughout).
+
+**In progress.** Bulk content expansion across A1 and A2 mixed, targeting
+500–800 words; then the curated batch system replacing random session
+composition.
+
+**Later.** Intermediate tier (accusative/dative, subordinate clauses,
+comparatives) drawing on the deferred-vocabulary list; B1/B2 content if
+those glossaries are provided.
+
+**Explicitly cut from V1:** everything in §4.
+
+**Batch composition targets:**
+
+| | 10 words | 25 words | 50 words |
+|---|---|---|---|
+| nouns | 3 | 8 | 15 |
+| verbs (incl. separable, combo) | 3 | 7 | 14 |
+| adjectives (incl. invariant adverbs) | 3 | 7 | 15 |
+| phrases | 1 | 3 | 6 |
+
+There's no separate "adverb" row: invariant adverbs (*auch*, *ganz*,
+*sehr*, ...) are filed under `type:'adjective'` in the data model (no
+dedicated adverb type exists — see `ARCHITECTURE.md` §2), so their target
+count is merged into the adjective row (2+1, 5+2, 10+5) rather than
+inventing a type the app doesn't have. This is what `SESSION_BLUEPRINT`
+actually implements today for random composition, and what the batch
+validator in §7 (R9) will check against once built.
+
+## 9. Flows & mocks
+
+No Figma. The product is built directly in code; the rendered page is the
+design artifact.
+
+- **Home → Setup → Session → Summary.** Setup takes level and word count,
+  then the session runs the four-stage loop per word, then a summary screen.
+- **Per-word loop:** Learn (exposure, no task) → Guided (fill the blank,
+  English shown, hint available) → Translate (produce the full sentence from
+  English, hint available) → Recognise (pick the correct sentence from
+  three). Stage 4 gated per R7.
+- **Typing Practice** is a separate entry point from Home, outside the
+  session loop entirely.
+
+## 10. Non-functional requirements
+
+**Performance.** Single file, no network calls at runtime beyond a Google
+Fonts stylesheet. Must open and be interactive immediately on a mid-range
+phone.
+
+**Security & privacy.** No personal data is collected, transmitted, or
+stored. No accounts, no cookies, no analytics, no third-party scripts beyond
+the font stylesheet. This is a consequence of §4, and it is a feature.
+
+**Accessibility.** Known gap — not yet audited. Contrast ratios for the
+chalkboard palette, keyboard-only navigation through all four stages, and
+screen-reader labelling of blanks and multiple-choice options are all
+unverified. Tracked in §16.
+
+**Localisation.** Interface is English, target language is German. No
+localisation planned; the English interface is load-bearing for a beginner
+audience.
+
+**Content licensing.** Source glossaries are reproduced under the
+publisher's stated permission for personal teaching use. Any shift toward
+public distribution requires re-examining this.
+
+## 11. Assumptions, dependencies, constraints
+
+**Assumptions**
+- Beginners benefit more from production practice than from recognition drill (§5, untested).
+- Learners tolerate — and prefer — correction over being allowed to coast.
+- A session that saves nothing is acceptable to the target user.
+
+**Dependencies**
+- Klett *Netzwerk neu* A1 and A2 glossary PDFs. B1/B2 not supplied.
+- PyMuPDF for extraction. `pdftotext` is unusable on these files — it
+  silently drops characters on the embedded font (verified: renders
+  *Englisch* as *nglisch*).
+- Google Fonts for Libre Baskerville.
+
+**Constraints**
+- No budget. Anything with a per-use cost is out.
+- Single developer, part-time, alongside a full-time master's programme and
+  a Werkstudent role.
+- **Review capacity is the binding constraint on content quality.** The
+  author is himself at roughly A1–A2, so cannot reliably verify thousands of
+  generated German sentences. This shapes §12 R1 and §13 D3.
+
+## 12. Risks & mitigations
+
+| Risk | L / I | Mitigation |
+|---|---|---|
+| **R1 — Incorrect German is taught confidently.** The product's one unforgivable failure. Scale makes it likelier; limited review capacity makes it harder to catch. | High / Critical | Prefer publisher-authored example sentences from the glossary wherever they exist. Restrict invented sentences to already-taught vocabulary (R6), which shrinks the surface for error. Build in reviewable chunks (~100 words), never one unreviewed bulk pass. Automated consistency checks for conflicting verb forms. |
+| **R2 — Content volume outpaces review.** 60–80% coverage means thousands of entries; quality erodes silently. | High / High | Chunked delivery with tests per chunk. Treat coverage as a long-term target, not a sprint. Accept lower coverage over unreviewed content. |
+| **R3 — Batches become stale or thin.** Curated batches need a large bank; built too early they overlap heavily and feel identical. | Medium / Medium | Gate batch-building on vocabulary volume. Measure and report inter-batch overlap rather than padding to a target count. |
+| **R4 — Single-file architecture hits a ceiling.** Thousands of word entries embedded in one HTML file affects load and editability. | Medium / Medium | Monitor file size. Splitting data from app code is the first step, well before a backend is needed. |
+| **R5 — Key-person dependency.** One developer, one reviewer, one user. | High / Medium | Documentation (`CLAUDE.md`, `PRD.md`, `ARCHITECTURE.md`) kept current so any session — human or agent — can resume cold. Git history as the durable record. |
+| **R6 — Content licensing shifts under public distribution.** Current permission covers personal teaching use. | Low / High | Re-examine before any public launch or monetisation. |
+
+## 13. Decisions & trade-offs
+
+**D1 — Stage 4: free production → multiple choice.**
+Originally the learner composed an original sentence using the target word.
+Real use showed this failed twice over: composing from scratch was too
+large a leap this early, and asking for a *different* sentence than the one
+just practised was disorienting. Chose multiple choice (three complete
+sentences, pick the correct one). Trade-off: loses genuine production
+practice, which was the product's founding principle. Accepted because an
+exercise learners skip teaches nothing. Revisit when learners are further
+along.
+
+**D2 — Session composition: fixed order → random → curated batches.**
+Fixed slicing meant the tail of the bank was unreachable. Pure randomness
+was measured and rejected — across 300 simulated 10-word sessions, roughly
+two-thirds failed to include enough foundational vocabulary to unlock Stage
+4 at all. Settled on guaranteed-glue randomisation, now moving to curated
+batches for editorial control over variety. Trade-off: batches cost
+authoring effort and need a large bank; a cheaper alternative (family tags
+plus per-session caps) was considered and set aside in favour of curation
+quality.
+
+**D3 — Content: pre-authored, not generated live.**
+A runtime LLM call per question was considered and rejected on four counts:
+an incorrect conjugation teaches wrong German with no safety net; per-session
+cost against a zero-cost product; it would force a backend, contradicting
+§4; and generated content cannot be regression-tested. Chose one-time
+authoring with human review. Trade-off: slower content growth, hard ceiling
+on coverage.
+
+**D4 — Verbs introduced in context, never as infinitives.**
+Shipped backwards once (8 of 9 verbs) and rebuilt. The infinitive remains
+visible as a secondary reference and appears prominently in the end-of-
+session summary with the full conjugation table — the reference material
+arrives *after* use, not before.
+
+**D5 — `ß` and `ss` treated as equivalent in answer checking.**
+Not every learner has easy access to `ß`. Trade-off: a learner never gets
+corrected on that specific spelling. Judged acceptable — it penalises
+keyboard access, not German knowledge.
+
+**D6 — Nothing auto-advances.**
+Previously the app moved on ~700ms after an answer. A learner who got
+something wrong lost the correction before reading it. Every stage now waits
+for an explicit Next. Trade-off: one extra click per stage, accepted.
+
+**D7 — A1 and A2 processed mixed, not sequentially.**
+Both map to the Beginner tier, and a wider pool reduces clustering of
+near-identical words (languages, months, weekdays) that caused repetitive
+sessions. A2 entries requiring non-nominative case, reflexives, subordinate
+clauses or comparatives are deferred to the Intermediate tier rather than
+forced into a Beginner shape.
+
+**D8 — Prompts written in plain English, not German.**
+A German prompt risked displaying a conflicting conjugation of a verb taught
+elsewhere (e.g. teaching *ich spreche* then showing *Was sprichst du?*).
+A later audit of the whole bank — extended to example sentences, not just
+prompts, since the same risk applies there too — found 32 real cases
+(12 of them "ist" vs. `sein`'s taught "bin"), fixed at full strictness.
+English prompts make the conflict structurally impossible rather than
+something to police.
+
+## 14. Success metrics
+
+**Nothing is currently instrumented.** There is no analytics, no telemetry,
+and no usage data — a direct consequence of the no-accounts, no-backend
+decision (§4). The metrics below are what *would* be measured, stated here
+so the gap is explicit rather than hidden.
+
+**Primary (proposed).** Retention: proportion of words a learner answers
+correctly at Stage 3 (unaided production) on a later encounter, versus
+first encounter.
+
+**Guardrails (proposed).**
+- Session completion rate — a drop signals a stage became too hard.
+- Hint usage rate at Stage 3 — a spike signals R6 is being violated.
+- Stage 4 reach rate — should be ~100% by design (R7); anything less is a bug.
+
+**Measurable today, without instrumentation:**
+- Bank size and coverage against beginner-eligible A1+A2 entries.
+- Sentence-skeleton reuse (target: no skeleton used by >2 words).
+- Test suite pass rate against the live file.
+- Count of batches whose word lists are genuinely distinct.
+
+Instrumenting the proposed metrics requires revisiting §4. The trigger for
+that is real users beyond the author — not before.
+
+## 15. Launch plan
+
+**Internal (current).** Single user, run locally from the repo. Content
+expansion and the batch system land here first.
+
+**Beta.** Trigger: enough vocabulary that sessions stop repeating
+(~500+ words) and the batch system is in place. Share with a handful of
+fellow learners. Hosting: a static host (GitHub Pages or similar) — no
+backend needed. Watch for the first real evidence of whether §5's
+hypothesis holds.
+
+**GA.** Not scheduled. Would require resolving §10's accessibility gap,
+§12 R6's licensing question, and a decision on §14 instrumentation.
+
+**Comms.** The GitHub repo and this document set are the artifact. A
+write-up of the product decisions in §13 is the portfolio deliverable.
+
+## 16. Open questions
+
+| # | Question | Owner | Due |
+|---|---|---|---|
+| Q1 | How many A2 entries were deferred as Intermediate-only? If the figure is large, the mixed A1/A2 approach (D7) delivers less than expected and needs rethinking. | Author | After content run completes |
+| Q2 | How many genuinely distinct batches does the current bank support at each session size? Measured by inter-batch overlap, not batch count. | Author | After batch system ships |
+| Q3 | Do the 10/25/50 session sizes still make sense at several hundred words? At 50 words from a small bank, the composition blueprint does almost nothing. | Author | At ~300 words |
+| Q4 | Accessibility has never been audited — contrast, keyboard navigation, screen-reader labelling all unverified (§10). | Author | Before beta |
+| Q5 | What is the plan when the single HTML file becomes unwieldy (R4)? Splitting data from code is the likely first move. | Author | At ~1,000 words |
+| Q6 | Should Stage 4 return to free production for advanced learners, given D1 traded away the founding principle? | Author | After Intermediate tier exists |
+| Q7 | Current bank size and coverage percentage. | Author | **Confirmed 9 Oct 2026:** 175 words (25 hand-built starter + 150 real entries, all of A1 Kapitel 1). A precise coverage *percentage* against "beginner-eligible A1+A2 entries" isn't computable yet — that subset isn't itself counted, only the deferred-intermediate list is (3 entries so far in `DEFERRED-INTERMEDIATE.md`). Revisit once more chapters are processed and the beginner-eligible denominator becomes estimable. |
+| Q8 | Stage 4's automatically-generated wrong-answer options aren't hand-authored — worth periodically spot-checking they stay genuinely plausible as more word types and sentence shapes get added. Tracked in `ARCHITECTURE.md` §8 as known technical debt; listed here too since it's a product-quality question, not just an implementation detail. | Author | Ongoing |
+
+---
+
+## Appendix
+
+**Source material.** Klett *Netzwerk neu* A1 and A2 German–English glossaries
+(Ernst Klett Sprachen GmbH, Stuttgart 2020), ~5,300 entries combined.
+Reproduction permitted for personal teaching use. B1/B2 not supplied.
+
+**Extraction note.** PyMuPDF only. `pdftotext` silently drops characters on
+this document's embedded font — verified, not theoretical.
+
+**Related documents.** `CLAUDE.md` (session primer and inviolable rules),
+`ARCHITECTURE.md` (data model, core functions, testing approach),
+`DEFERRED-INTERMEDIATE.md` (A2 vocabulary held back from the Beginner tier).
+
+**Research basis.** Generation effect — self-generated material is retained
+better than reviewed material. This is the single assumption the entire
+product rests on, and it is the thing §14's primary metric would test.
