@@ -13,6 +13,7 @@ Every English word the site shows. **APPROVED** means approved by the owner (in 
 | footer | The word list follows the textbook Netzwerk neu A1 (Klett). Wortfluss is not affiliated with Klett. | APPROVED |
 | chooseTitle | How many new words? | APPROVED |
 | start | Start | APPROVED |
+| loadFailed | The words could not be loaded. Check your connection and reload the page. | DRAFT |
 | meetTitle | New word | APPROVED |
 | fillTitle | Fill the gap | APPROVED |
 | writeTitle | Write the sentence | APPROVED |
@@ -44,6 +45,8 @@ Every English word the site shows. **APPROVED** means approved by the owner (in 
 | separable | Separable verb: | APPROVED |
 | presentTense | Present tense | APPROVED |
 | perfect | Perfect: | APPROVED |
+| noPerfect | No perfect of its own. For the past, use | DRAFT |
+| pastFrom | from | DRAFT |
 | secondTry | Needed a second try | APPROVED |
 | summaryTitle | Words you learned | APPROVED |
 | learnMore | Learn more words | APPROVED |

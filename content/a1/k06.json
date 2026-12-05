@@ -2997,6 +2997,7 @@
         {
           "de": "Ich esse ein Sandwich mit Käse.",
           "en": "I am eating a sandwich with cheese.",
+          "also": ["Ich esse einen Sandwich mit Käse."],
           "tokens": [
             {"text": "Ich", "lemma": "ich", "gloss": "I"},
             {"text": "esse", "lemma": "essen", "gloss": "am eating"},
@@ -4127,7 +4128,7 @@
         },
         {
           "de": "In der Nacht schlafe ich gut.",
-          "en": "I sleep well in the night.",
+          "en": "I sleep well at night.",
           "tokens": [
             {"text": "In", "lemma": "in", "gloss": "in"},
             {"text": "der", "lemma": "der/die/das", "gloss": "the"},

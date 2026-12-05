@@ -53,3 +53,7 @@ Before the review: grammar facts and chapter membership were compared by script 
 ## Second pass: the changed sentences
 
 64 changed sentences (9 with new German): 2 findings, both MINOR, no wrong German. *schmecken* 2: gloss "tastes good" beside "gut", now "tastes". *Arbeitszeit* (facts): the word English now "working hours, working time". (These two small changes were not sent back again.)
+
+## Reviewer’s read
+
+2026-12-05, the reviewer (Claude in chat) read all 846 new sentences of Kapitel 4 to 6 and the 3 others (*Entschuldigung*, *Café* twice), including the two Kapitel 4 fixes the second pass did not see again: no German error found. Two small changes in this chapter, made in W-7: “Ich esse kein Fleisch.” has the English “I do not eat meat.”; “Der Einkauf ist im Auto.” is now “Die Einkäufe sind im Auto.” (“The shopping is in the car.”).

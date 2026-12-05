@@ -1,4 +1,5 @@
-import type { Word } from '../content/types.ts';
+import type { Verb, Word } from '../content/types.ts';
+import { perfect } from '../grammar/verbs.ts';
 import { h } from './dom.ts';
 import { TEXT } from './text.ts';
 
@@ -24,4 +25,11 @@ export function wordFacts(word: Word): HTMLElement[] {
     out.push(line(`${TEXT.separable} `, german(`${word.prefix} | ${word.infinitive.slice(word.prefix.length)}`)));
   }
   return out;
+}
+
+/** The summary's line on a verb's perfect, in pieces; the German ones are marked. */
+export function perfectLine(verb: Verb): (string | { de: string })[] {
+  const past = verb.pastInstead;
+  if (past) return [`${TEXT.noPerfect} `, { de: past.form }, ` (${TEXT.pastFrom} `, { de: past.verb }, ').'];
+  return [`${TEXT.perfect} `, { de: perfect(verb)! }];
 }

@@ -39,3 +39,7 @@ Before the review: grammar facts and chapter membership were compared by script 
 ## Second pass: the changed sentences
 
 31 changed sentences (5 with new German): no findings.
+
+## Reviewer’s read
+
+2026-12-05, the reviewer (Claude in chat) read all 846 new sentences of Kapitel 4 to 6 and the 3 others (*Entschuldigung*, *Café* twice), including the two Kapitel 4 fixes the second pass did not see again: no German error found. One small change in this chapter, made in W-7: “In der Nacht schlafe ich gut.” has the English “I sleep well at night.”

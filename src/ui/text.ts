@@ -10,6 +10,7 @@ export const TEXT = {
 
   chooseTitle: 'How many new words?',
   start: 'Start',
+  loadFailed: 'The words could not be loaded. Check your connection and reload the page.',
 
   meetTitle: 'New word',
   fillTitle: 'Fill the gap',
@@ -47,6 +48,8 @@ export const TEXT = {
   separable: 'Separable verb:',
   presentTense: 'Present tense',
   perfect: 'Perfect:',
+  noPerfect: 'No perfect of its own. For the past, use',
+  pastFrom: 'from',
   secondTry: 'Needed a second try',
 
   summaryTitle: 'Words you learned',

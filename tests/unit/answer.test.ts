@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkAnswer } from '../../src/engine/answer';
+import { checkAnswer, checkSentence } from '../../src/engine/answer';
 
 describe('answer check', () => {
   it('ignores case, extra spaces and final punctuation', () => {
@@ -54,5 +54,14 @@ describe('answer check', () => {
 
   it('treats composed and decomposed umlauts alike', () => {
     expect(checkAnswer('Tür', 'Tür')).toEqual({ correct: true, exact: true });
+  });
+
+  it('takes any of the sentences that are just as right, and names the one meant', () => {
+    const sentence = { de: 'Der Joghurt ist süß.', also: ['Das Joghurt ist süß.'] };
+    expect(checkSentence(sentence, 'Der Joghurt ist süß.')).toEqual({ correct: true, exact: true, as: 'Der Joghurt ist süß.' });
+    expect(checkSentence(sentence, 'das joghurt ist süß')).toEqual({ correct: true, exact: true, as: 'Das Joghurt ist süß.' });
+    expect(checkSentence(sentence, 'Das Joghurt ist suess.')).toEqual({ correct: true, exact: false, as: 'Das Joghurt ist süß.' });
+    expect(checkSentence(sentence, 'Die Joghurt ist süß.')).toEqual({ correct: false, exact: false, as: 'Der Joghurt ist süß.' });
+    expect(checkSentence({ de: 'Er ist hier.' }, 'Er ist hier')).toEqual({ correct: true, exact: true, as: 'Er ist hier.' });
   });
 });

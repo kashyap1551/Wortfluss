@@ -31,3 +31,9 @@ export function checkAnswer(expected: string, typed: string, options: { ignoreCo
   if (want === got) return { correct: true, exact: true };
   return { correct: matchesSpelledOut(want, got), exact: false };
 }
+
+/** A sentence and the others that are just as right (`also`). `as` is the one the answer counts as; the bank's own if none. */
+export function checkSentence(sentence: { de: string; also?: readonly string[] }, typed: string, options: { ignoreCommas?: boolean } = {}): Verdict & { as: string } {
+  const tried = [sentence.de, ...(sentence.also ?? [])].map((as) => ({ ...checkAnswer(as, typed, options), as }));
+  return tried.find((v) => v.exact) ?? tried.find((v) => v.correct) ?? tried[0]!;
+}
