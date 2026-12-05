@@ -10,7 +10,7 @@
 - `README.md` and the words of the judge and the privacy page are approved by the owner (W-4).
 - **Not live.** In W-3 the function was built with `vercel build` and called on this computer with no key and a stand-in for Groq. Pushing the branch made a Vercel preview that reports success; it is behind Vercel's login, so nothing on it has been tried. The function has never called Groq. On 2026-12-05 the live link answered, and `/api/judge` there did not exist yet.
 - Since the guard, the function imports a chapter file. A unit test compiles the function and starts it in Node with that file; it has **not** been tried with `vercel build` (the command was declined in W-4). Step 5 below would show a fault: every check would say it is not available.
-- CI passed on 2d0a757.
+- CI (`verify` and `e2e`) passed on 681a7da, and the Vercel preview of that commit reports success. The preview is behind Vercel's login; the function on it has not been tried.
 
 ## Next, for the owner
 
