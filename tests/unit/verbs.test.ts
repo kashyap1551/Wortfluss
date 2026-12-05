@@ -1,5 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { conjugate, PERSONS } from '../../src/grammar/verbs';
+import type { ChapterFile } from '../../src/content/types';
+import { conjugate, perfect, PERSONS } from '../../src/grammar/verbs';
+
+const chapter = (n: number): ChapterFile => JSON.parse(readFileSync(new URL(`../../content/a1/k0${n}.json`, import.meta.url), 'utf8')) as ChapterFile;
 
 // Checked by hand. Columns: infinitive, prefix, er-form (as the glossary gives it), ich, du, er, wir, ihr, sie.
 const TABLE: [string, string | null, string, string, string, string, string, string, string][] = [
@@ -97,6 +101,122 @@ const TABLE: [string, string | null, string, string, string, string, string, str
   ['ordnen', null, 'ordnet', 'ordne', 'ordnest', 'ordnet', 'ordnen', 'ordnet', 'ordnen'],
   ['enden', null, 'endet', 'ende', 'endest', 'endet', 'enden', 'endet', 'enden'],
   ['kosten', null, 'kostet', 'koste', 'kostest', 'kostet', 'kosten', 'kostet', 'kosten'],
+  // Kapitel 7 to 9: every new verb whose stem or ending is its own.
+  ['annehmen', 'an', 'nimmt an', 'nehme an', 'nimmst an', 'nimmt an', 'nehmen an', 'nehmt an', 'nehmen an'],
+  ['mitnehmen', 'mit', 'nimmt mit', 'nehme mit', 'nimmst mit', 'nimmt mit', 'nehmen mit', 'nehmt mit', 'nehmen mit'],
+  ['eingeben', 'ein', 'gibt ein', 'gebe ein', 'gibst ein', 'gibt ein', 'geben ein', 'gebt ein', 'geben ein'],
+  ['hochfahren', 'hoch', 'fährt hoch', 'fahre hoch', 'fährst hoch', 'fährt hoch', 'fahren hoch', 'fahrt hoch', 'fahren hoch'],
+  ['überweisen', null, 'überweist', 'überweise', 'überweist', 'überweist', 'überweisen', 'überweist', 'überweisen'],
+  ['denken', null, 'denkt', 'denke', 'denkst', 'denkt', 'denken', 'denkt', 'denken'],
+  ['losgehen', 'los', 'geht los', 'gehe los', 'gehst los', 'geht los', 'gehen los', 'geht los', 'gehen los'],
+  ['rausgehen', 'raus', 'geht raus', 'gehe raus', 'gehst raus', 'geht raus', 'gehen raus', 'geht raus', 'gehen raus'],
+  ['vergessen', null, 'vergisst', 'vergesse', 'vergisst', 'vergisst', 'vergessen', 'vergesst', 'vergessen'],
+  ['anziehen', 'an', 'zieht an', 'ziehe an', 'ziehst an', 'zieht an', 'ziehen an', 'zieht an', 'ziehen an'],
+  ['aufschreiben', 'auf', 'schreibt auf', 'schreibe auf', 'schreibst auf', 'schreibt auf', 'schreiben auf', 'schreibt auf', 'schreiben auf'],
+  ['vorlesen', 'vor', 'liest vor', 'lese vor', 'liest vor', 'liest vor', 'lesen vor', 'lest vor', 'lesen vor'],
+  ['wiegen', null, 'wiegt', 'wiege', 'wiegst', 'wiegt', 'wiegen', 'wiegt', 'wiegen'],
+  ['riechen', null, 'riecht', 'rieche', 'riechst', 'riecht', 'riechen', 'riecht', 'riechen'],
+  ['bekommen', null, 'bekommt', 'bekomme', 'bekommst', 'bekommt', 'bekommen', 'bekommt', 'bekommen'],
+  ['wehtun', 'weh', 'tut weh', 'tue weh', 'tust weh', 'tut weh', 'tun weh', 'tut weh', 'tun weh'],
+  ['sollen', null, 'soll', 'soll', 'sollst', 'soll', 'sollen', 'sollt', 'sollen'],
+  ['dürfen', null, 'darf', 'darf', 'darfst', 'darf', 'dürfen', 'dürft', 'dürfen'],
+  ['einschlafen', 'ein', 'schläft ein', 'schlafe ein', 'schläfst ein', 'schläft ein', 'schlafen ein', 'schlaft ein', 'schlafen ein'],
+  ['erschließen', null, 'erschließt', 'erschließe', 'erschließt', 'erschließt', 'erschließen', 'erschließt', 'erschließen'],
+  ['wiedergeben', 'wieder', 'gibt wieder', 'gebe wieder', 'gibst wieder', 'gibt wieder', 'geben wieder', 'gebt wieder', 'geben wieder'],
+  ['schließen', null, 'schließt', 'schließe', 'schließt', 'schließt', 'schließen', 'schließt', 'schließen'],
+  ['umziehen', 'um', 'zieht um', 'ziehe um', 'ziehst um', 'zieht um', 'ziehen um', 'zieht um', 'ziehen um'],
+  ['unterschreiben', null, 'unterschreibt', 'unterschreibe', 'unterschreibst', 'unterschreibt', 'unterschreiben', 'unterschreibt', 'unterschreiben'],
+  ['scheinen', null, 'scheint', 'scheine', 'scheinst', 'scheint', 'scheinen', 'scheint', 'scheinen'],
+  ['aussehen', 'aus', 'sieht aus', 'sehe aus', 'siehst aus', 'sieht aus', 'sehen aus', 'seht aus', 'sehen aus'],
+  // And the new ones with a spelling of their own.
+  ['bedeuten', null, 'bedeutet', 'bedeute', 'bedeutest', 'bedeutet', 'bedeuten', 'bedeutet', 'bedeuten'],
+  ['öffnen', null, 'öffnet', 'öffne', 'öffnest', 'öffnet', 'öffnen', 'öffnet', 'öffnen'],
+  ['reden', null, 'redet', 'rede', 'redest', 'redet', 'reden', 'redet', 'reden'],
+  ['regnen', null, 'regnet', 'regne', 'regnest', 'regnet', 'regnen', 'regnet', 'regnen'],
+  ['baden', null, 'badet', 'bade', 'badest', 'badet', 'baden', 'badet', 'baden'],
+  ['husten', null, 'hustet', 'huste', 'hustest', 'hustet', 'husten', 'hustet', 'husten'],
+  ['vermissen', null, 'vermisst', 'vermisse', 'vermisst', 'vermisst', 'vermissen', 'vermisst', 'vermissen'],
+  ['packen', null, 'packt', 'packe', 'packst', 'packt', 'packen', 'packt', 'packen'],
+  ['besichtigen', null, 'besichtigt', 'besichtige', 'besichtigst', 'besichtigt', 'besichtigen', 'besichtigt', 'besichtigen'],
+  ['abwechseln', 'ab', 'wechselt ab', 'wechsle ab', 'wechselst ab', 'wechselt ab', 'wechseln ab', 'wechselt ab', 'wechseln ab'],
+  ['dazugehören', 'dazu', 'gehört dazu', 'gehöre dazu', 'gehörst dazu', 'gehört dazu', 'gehören dazu', 'gehört dazu', 'gehören dazu'],
+  ['kennenlernen', 'kennen', 'lernt kennen', 'lerne kennen', 'lernst kennen', 'lernt kennen', 'lernen kennen', 'lernt kennen', 'lernen kennen'],
+  ['ausdrücken', 'aus', 'drückt aus', 'drücke aus', 'drückst aus', 'drückt aus', 'drücken aus', 'drückt aus', 'drücken aus'],
+];
+
+// Kapitel 7 to 9, the perfect of every new verb: checked by hand, one by one (the glossary’s row where it gives one).
+const PERFECTS = [
+  'annehmen hat angenommen',
+  'mitnehmen hat mitgenommen',
+  'bedeuten hat bedeutet',
+  'erklären hat erklärt',
+  'verwenden hat verwendet',
+  'holen hat geholt',
+  'überweisen hat überwiesen',
+  'dauern hat gedauert',
+  'korrigieren hat korrigiert',
+  'anmachen hat angemacht',
+  'ausmachen hat ausgemacht',
+  'drucken hat gedruckt',
+  'eingeben hat eingegeben',
+  'hochfahren hat hochgefahren',
+  'öffnen hat geöffnet',
+  'speichern hat gespeichert',
+  'diskutieren hat diskutiert',
+  'kennenlernen hat kennengelernt',
+  'denken hat gedacht',
+  'formulieren hat formuliert',
+  'interessieren hat interessiert',
+  'reden hat geredet',
+  'regnen hat geregnet',
+  'leben hat gelebt',
+  'wegräumen hat weggeräumt',
+  'losgehen ist losgegangen',
+  'schaffen hat geschafft',
+  'vergessen hat vergessen',
+  'vermissen hat vermisst',
+  'anziehen hat angezogen',
+  'rausgehen ist rausgegangen',
+  'weitermachen hat weitergemacht',
+  'aufmachen hat aufgemacht',
+  'aufschreiben hat aufgeschrieben',
+  'vorlesen hat vorgelesen',
+  'wiederholen hat wiederholt',
+  'wiegen hat gewogen',
+  'abwechseln hat abgewechselt',
+  'riechen hat gerochen',
+  'bekommen hat bekommen',
+  'bewegen hat bewegt',
+  'hinlegen hat hingelegt',
+  'kontrollieren hat kontrolliert',
+  'wehtun hat wehgetan',
+  'sollen hat gesollt',
+  'husten hat gehustet',
+  'baden hat gebadet',
+  'dürfen hat gedurft',
+  'rauchen hat geraucht',
+  'vermuten hat vermutet',
+  'einschlafen ist eingeschlafen',
+  'inhalieren hat inhaliert',
+  'versuchen hat versucht',
+  'aufhängen hat aufgehängt',
+  'untersuchen hat untersucht',
+  'dazugehören hat dazugehört',
+  'erschließen hat erschlossen',
+  'zerlegen hat zerlegt',
+  'ausdrücken hat ausgedrückt',
+  'wiedergeben hat wiedergegeben',
+  'vermieten hat vermietet',
+  'ausfüllen hat ausgefüllt',
+  'besichtigen hat besichtigt',
+  'packen hat gepackt',
+  'schließen hat geschlossen',
+  'umziehen ist umgezogen',
+  'unterschreiben hat unterschrieben',
+  'zumachen hat zugemacht',
+  'freuen hat gefreut',
+  'scheinen hat geschienen',
+  'aussehen hat ausgesehen',
 ];
 
 describe('verb tables', () => {
@@ -107,6 +227,11 @@ describe('verb tables', () => {
   it.each(TABLE)('%s', (infinitive, prefix, erForm, ...forms) => {
     const table = conjugate({ infinitive, prefix, erForm });
     expect(PERSONS.map((p) => table[p.key])).toEqual(forms);
+  });
+
+  it('gives every verb of Kapitel 7 to 9 its perfect', () => {
+    const verbs = [7, 8, 9].flatMap((n) => chapter(n).words).filter((word) => word.type === 'verb');
+    expect(verbs.map((verb) => `${verb.infinitive} ${perfect(verb)}`)).toEqual(PERFECTS);
   });
 
   it('refuses an er-form that cannot belong to the verb', () => {

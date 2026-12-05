@@ -45,3 +45,7 @@ The review also noted, without counting it, the lemma "er" for *sich* in *entsch
 ## Second pass: the changed sentences
 
 44 changed sentences (5 with new German): no findings.
+
+## Reviewer’s read
+
+2026-12-05, the reviewer (Claude in chat) read all 846 new sentences of Kapitel 4 to 6 and the 3 others (*Entschuldigung*, *Café* twice), including the two Kapitel 4 fixes the second pass did not see again: no German error found. No change to this chapter.

@@ -209,6 +209,7 @@ test('typing for 1 minute ends in the list of sentences typed', async ({ page })
   await expect(timer).toHaveText('1:00'); // not started before the first key
 
   const target = page.locator('#typing-target');
+  await expect(target).not.toHaveText(''); // the sentences are fetched when the typing starts
   const first = (await target.textContent())!;
   await page.keyboard.type('#');
   await expect(page.locator('.letter.wrong')).toHaveCount(1);
@@ -237,6 +238,84 @@ test('typing for 1 minute ends in the list of sentences typed', async ({ page })
   await expect(list.nth(1).locator('.sentence')).toHaveText(second);
   await expect(page.locator('main')).not.toContainText(/wpm|accuracy|score/i);
   await checkScreen(page, 'time up');
+});
+
+test('e typed for é counts, and the card shows how it is written', async ({ page }) => {
+  const seed = Array.from({ length: 20_000 }, (_, i) => i + 1).find((s) => drawnFor(s).some((w) => w.lemma === 'Café'))!;
+  await page.goto(`/?seed=${seed}#/learn`);
+  await page.getByRole('radio', { name: '5' }).check();
+  await page.getByRole('button', { name: 'Start' }).click();
+  for (let turn = 0; turn < 60; turn++) {
+    const { card, kind, word, answers } = await currentCard(page);
+    if (kind === 'meet') {
+      await page.getByRole('button', { name: 'Got it' }).click();
+      continue;
+    }
+    if (kind === 'fill' && word.lemma === 'Café') {
+      expect(answers).toEqual(['Café']);
+      await fillIn(page, ['Cafe']);
+      await expect(card.locator('.verdict')).toHaveText('Correct. Written: Café.');
+      return;
+    }
+    await fillIn(page, answers);
+    await page.getByRole('button', { name: 'Next' }).click();
+  }
+  throw new Error('no Fill card for Café came up');
+});
+
+/** The chapter files the page has asked for. */
+function chapterRequests(page: Page) {
+  const asked: string[] = [];
+  page.on('request', (request) => {
+    const name = new URL(request.url()).pathname.match(/\/assets\/(k\d\d)-[^/]*\.js$/)?.[1];
+    if (name) asked.push(name);
+  });
+  return asked;
+}
+const CHAPTERS = readdirSync(chapters).filter((name) => name.endsWith('.json')).map((name) => name.replace('.json', '')).sort();
+
+test('the home page, the choice and the typing page fetch no sentences until they need them', async ({ page }) => {
+  const asked = chapterRequests(page);
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Start learning' }).click();
+  await expect(page.getByRole('heading', { name: 'How many new words?' })).toBeVisible();
+  await page.goto('/#/typing');
+  await expect(page.getByRole('button', { name: '1 minute' })).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  expect(asked).toEqual([]);
+
+  await page.getByRole('button', { name: '1 minute' }).click();
+  await expect(page.locator('#typing-target')).not.toHaveText('');
+  expect([...asked].sort()).toEqual(CHAPTERS);
+
+  // A session afterwards uses what is already there.
+  await page.goto('/#/learn');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.locator('article.card')).toBeVisible();
+});
+
+test('a session fetches the chapters when it starts', async ({ page }) => {
+  const asked = chapterRequests(page);
+  await page.goto('/#/learn');
+  await page.waitForLoadState('networkidle');
+  expect(asked).toEqual([]);
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.locator('article.card')).toBeVisible();
+  expect([...asked].sort()).toEqual(CHAPTERS);
+});
+
+const LOAD_FAILED = 'The words could not be loaded. Check your connection and reload the page.';
+
+test('if the words cannot be fetched, the page says so', async ({ page }) => {
+  await page.route('**/assets/k01-*.js', (route) => route.abort());
+  await page.goto('/#/learn');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.getByRole('alert')).toHaveText(LOAD_FAILED);
+  await expect(page.getByRole('button', { name: 'Start' })).toBeEnabled();
+  await checkScreen(page, 'words not loaded');
+  await page.goto('/#/typing');
+  await page.getByRole('button', { name: '1 minute' }).click();
+  await expect(page.getByRole('status').filter({ hasText: LOAD_FAILED })).toBeVisible();
 });
 
 /** Plays a session rightly up to its first Write card. */

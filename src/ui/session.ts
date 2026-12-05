@@ -1,7 +1,7 @@
 import { wordById } from '../content/load.ts';
 import { bare } from '../content/text.ts';
 import type { Sentence, Word } from '../content/types.ts';
-import { checkAnswer, type Verdict } from '../engine/answer.ts';
+import { checkSentence, type Verdict } from '../engine/answer.ts';
 import type { Card, Session } from '../engine/session.ts';
 import { judgeClient, type Opinion } from '../judge/client.ts';
 import { button, h } from './dom.ts';
@@ -110,7 +110,7 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
    * `verdict` is the code check, null when the learner asked to see the answer.
    * `opinion` is the judge's: left out when it was not asked, null when it could not say.
    */
-  function settle(verdict: Verdict | null, opinion?: Opinion | null): void {
+  function settle(verdict: (Verdict & { as?: string }) | null, opinion?: Opinion | null): void {
     if (answered) return;
     answered = true;
     const another = opinion?.verdict === 'correct';
@@ -125,7 +125,7 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
     const answer = () => [`${TEXT.theAnswer} `, h('strong', { lang: 'de' }, solution)];
     const message = h('p', { class: `verdict ${passed ? 'is-right' : 'is-wrong'}`, id: nextId('verdict'), role: 'status' });
     if (another) message.append(TEXT.anotherWay);
-    else if (passed) message.append(TEXT.correct, ...(verdict!.exact ? [] : [` ${TEXT.written} `, h('span', { lang: 'de' }, `${solution.replace(/[.!?]$/, '')}.`)]));
+    else if (passed) message.append(TEXT.correct, ...(verdict!.exact ? [] : [` ${TEXT.written} `, h('span', { lang: 'de' }, `${(verdict!.as ?? solution).replace(/[.!?]$/, '')}.`)]));
     else if (rejected) message.append(TEXT.notQuite);
     else message.append(...(verdict ? [`${TEXT.notQuite} `] : []), ...answer());
     const judged = rejected
@@ -172,8 +172,9 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
         if (answered || waiting) return;
         const empty = fields.find((f) => !f.value.trim());
         if (empty) return empty.focus();
-        const verdicts = expected.map((want, n) => checkAnswer(want, fields[n]!.value, { ignoreCommas: !fill }));
-        const verdict = { correct: verdicts.every((v) => v.correct), exact: verdicts.every((v) => v.exact) };
+        // Write may be given with the other article of a noun said with either; a gap has one answer.
+        const verdicts = expected.map((want, n) => checkSentence({ de: want, also: fill ? undefined : sentence.also }, fields[n]!.value, { ignoreCommas: !fill }));
+        const verdict = { correct: verdicts.every((v) => v.correct), exact: verdicts.every((v) => v.exact), as: fill ? undefined : verdicts[0]!.as };
         if (fill || verdict.correct) settle(verdict);
         else void consult(verdict);
       },

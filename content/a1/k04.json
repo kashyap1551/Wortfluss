@@ -155,6 +155,7 @@
         {
           "de": "Eine Cola, bitte.",
           "en": "A cola, please.",
+          "also": ["Ein Cola, bitte."],
           "tokens": [
             {"text": "Eine", "lemma": "ein/eine", "gloss": "a"},
             {"text": "Cola,", "lemma": "Cola", "gloss": "cola"},
@@ -260,7 +261,7 @@
       "sentences": [
         {
           "de": "Ich esse kein Fleisch.",
-          "en": "I eat no meat.",
+          "en": "I do not eat meat.",
           "tokens": [
             {"text": "Ich", "lemma": "ich", "gloss": "I"},
             {"text": "esse", "lemma": "essen", "gloss": "eat"},
@@ -398,6 +399,7 @@
         {
           "de": "Der Joghurt schmeckt nach Banane.",
           "en": "The yoghurt tastes of banana.",
+          "also": ["Das Joghurt schmeckt nach Banane."],
           "tokens": [
             {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
             {"text": "Joghurt", "lemma": "Joghurt", "gloss": "yoghurt"},
@@ -1266,6 +1268,7 @@
         {
           "de": "Möchtest du einen Keks?",
           "en": "Would you like a biscuit?",
+          "also": ["Möchtest du ein Keks?"],
           "tokens": [
             {"text": "Möchtest", "lemma": "möchten", "gloss": "would like"},
             {"text": "du", "lemma": "du", "gloss": "you"},
@@ -2320,12 +2323,12 @@
       "plural": "Einkäufe",
       "sentences": [
         {
-          "de": "Der Einkauf ist im Auto.",
+          "de": "Die Einkäufe sind im Auto.",
           "en": "The shopping is in the car.",
           "tokens": [
-            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
-            {"text": "Einkauf", "lemma": "Einkauf", "gloss": "shopping"},
-            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Einkäufe", "lemma": "Einkauf", "gloss": "shopping"},
+            {"text": "sind", "lemma": "sein", "gloss": "is (literally: are)"},
             {"text": "im", "lemma": "in", "gloss": "in the"},
             {"text": "Auto.", "lemma": "Auto", "gloss": "car"}
           ],
@@ -3027,8 +3030,9 @@
       "en": "would like",
       "infinitive": "möchten",
       "prefix": null,
-      "auxiliary": "hat",
-      "participle": "gemocht",
+      "auxiliary": null,
+      "participle": null,
+      "pastInstead": {"form": "wollte", "verb": "wollen"},
       "erForm": "möchte",
       "sentences": [
         {

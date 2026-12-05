@@ -147,3 +147,31 @@ Newest at the bottom. "W-1" marks choices made while building round W-1 that PRD
 - 2026-12-05 — *halbe Stunde* has the plural *halben Stunden*, because the card shows it after *die*.
 - 2026-12-05 — Against the review, the perfect of *möchten* stays *hat gemocht* and *Beisl* stays its own plural: the course word list has both. The reviewer may overturn either.
 - 2026-12-05 — Formal *Sie* has the lemma *Sie*, and a city is glossed by its English name, as in Kapitel 1 to 3.
+
+## W-7: records and the reviewer's calls on W-6 (2026-12-05)
+
+- 2026-12-05 — Pull request #4 (W-6) was merged by the reviewer on the owner's go (merge `8ef4fd5`). The reviewer read all 846 new sentences of Kapitel 4 to 6 and the 3 others: no German error found. Three changes: *I do not eat meat.*, *I sleep well at night.*, and *Die Einkäufe sind im Auto.* (“The shopping is in the car.”).
+- 2026-12-05 — ***möchten* has no perfect of its own** (*hat gemocht* belongs to *mögen*). The data says so: `auxiliary` and `participle` are `null`, and `pastInstead` names the form said instead (*wollte*, from *wollen*), so the screen has no special case for one word. Only *möchten* uses it.
+- 2026-12-05 — The plural of *Beisl* stays *Beisl*, and the nouns with two articles keep both (reviewer).
+- 2026-12-05 — The Write card has the whole sentence typed, so there an article is typed. A sentence therefore may list `also`: the same sentence with the other article. Write counts it as correct and shows that spelling. It is for an article only, never for another word. `content:check` requires it (or `[]`, where both read alike) on a word's first sentence when it gives such a noun an article. In *Im Kurs bin ich immer die Erste* the English hides the sex, so *der Erste* is listed too. Fill asks for the noun alone, and typing copies the sentence shown: neither changed.
+
+## W-7: the main-clause check
+
+- 2026-12-05 — Openers now also *Hi, Hey, Guten Morgen, Guten Tag, Guten Abend* (a two-word greeting counts as one of the two allowed). After the comma, *wie viel, wie viele* and *welche…* may carry one noun before the verb.
+- 2026-12-05 — The verb after the W-word may be any present form of a bank verb or an irregular one, or the form the rule makes of a lemma ending in -n when that form differs from the lemma (*liegt*). A form equal to the lemma counts only if the lemma is met conjugated somewhere, so that *gestern* or *morgen* never pass as verbs.
+- 2026-12-05 — Left strict: other greetings, *wie* with another word (*wie alt*), and a second comma. Fresh sentences go through the same check and are loosened with it; their instructions and hash are unchanged.
+
+## W-7: a lighter first page
+
+- 2026-12-05 — Each chapter is its own file, found by the build, fetched when a session starts or a typing time is chosen, and then kept. The session code did not need changing: it still gets the whole bank. The judge's guard on the server still imports every chapter.
+- 2026-12-05 — While the chapters are being fetched the Start button is disabled; the typing field takes the focus at once (so a phone shows its keyboard) and ignores input until the sentence is there. If the fetch fails, the screen says so (new DRAFT text, `loadFailed`) and the next try asks again.
+- 2026-12-05 — A test holds every built file under 500 kB and keeps sentence data out of the page's first files.
+- 2026-12-05 — The browser test for é was added: *Cafe* gets “Correct. Written: Café.”
+
+## W-7: Kapitel 7, 8 and 9
+
+- 2026-12-05 — Phrases: *einkaufen gehen, sauber machen, erlaubt sein, die meisten, doch, bis dann, nach Hause, schon wieder, gute Besserung, ein paar, nicht mehr, hurra*; *gar* is `adjective-adverb`. *Südamerika* is a noun without article.
+- 2026-12-05 — Not words of their own: *die Bank* (money), because the lemma is the bench of Kapitel 6 (it appears glossed); *ziehen* “to move house”, covered by *umziehen*; *qm* (an abbreviation); *Gefallen, Missfallen* (headings of the course); the terms for places in a word (pronunciation). The reason for every row is in `docs/content/K07-left-out.md` to `K09-left-out.md`.
+- 2026-12-05 — Derived pairs of these chapters are partners (such as *Nachbar/Nachbarin, Zahnarzt/Zahnärztin, Vermieter/Vermieterin*).
+- 2026-12-05 — Two deviations from the course word list: the plural of *der Stock* (floor) is *Stock*, since *Stöcke* are sticks in ordinary German; and *Wohnsituation* is written without a hyphen, as people write it, so a learner who types it is right. The reviewer may overturn either.
+- 2026-12-05 — Kept as the course word list has them, against or beside the review: *das Loft*; no plural for *WLAN, Netz, Gewicht*. *freuen* is shown without *sich* in its forms, as the data has no field for it.

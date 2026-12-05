@@ -90,7 +90,7 @@ function facts(word: Word): object {
   if (word.type === 'noun') {
     return { ...base, article: word.article, plural: word.plural, ...(word.pluralOnly ? { pluralOnly: true } : {}) };
   }
-  if (word.type === 'verb') return { ...base, separablePrefix: word.prefix, presentTense: conjugate(word), perfect: perfect(word) };
+  if (word.type === 'verb') return { ...base, separablePrefix: word.prefix, presentTense: conjugate(word), perfect: perfect(word) ?? undefined };
   return base;
 }
 

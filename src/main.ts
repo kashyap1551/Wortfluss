@@ -1,4 +1,4 @@
-import { WORDS } from './content/load.ts';
+import { loadBank } from './content/load.ts';
 import { drawWords } from './engine/draw.ts';
 import { rng } from './engine/random.ts';
 import { Session } from './engine/session.ts';
@@ -21,14 +21,20 @@ const newSeed = () => Math.floor(seeds() * 2 ** 31);
 let session: Session | null = null;
 let leave: (() => void) | null = null;
 let first = true;
+let screens = 0;
 
-function start(count: number): void {
+async function start(count: number): Promise<void> {
   const seed = newSeed();
-  session = new Session(drawWords(WORDS, count, rng(seed)), seed);
+  const asked = screens;
+  const { words } = await loadBank();
+  // The learner may have gone elsewhere while the words were on their way.
+  if (screens !== asked) return;
+  session = new Session(drawWords(words, count, rng(seed)), seed);
   location.hash = '#/session';
 }
 
 function render(): void {
+  screens++;
   leave?.();
   leave = null;
   const route = location.hash.replace(/^#\/?/, '');

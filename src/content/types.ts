@@ -13,6 +13,8 @@ export interface Sentence {
   target: number;
   /** Separable verbs only, when the prefix stands apart: its token index ("Ich stehe um sechs auf."). */
   targetPrefix?: number;
+  /** Other German that Write counts as just as right: the sentence with the other article of a noun said with either. Empty when both read alike. */
+  also?: string[];
 }
 
 /** Two articles with a stroke: a person of either sex (der/die Kranke), or a thing both are said of (der/das Joghurt). */
@@ -46,8 +48,11 @@ export interface Verb extends BaseWord {
   infinitive: string;
   /** Separable prefix ("auf" in aufstehen), else null. */
   prefix: string | null;
-  auxiliary: 'hat' | 'ist';
-  participle: string;
+  /** null only with `pastInstead`. */
+  auxiliary: 'hat' | 'ist' | null;
+  participle: string | null;
+  /** Only for a verb with no perfect of its own (möchten): the past form used instead, and the verb it comes from. */
+  pastInstead?: { form: string; verb: string };
   /** Third person singular, with a separated prefix at the end ("stellt vor"). */
   erForm: string;
 }

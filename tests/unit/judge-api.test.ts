@@ -123,7 +123,7 @@ describe('the judge on the site: only the bank’s own sentences', () => {
   });
 
   it('takes every sentence of every chapter file', async () => {
-    expect(sentences.length).toBeGreaterThanOrEqual(1830);
+    expect(sentences.length).toBeGreaterThanOrEqual(2632);
     const s = setup();
     for (const { en, de } of sentences) expect((await s.ask({ en, ref: de, answer: de })).status, de).toBe(200);
   });

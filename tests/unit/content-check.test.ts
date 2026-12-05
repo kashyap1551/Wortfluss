@@ -175,6 +175,72 @@ describe('content check', () => {
     expect(asked('Nein,=nein was ist=sein im=in *Koffer,=Koffer weiß=wissen ich=ich.')).toMatch(caught);
   });
 
+  it('allows a question after the longer list of greetings', () => {
+    for (const opener of ['Hi,=hi', 'Hey,=hey', 'Guten=gut Morgen,=Morgen', 'Guten=gut Tag,=Tag', 'Guten=gut Abend,=Abend']) {
+      expect(asked(`${opener} wie geht=gehen es=es *Koffer?`), opener).toBe('');
+    }
+    expect(asked('Hallo=hallo Guten=gut Morgen,=Morgen wie geht=gehen es=es *Koffer?')).toBe('');
+  });
+
+  it('allows a verb that is no word of its own, and a W-word with what belongs to it', () => {
+    expect(asked('Ja,=ja wo liegt=liegen der=der *Koffer?')).toBe('');
+    expect(asked('Ja,=ja wie viel=viel kostet=kosten der=der *Koffer?')).toBe('');
+    expect(asked('Nein,=nein welche=welcher Farbe=Farbe magst=mögen du=du *Koffer?')).toBe('');
+    expect(asked('Nein,=nein welche=welcher magst=mögen du=du *Koffer?')).toBe('');
+    expect(asked('Ja,=ja wie viele=viel Kinder=Kind haben=haben *Koffer?')).toBe('');
+    // The form that looks like the infinitive counts once the bank shows the verb conjugated somewhere.
+    const word = noun();
+    word.sentences = [sentence('Ja,=ja wo liegen=liegen die=der *Koffer?'), sentence('Der=der *Koffer liegt=liegen hier.')];
+    expect(errors(word)).toEqual([]);
+  });
+
+  it('still catches a subordinate clause that begins like a question', () => {
+    const caught = /subordinate/;
+    expect(asked('Nein,=nein ich=ich weiß,=wissen wo er=er *Koffer.')).toMatch(caught);
+    expect(asked('Ja,=ja wo du=du bist,=sein *Koffer.')).toMatch(caught);
+    expect(asked('Ja,=ja wo du=du *Koffer bist.=sein')).toMatch(caught);
+    expect(asked('Ja,=ja weil er=er *Koffer kommt.=kommen')).toMatch(caught);
+    expect(asked('Hallo,=hallo wenn kommst=kommen du=du *Koffer?')).toMatch(caught);
+    expect(asked('Ja,=ja wie viel=viel Geld=Geld du=du *Koffer hast.=haben')).toMatch(caught);
+    expect(asked('Nein,=nein welche=welcher Farbe=Farbe du=du *Koffer magst.=mögen')).toMatch(caught);
+    expect(asked('Ja,=ja wie viel=viel Sie=Sie zahlen=zahlen *Koffer.')).toMatch(caught);
+    // A word that merely ends like an infinitive is no verb.
+    expect(asked('Ja,=ja was gestern=gestern *Koffer war.=sein')).toMatch(caught);
+    expect(asked('Ja,=ja wo morgen=morgen der=der *Koffer ist.=sein')).toMatch(caught);
+    // Half a greeting, or one not on the list.
+    expect(asked('Guten,=gut wie geht=gehen es=es *Koffer?')).toMatch(caught);
+    expect(asked('Gute=gut Nacht,=Nacht wie geht=gehen es=es *Koffer?')).toMatch(caught);
+    // A second comma stays refused.
+    expect(asked('Hallo,=hallo wie geht=gehen es=es dir,=du *Koffer?')).toMatch(caught);
+  });
+
+  it('takes a verb with no perfect of its own, which names the past to use instead', () => {
+    const without = { ...verb(), auxiliary: null, participle: null, pastInstead: { form: 'wollte', verb: 'wollen' } } as Verb;
+    expect(errors(without)).toEqual([]);
+    expect(errors({ ...without, pastInstead: undefined }).join()).toMatch(/auxiliary/);
+    expect(errors({ ...without, auxiliary: 'hat', participle: 'vorgestellt' }).join()).toMatch(/pastInstead/);
+    expect(errors({ ...without, pastInstead: { form: 'Kofer', verb: 'wollen' } }).join()).toMatch(/spelling/);
+  });
+
+  it('asks for the sentence with the other article where a Write card has the learner type one', () => {
+    const either = (also?: string[], article: 'der/das' | 'der/die' = 'der/das'): Word => {
+      const first = sentence('Der=der/die/das *Koffer ist=sein schwer.');
+      return { ...noun(), article, sentences: [{ ...first, ...(also ? { also } : {}) }, noun().sentences[1]!] } as Word;
+    };
+    expect(errors(either()).join()).toMatch(/other article/);
+    expect(errors(either(['Das Koffer ist schwer.']))).toEqual([]);
+    // Looked at, and both articles give the same words.
+    expect(errors(either([]))).toEqual([]);
+    // A person of either sex: the English says which.
+    expect(errors(either(undefined, 'der/die'))).toEqual([]);
+    expect(errors(either(['Das Kofer ist schwer.'])).join()).toMatch(/spelling/);
+    expect(errors(either(['Das Koffer ist sehr schwer.'])).join()).toMatch(/also/);
+    expect(errors(either(['Der Koffer ist schwer.'])).join()).toMatch(/also/);
+    // Another word's first sentence with the same noun in it.
+    const other: Word = { ...noun(), id: 'schwer', lemma: 'schwer', type: 'adjective-adverb', en: 'heavy', sentences: [sentence('Mein=mein Koffer=Koffer ist=sein *schwer.'), sentence('Es=es ist=sein *schwer.')] } as Word;
+    expect(errors(either([]), other).join()).toMatch(/other article/);
+  });
+
   it('allows é, which a beginner may type as e', () => {
     expect(errors({ ...noun(), sentences: [sentence('Das=das Café=Café hat=haben keinen=kein *Koffer.'), noun().sentences[1]!] })).toEqual([]);
   });

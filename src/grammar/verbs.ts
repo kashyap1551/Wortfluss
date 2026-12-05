@@ -43,10 +43,19 @@ function changedStems(stem: string): string[] {
   return to[vowel[0]]!.map((v) => stem.slice(0, at) + v + stem.slice(at + vowel[0].length));
 }
 
+const stemOf = (infinitive: string) => infinitive.slice(0, infinitive.endsWith('en') ? -2 : -1);
+/** arbeitest, findest, öffnest, regnest */
+const takesE = (stem: string) => /[td]$/.test(stem) || /([bdfgkpt]|ch)[mn]$/.test(stem);
+
+/** The present forms the table makes of an infinitive by the rule alone, with no change of the stem. */
+export function regularForms(infinitive: string): readonly string[] {
+  const stem = stemOf(infinitive);
+  return regular(infinitive, stem + (takesE(stem) ? 'et' : 't'));
+}
+
 function regular(infinitive: string, er: string): Forms {
-  const stem = infinitive.slice(0, infinitive.endsWith('en') ? -2 : -1);
-  // arbeitest, findest, öffnest, regnest
-  const extraE = /[td]$/.test(stem) || /([bdfgkpt]|ch)[mn]$/.test(stem);
+  const stem = stemOf(infinitive);
+  const extraE = takesE(stem);
   const hissing = (s: string) => /[sßzx]$/.test(s);
   const ich = infinitive.endsWith('eln') ? `${stem.slice(0, -2)}le` : `${stem}e`;
   const ihr = stem + (extraE ? 'et' : 't');
@@ -78,4 +87,6 @@ export function conjugate(verb: { infinitive: string; prefix: string | null; erF
   return Object.fromEntries(PERSONS.map((p, i) => [p.key, prefix ? `${forms[i]} ${prefix}` : forms[i]])) as Table;
 }
 
-export const perfect = (verb: { auxiliary: string; participle: string }): string => `${verb.auxiliary} ${verb.participle}`;
+/** "hat gemacht"; null for a verb with no perfect of its own. */
+export const perfect = (verb: { auxiliary: string | null; participle: string | null }): string | null =>
+  verb.auxiliary && verb.participle ? `${verb.auxiliary} ${verb.participle}` : null;

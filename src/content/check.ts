@@ -1,7 +1,7 @@
 /** The rules every content file must keep (CLAUDE.md, "Content rules"). Pure, so each rule has a test with a planted bad example. */
-import { conjugate, irregularForms } from '../grammar/verbs.ts';
+import { conjugate, irregularForms, regularForms } from '../grammar/verbs.ts';
 import { bare } from './text.ts';
-import type { ChapterFile, Sentence, Word } from './types.ts';
+import type { ChapterFile, Sentence, Token, Word } from './types.ts';
 
 export const MAX_WORDS = 8;
 export const MAX_FRAME_USERS = 2;
@@ -23,9 +23,14 @@ const SUBORDINATE = /,\s*(dass|weil|wenn|ob|welche[mnrs]?|wie|was|wo)(?!\p{L})/i
 /** The W-words among them: after a short opener they may begin a main clause ("Ja, wo bist du?"). */
 const W_WORD = /^(welche[mnrs]?|wie|was|wo)$/;
 /** What may stand before such a comma, besides a name. */
-const OPENERS = new Set(['entschuldigung', 'hallo', 'ja', 'nein', 'bitte', 'okay', 'tschüs', 'danke']);
-const MAX_OPENER_WORDS = 2;
+const OPENERS = new Set(['entschuldigung', 'hallo', 'hi', 'hey', 'ja', 'nein', 'bitte', 'okay', 'tschüs', 'danke', 'guten morgen', 'guten tag', 'guten abend']);
+const MAX_OPENERS = 2;
 const NAME_GLOSS = /\(name\)/;
+/** Determiners that show which article a noun was given; in the dative both articles of a pair read alike. */
+const DETERMINERS = new Set(['der/die/das', 'ein/eine', 'kein', 'mein', 'dein', 'unser']);
+const READS_ALIKE = /^(dem|einem|keinem|meinem|deinem|unserem|im|am|zum|vom|beim)$/;
+/** Nouns of a thing said with either of two articles. (A person's der/die follows who is meant, which the English says.) */
+const EITHER_ARTICLE = new Set(['der/das', 'die/das']);
 
 const isObject = (v: unknown): v is Loose => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
@@ -46,11 +51,29 @@ type FiniteForm = (lemma: string, form: string) => boolean;
 
 const lower = (text: string) => bare(text).toLocaleLowerCase('de-DE');
 
-/** Knows the verbs given and those that follow no rule. Of any other it says no, so the main-clause check stays shut. */
+/** Every word of a sentence with its token's lemma and gloss; a phrase learned as one token gives several. */
+const wordsOf = (tokens: readonly Token[]) => tokens.flatMap((token) => token.text.split(' ').map((text) => ({ ...token, text })));
+
+/** An infinitive as a lemma writes it: lower case, ending in n. Many other words look like that too. */
+const maybeVerb = (lemma: string) => /^\p{Ll}+n$/u.test(lemma);
+/** A form the rule makes of the lemma that is not the lemma itself ("liegt" of liegen): nothing but a verb has one. */
+const conjugated = (lemma: string, form: string) => maybeVerb(lemma) && form !== lemma && regularForms(lemma).includes(form);
+
+/**
+ * The verbs given, in every form their tables make; the verbs that follow no rule (sein, haben, the modals…); and a verb only met
+ * in a sentence, in the forms the rule makes. Its form that equals the lemma ("wo liegen …?") counts only once the lemma is met conjugated:
+ * "gestern" or "morgen" never are.
+ */
 function finiteForms(words: readonly Word[]): FiniteForm {
   const known = new Map<string, Set<string>>();
+  const met = new Set<string>();
   for (const word of words) {
-    if (word.type !== 'verb') continue;
+    for (const sentence of Array.isArray(word?.sentences) ? word.sentences : []) {
+      for (const token of Array.isArray(sentence?.tokens) ? sentence.tokens : []) {
+        if (typeof token?.lemma === 'string' && typeof token.text === 'string' && conjugated(token.lemma, lower(token.text))) met.add(token.lemma);
+      }
+    }
+    if (word?.type !== 'verb') continue;
     try {
       // A separable verb is asked about without its prefix, which stands apart.
       known.set(word.lemma, new Set(Object.values(conjugate(word)).map((form) => form.split(' ')[0]!)));
@@ -58,17 +81,41 @@ function finiteForms(words: readonly Word[]): FiniteForm {
       // The bank check names a verb that cannot be conjugated.
     }
   }
-  return (lemma, form) => known.get(lemma)?.has(form) ?? irregularForms(lemma)?.includes(form) ?? false;
+  return (lemma, form) =>
+    (known.get(lemma)?.has(form) ?? irregularForms(lemma)?.includes(form) ?? false) ||
+    conjugated(lemma, form) ||
+    (form === lemma && met.has(lemma));
 }
 
-/** "Entschuldigung, wo ist der Bahnhof?": one or two openers, a comma, a W-word, at once a finite verb, and no further comma. */
+/** One or two greetings or names: all that may stand before the comma. */
+function areOpeners(words: readonly Token[]): boolean {
+  let count = 0;
+  for (let i = 0; i < words.length; i++, count++) {
+    const next = words[i + 1];
+    if (next && OPENERS.has(`${lower(words[i]!.text)} ${lower(next.text)}`)) i++;
+    else if (!OPENERS.has(lower(words[i]!.text)) && !NAME_GLOSS.test(words[i]!.gloss)) return false;
+  }
+  return count >= 1 && count <= MAX_OPENERS;
+}
+
+/** A noun, as "welche Farbe" or "wie viele Kinder" have one: not the formal Sie, not a name. */
+const isNoun = (word: Token | undefined) => word !== undefined && /^\p{Lu}/u.test(word.lemma) && word.lemma !== 'Sie' && !NAME_GLOSS.test(word.gloss);
+
+/**
+ * "Entschuldigung, wo ist der Bahnhof?": one or two openers, a comma, a W-word (with its "viel" or noun), at once a finite verb,
+ * and no further comma.
+ */
 function isQuestionAfterOpener(sentence: Sentence, finite: FiniteForm): boolean {
-  const { tokens } = sentence;
-  const at = tokens.findIndex((t, i) => i > 0 && tokens[i - 1]!.text.endsWith(',') && W_WORD.test(lower(t.text)));
-  if (at < 1 || at > MAX_OPENER_WORDS) return false;
-  const opens = tokens.slice(0, at).every((t) => OPENERS.has(lower(t.text)) || NAME_GLOSS.test(t.gloss));
-  const verb = tokens[at + 1];
-  return opens && verb !== undefined && finite(verb.lemma, lower(verb.text)) && !tokens.slice(at).some((t) => t.text.endsWith(','));
+  const words = wordsOf(sentence.tokens);
+  const at = words.findIndex((w, i) => i > 0 && words[i - 1]!.text.endsWith(',') && W_WORD.test(lower(w.text)));
+  if (at < 1 || !areOpeners(words.slice(0, at))) return false;
+  const asks = lower(words[at]!.text);
+  let next = at + 1;
+  const much = asks === 'wie' && /^viele?$/.test(lower(words[next]?.text ?? ''));
+  if (much) next++;
+  if ((much || asks.startsWith('welche')) && isNoun(words[next])) next++;
+  const verb = words[next];
+  return verb !== undefined && finite(verb.lemma, lower(verb.text)) && !words.slice(at).some((w) => w.text.endsWith(','));
 }
 
 type Need = (ok: boolean, message: string) => void;
@@ -99,6 +146,7 @@ function sentenceShape(s: unknown, need: Need): void {
   const inside = (i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < (s.tokens as unknown[]).length;
   need(inside(s.target), 'target index is outside the sentence');
   need(s.targetPrefix === undefined || (inside(s.targetPrefix) && s.targetPrefix !== s.target), 'prefix index is wrong');
+  need(s.also === undefined || (Array.isArray(s.also) && s.also.every(isText)), 'also must be a list of sentences');
 }
 
 function schema(word: Loose, fail: (message: string) => void): boolean {
@@ -116,8 +164,14 @@ function schema(word: Loose, fail: (message: string) => void): boolean {
   if (word.type === 'verb') {
     need(word.infinitive === word.lemma, 'infinitive must equal the lemma');
     need(word.prefix === null || isText(word.prefix), 'prefix must be the separable prefix or null');
-    need(word.auxiliary === 'hat' || word.auxiliary === 'ist', 'auxiliary must be hat or ist');
-    need(isText(word.participle), 'participle is missing');
+    const past = word.pastInstead;
+    if (past === undefined) {
+      need(word.auxiliary === 'hat' || word.auxiliary === 'ist', 'auxiliary must be hat or ist');
+      need(isText(word.participle), 'participle is missing');
+    } else {
+      need(isObject(past) && isText(past.form) && isText(past.verb), 'pastInstead needs the past form and its verb');
+      need(word.auxiliary === null && word.participle === null, 'with pastInstead there is no auxiliary and no participle');
+    }
     need(isText(word.erForm), 'er-form is missing');
   }
   need(Array.isArray(word.sentences) && word.sentences.length === 2, 'a word needs exactly two sentences');
@@ -147,6 +201,22 @@ function sentenceRules(word: Word, sentence: Sentence, spelling: Spelling, finit
     }
   }
   for (const token of sentence.tokens) spell(bare(token.text), spelling, at);
+  for (const other of sentence.also ?? []) {
+    const words = other.split(' ');
+    if (other === sentence.de || words.length !== sentence.de.split(' ').length) at(`also "${other}": the same words but for the article`);
+    if (!SENTENCE_CHARACTERS.test(other)) at(`also "${other}": a character a beginner cannot type back`);
+    for (const word of words) spell(bare(word), spelling, at);
+  }
+}
+
+/** Write has the learner type the first sentence. Where that gives an article to a noun said with either, `also` holds the other. */
+function otherArticle(word: Word, either: ReadonlySet<string>, fail: (message: string) => void): void {
+  const { de, tokens, also } = word.sentences[0]!;
+  const asks = tokens.some((token, i) => {
+    const before = tokens[i - 1];
+    return either.has(token.lemma) && bare(token.text) === token.lemma && before !== undefined && DETERMINERS.has(before.lemma) && !READS_ALIKE.test(lower(before.text));
+  });
+  if (asks && also === undefined) fail(`"${de}": say in "also" how it reads with the other article ([] if the same)`);
 }
 
 function spell(text: string, spelling: Spelling, fail: (message: string) => void): void {
@@ -176,7 +246,8 @@ export function checkBank(files: readonly ChapterFile[], spelling: Spelling): st
   const sentences = new Set<string>();
   const frames = new Map<string, Set<string>>();
   const everyWord = files.flatMap((file) => (Array.isArray(file.words) ? file.words : []));
-  const finite = finiteForms(everyWord.filter((word) => word?.type === 'verb'));
+  const finite = finiteForms(everyWord);
+  const either = new Set(everyWord.flatMap((word) => (word?.type === 'noun' && EITHER_ARTICLE.has(word.article as string) ? [word.lemma] : [])));
 
   for (const file of files) {
     if (file.book !== 'A1' || !Number.isInteger(file.chapter) || !Array.isArray(file.words)) {
@@ -201,8 +272,9 @@ export function checkBank(files: readonly ChapterFile[], spelling: Spelling): st
         } catch (error) {
           fail((error as Error).message);
         }
-        spell(word.participle, spelling, fail);
+        for (const form of [word.participle, word.pastInstead?.form, word.pastInstead?.verb]) if (form) spell(form, spelling, fail);
       }
+      otherArticle(word, either, fail);
       if (word.type === 'noun' && word.plural) spell(word.plural, spelling, fail);
 
       for (const sentence of word.sentences) {

@@ -1,4 +1,4 @@
-import { SENTENCES } from '../content/load.ts';
+import { loadBank } from '../content/load.ts';
 import type { Sentence } from '../content/types.ts';
 import { shuffle, type Random } from '../engine/random.ts';
 import { matchTyping } from '../typing/match.ts';
@@ -35,7 +35,8 @@ export function typing(random: Random): Screen {
   };
 
   const run = (minutes: number) => {
-    const queue = shuffle(SENTENCES, random);
+    // Empty until the sentences arrive; the field takes the focus at once, so a phone opens its keyboard on the tap.
+    let queue: readonly Sentence[] = [];
     const typed: Sentence[] = [];
     let position = 0;
     let deadline: number | undefined;
@@ -97,6 +98,7 @@ export function typing(random: Random): Screen {
     };
 
     field.addEventListener('input', () => {
+      if (!queue.length) return;
       if (over()) return end();
       if (deadline === undefined) {
         if (!field.value) return;
@@ -114,7 +116,7 @@ export function typing(random: Random): Screen {
     field.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') {
         event.preventDefault();
-        if (!event.repeat && matchTyping(current().de, field.value).done) advance();
+        if (!event.repeat && queue.length && matchTyping(current().de, field.value).done) advance();
       }
       // The letters are coloured from the start of the line, so the cursor stays at the end.
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home'].includes(event.key)) event.preventDefault();
@@ -131,8 +133,17 @@ export function typing(random: Random): Screen {
       umlautKeys([field]),
       note,
     );
-    load();
     field.focus();
+    loadBank().then(
+      ({ sentences }) => {
+        // The learner may have left meanwhile.
+        if (!field.isConnected) return;
+        queue = shuffle(sentences, random);
+        load();
+        if (field.value) field.dispatchEvent(new Event('input'));
+      },
+      () => (note.textContent = TEXT.loadFailed),
+    );
   };
 
   const finish = (typed: Sentence[]) => {
