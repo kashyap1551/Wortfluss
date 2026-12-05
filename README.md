@@ -33,6 +33,6 @@ Node 24. `npm ci`, then `npm run dev`. The judge's function does not run in this
 
 ## Built with
 
-Vite and TypeScript without a UI framework, one Vercel function, Groq, Vitest, Playwright with axe, ESLint. Fonts: Libre Baskerville and Source Sans 3 (OFL).
+Vite and TypeScript without a UI framework, one Vercel function, Groq, Vitest, Playwright with axe, ESLint. Fonts: Bricolage Grotesque and Atkinson Hyperlegible (OFL), served by the site itself.
 
 Directed by a product management student, built with Claude Code.
