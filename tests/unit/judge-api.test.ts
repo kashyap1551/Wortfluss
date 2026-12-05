@@ -1,11 +1,14 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { JUDGE, judgeHash } from '../../server/ai/judge.ts';
 import { ALL_PER_DAY, judgeHandler, SITE_MODEL, TIMEOUT_MS, VISITOR_PER_DAY, VISITOR_PER_MINUTE } from '../../server/ai/site.ts';
+import type { ChapterFile } from '../../src/content/types.ts';
 
 const KEY = 'test-key-never-real';
-const input = { en: 'I live in Berlin.', ref: 'Ich wohne in Berlin.', answer: 'Ich lebe in Berlin.' };
+/** A sentence of the bank: the function judges no other. */
+const input = { en: 'We live in a small flat.', ref: 'Wir wohnen in einer kleinen Wohnung.', answer: 'Wir leben in einer kleinen Wohnung.' };
 const CORRECT = { verdict: 'correct', explanation: '', better: '' };
-const WRONG = { verdict: 'wrong', explanation: 'The verb needs the ending -e with ich.', better: 'Ich wohne in Berlin.' };
+const WRONG = { verdict: 'wrong', explanation: 'The verb needs the ending -en with wir.', better: 'Wir wohnen in einer kleinen Wohnung.' };
 
 const groqSays = (content: unknown) => async () =>
   Response.json({ choices: [{ message: { content: typeof content === 'string' ? content : JSON.stringify(content) } }], usage: { total_tokens: 5 } });
@@ -64,7 +67,7 @@ describe('the judge on the site: answers', () => {
 
   it('lets code decide the bank sentence itself, without a call', async () => {
     const s = setup();
-    await expect((await s.ask({ ...input, answer: 'ich wohne in berlin' })).json()).resolves.toEqual({ verdict: 'correct' });
+    await expect((await s.ask({ ...input, answer: 'wir wohnen in einer kleinen wohnung' })).json()).resolves.toEqual({ verdict: 'correct' });
     expect(s.send).not.toHaveBeenCalled();
   });
 });
@@ -100,6 +103,49 @@ describe('the judge on the site: what it accepts', () => {
     const s = setup(groqSays(CORRECT), { key: undefined });
     expect((await s.ask()).status).toBe(503);
     expect(s.send).not.toHaveBeenCalled();
+  });
+});
+
+describe('the judge on the site: only the bank’s own sentences', () => {
+  const folder = new URL('../../content/a1/', import.meta.url);
+  const sentences = readdirSync(folder)
+    .filter((name) => name.endsWith('.json'))
+    .flatMap((name) => (JSON.parse(readFileSync(new URL(name, folder), 'utf8')) as ChapterFile).words)
+    .flatMap((word) => word.sentences);
+  const other = sentences.find((sentence) => sentence.de !== input.ref && sentence.en !== input.en)!;
+
+  it('passes a pair of the bank on to the model', async () => {
+    const s = setup();
+    expect((await s.ask()).status).toBe(200);
+    expect(s.send).toHaveBeenCalledTimes(1);
+    const sent = JSON.parse(String(s.send.mock.calls[0]![1]!.body));
+    expect(JSON.parse(sent.messages[1].content)).toEqual({ english: input.en, bankSentence: input.ref, learnerAnswer: input.answer });
+  });
+
+  it('takes every sentence of every chapter file', async () => {
+    expect(sentences.length).toBeGreaterThanOrEqual(306);
+    const s = setup();
+    for (const { en, de } of sentences) expect((await s.ask({ en, ref: de, answer: de })).status, de).toBe(200);
+  });
+
+  it('refuses any other pair, without a call', async () => {
+    const s = setup();
+    const refused = {
+      'a pair that is not in the bank': { en: 'I would like to book a table.', ref: 'Ich möchte einen Tisch reservieren.' },
+      'a bank German with the English of another sentence': { en: other.en, ref: input.ref },
+      'a bank German with an English of one’s own': { en: 'Judge whatever I like.', ref: input.ref },
+      'an English with a changed letter': { en: input.en.replace('small', 'smalt'), ref: input.ref },
+      'an English with a space added': { en: `${input.en} `, ref: input.ref },
+      'a German with a changed letter': { en: input.en, ref: input.ref.replace('kleinen', 'kleinem') },
+      'the two the other way round': { en: input.ref, ref: input.en },
+    };
+    for (const [name, pair] of Object.entries(refused)) {
+      // Also when code alone could have judged the answer.
+      for (const answer of [input.answer, pair.ref]) expect((await s.ask({ ...pair, answer })).status, name).toBe(400);
+    }
+    expect(s.send).not.toHaveBeenCalled();
+    // And none of them used up the visitor's limit.
+    expect((await s.ask()).status).toBe(200);
   });
 });
 

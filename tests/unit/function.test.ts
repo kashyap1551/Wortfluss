@@ -27,12 +27,13 @@ describe('the Vercel function as built', () => {
         }
         const target = join(out, file.replace(/\.ts$/, '.js'));
         mkdirSync(dirname(target), { recursive: true });
-        writeFileSync(target, ts.transpileModule(source, { compilerOptions: { ...options, noEmit: false }, fileName: file }).outputText);
+        // The chapter files go along as they are.
+        writeFileSync(target, file.endsWith('.ts') ? ts.transpileModule(source, { compilerOptions: { ...options, noEmit: false }, fileName: file }).outputText : source);
       }
       writeFileSync(join(out, 'package.json'), '{"type":"module"}');
       const script = `
         const { POST } = await import(${JSON.stringify(pathToFileURL(join(out, 'api/judge.js')).href)});
-        const body = JSON.stringify({ en: 'I live in Berlin.', ref: 'Ich wohne in Berlin.', answer: 'Ich lebe in Berlin.' });
+        const body = JSON.stringify({ en: 'We live in a small flat.', ref: 'Wir wohnen in einer kleinen Wohnung.', answer: 'Wir leben in einer kleinen Wohnung.' });
         const response = await POST(new Request('https://example.test/api/judge', { method: 'POST', headers: { 'content-type': 'application/json' }, body }));
         console.log(response.status);
       `;

@@ -1,5 +1,6 @@
 /** The judge as the site runs it: what may be asked, how often, and what counts as an answer. `api/judge.ts` serves it. */
 import { createHash, randomBytes } from 'node:crypto';
+import { isBankSentence } from './bank.ts';
 import { groqClient, GroqError, RateLimitError } from './groq.ts';
 import { isText, parseObject } from './json.ts';
 import { decideByCode, isOneSentence, judge, MAX_EXPLANATION_WORDS, wordCount, type Judgement, type JudgeInput } from './judge.ts';
@@ -43,14 +44,14 @@ function limiter(now: () => number): (address: string) => boolean {
   };
 }
 
-/** Exactly { en, ref, answer }, each a text of at most 200 characters. */
+/** Exactly { en, ref, answer }, each a text of at most 200 characters; en and ref are one sentence of the bank. */
 function readInput(body: string): JudgeInput | null {
   if (body.length > MOST_BODY) return null;
   const value = parseObject(body);
   if (!value || Object.keys(value).sort().join() !== 'answer,en,ref') return null;
   const fits = (text: unknown): text is string => isText(text) && text.length <= MOST_CHARACTERS;
   const { en, ref, answer } = value;
-  return fits(en) && fits(ref) && fits(answer) ? { en, ref, answer } : null;
+  return fits(en) && fits(ref) && fits(answer) && isBankSentence(en, ref) ? { en, ref, answer } : null;
 }
 
 /** What goes to the browser, or null when the model's answer is not good enough to show. */

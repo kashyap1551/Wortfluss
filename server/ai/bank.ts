@@ -1,0 +1,14 @@
+/**
+ * The sentences the judge may be asked about: those of the chapter files the site is built from, and no others.
+ * The files are imported, so Vercel's build puts them into the function. One import for each chapter (a test checks that none is missing).
+ */
+import k01 from '../../content/a1/k01.json' with { type: 'json' };
+
+const CHAPTERS = [k01];
+
+const key = (en: string, de: string) => JSON.stringify([en, de]);
+
+const pairs = new Set(CHAPTERS.flatMap((chapter) => chapter.words.flatMap((word) => word.sentences.map(({ en, de }) => key(en, de)))));
+
+/** True only for exactly the English and the German of one sentence. */
+export const isBankSentence = (en: string, de: string): boolean => pairs.has(key(en, de));
