@@ -1231,12 +1231,12 @@
       "plural": "Entschuldigungen",
       "sentences": [
         {
-          "de": "Entschuldigung, ist das der Bahnhof?",
-          "en": "Excuse me, is that the station?",
+          "de": "Entschuldigung, wo ist der Bahnhof?",
+          "en": "Excuse me, where is the station?",
           "tokens": [
             {"text": "Entschuldigung,", "lemma": "Entschuldigung", "gloss": "excuse me"},
+            {"text": "wo", "lemma": "wo", "gloss": "where"},
             {"text": "ist", "lemma": "sein", "gloss": "is"},
-            {"text": "das", "lemma": "der/die/das", "gloss": "that"},
             {"text": "der", "lemma": "der/die/das", "gloss": "the"},
             {"text": "Bahnhof?", "lemma": "Bahnhof", "gloss": "station"}
           ],

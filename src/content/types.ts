@@ -15,7 +15,8 @@ export interface Sentence {
   targetPrefix?: number;
 }
 
-export type Article = 'der' | 'die' | 'das' | 'der/die';
+/** Two articles with a stroke: a person of either sex (der/die Kranke), or a thing both are said of (der/das Joghurt). */
+export type Article = 'der' | 'die' | 'das' | 'der/die' | 'der/das' | 'die/das';
 
 interface BaseWord {
   /** Unique in the whole bank. */
