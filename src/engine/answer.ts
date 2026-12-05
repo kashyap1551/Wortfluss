@@ -43,3 +43,10 @@ export function checkSentence(sentence: { de: string; also?: readonly string[] }
   const tried = [sentence.de, ...(sentence.also ?? [])].map((as) => ({ ...checkAnswer(as, typed, options), as }));
   return tried.find((v) => v.exact) ?? tried.find((v) => v.correct) ?? tried[0]!;
 }
+
+/**
+ * What the "Written:" line shows after an answer that counted but was spelled out: the sentence meant (Write), or the
+ * word or words of the gap (Fill), exactly as written, with its own last mark (?, !, the point of k.o.) and nothing added.
+ */
+export const written = (verdict: { as?: string }, expected: readonly string[]): string => verdict.as ?? expected.join(' … ');
+
