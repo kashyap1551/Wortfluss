@@ -13,7 +13,7 @@ A complete beginner opens wortfluss, taps one button, picks how many new words t
 - **Who is it for?** Complete beginners, anywhere, with English as their help language. The owner and a friend, who learn German at A1–A2 level, are the first testers.
 - **Why sentences, not flashcards?** A word learned inside a sentence, and then produced by the learner, sticks better than a word only recognised (the generation effect, v1's founding idea).
 - **Why no account?** A short session should start in one tap. Wortfluss saves nothing; the only thing that leaves the browser is what the learner types, to be judged (§3).
-- **Where does AI come in?** At build time and live (the owner's decision, 2026-12-05). At build time AI (Claude Code) writes the bank's sentences, translations and glosses; code checks every one; a separate review pass and the reviewer read them before they ship. Live, a language model on Groq does two things: it **judges what the learner types** (it accepts other correct German with the same meaning, and explains a mistake in one short English sentence), and it **writes fresh sentences** for later tests in a session. The first time a learner meets a word, the sentence is always a checked one from the bank. A fresh sentence is shown only if it passes the code checks and an AI grammar check; otherwise the bank's sentence is shown. Fresh sentences are labelled as made by AI. Daily limits apply per visitor and overall; when one is reached, the site falls back to the bank and the normal check. None of this goes on the site before the test of §4 has passed.
+- **Where does AI come in?** At build time and live (the owner's decision, 2026-12-05). At build time AI (Claude Code) writes the bank's sentences, translations and glosses; code checks every one; a separate review pass and the reviewer read them before they ship. Live, a language model on Groq does two things: it **judges what the learner types** (it accepts other correct German with the same meaning, and explains a mistake in one short English sentence), and it **writes fresh sentences** for later tests in a session. The first time a learner meets a word, the sentence is always a checked one from the bank. A fresh sentence is shown only if it passes the code checks and an AI grammar check; otherwise the bank's sentence is shown. Fresh sentences are labelled as made by AI. Daily limits apply per visitor and overall; when one is reached, the site falls back to the bank and the normal check. Each of the two goes on the site only after its test of §4 has passed: the judge has, fresh sentences have not.
 - **Is it the official Klett material?** No. Wortfluss follows the word list of the *Netzwerk neu* A1 glossary as its syllabus, but writes its own sentences and English. It is not affiliated with Klett.
 
 ## 3. Scope
@@ -48,6 +48,11 @@ A complete beginner opens wortfluss, taps one button, picks how many new words t
 - Fresh sentences: 40 sentences for 20 words of chapter 1. **Pass:** at least 30 usable (past the code checks and the AI grammar check), and the reviewer, reading every usable one, finds no real German error.
 
 **Fail:** that AI feature does not go on the site; change the instructions or the model and test again. The bank and the normal check need no AI.
+
+**Result (run by the owner, 2026-12-05; `docs/ai-eval/day0-results.md`):**
+- Judge: **passed** on `openai/gpt-oss-120b` (22/22 mistakes judged wrong, 0/20 correct answers refused). It goes on the site, on the Write card (round W-3).
+- Fresh sentences: **failed once** (28 of 40 usable after the run stopped at the daily limit; 2 German and 5 English errors among the usable ones).
+- **One retry, then drop** (owner's decision): stricter rules and a new sample, same bar. If it fails, fresh sentences are dropped from the product: §3 item 9 and the fresh part of §2 no longer apply.
 
 ## 5. Content rules (summary; the full rules are in CLAUDE.md)
 

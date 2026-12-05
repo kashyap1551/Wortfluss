@@ -62,3 +62,29 @@ Newest at the bottom. "W-1" marks choices made while building round W-1 that PRD
 - Part 2 is never reported as PASS by the script: at best "COUNT MET", until the reviewer has read the sentences.
 - The switches are read from the terminal only; `.env.local` is read for `GROQ_API_KEY` alone, and only when both switches are set.
 
+
+## W-3: what the Day-0 test decided (owner, in chat, 2026-12-05)
+
+- The judge passed on `openai/gpt-oss-120b` and failed on `openai/gpt-oss-20b`. Fresh sentences failed. Results: `docs/ai-eval/day0-results.md`.
+- **The judge goes live. Fresh sentences get one retry with stricter rules; if they fail again, they are dropped.**
+
+## W-3: the live judge
+
+- Choices the round did not state: `en` and `ref` are held to 200 characters like the answer, an empty text is refused, and the request must be `application/json` (so another site's page cannot send it without being asked first). Every refusal is 400.
+- The function does not check that `en` and `ref` come from the bank. Anyone can therefore ask it to judge their own sentences, inside the limits.
+- A visitor is the SHA-256 of a random daily salt and the address in `x-forwarded-for`, which Vercel writes itself (vercel.com/docs/headers/request-headers, read 2026-12-05). The day is the UTC day. A judgement counts when the model is asked, also if it then fails.
+- The model's answer is shown only if the explanation is one sentence of at most 25 words on one line, and the better sentence is one line of at most 200 characters.
+- Groq is asked once: no waiting out a 429. A failure writes one line to the function's log with the status only, never the key, the address or the answer.
+- The browser stops at 30 checks a day (UTC), counted in `localStorage`. This one number is the only thing kept; the privacy page says so.
+- While the judge is asked, the card shows "Checking your answer…" and its buttons are off.
+- The privacy page is `#/privacy`. The link on the Write card opens it in a new tab, so the session is not lost. The home footer links to it too.
+- The privacy page names Groq's page by title and date without its address, so that the built site holds no "groq.com" (a test). The address: `console.groq.com/docs/your-data`.
+- `tsconfig.json` has `rewriteRelativeImportExtensions`. Without it Vercel's build succeeds and the function fails to start, because the compiled files still import `.ts` files (seen with `vercel build`, CLI 68.6.0, on 2026-12-05; with it the built function loaded and answered). `tests/unit/function.test.ts` holds this.
+- `package.json` asks for Node `24.x` instead of `>=24`: Vercel reads this field, and an open range would likely give a newer major than the one the project uses.
+
+## W-3: the retry of fresh sentences (instructions version 2, hash `664f74fdd951`)
+
+- Code checks added for fresh sentences only (the bank is reviewed by people): "(female)" in the English or in a gloss only if the word's own English has it; no comma before dass, weil, wenn, ob, welche, welcher, welches, wie, was or wo, also welchen and welchem. The second check also refuses a main clause such as "Hallo, wie geht es dir?".
+- Name agreement and negation are left to the instructions of writer and checker; the writer is now told which names are women's and which men's.
+- The new sample: seed 20261206, from the words of Kapitel 1 that the first test did not use, spread as before.
+- `npm run eval:ai -- --fresh-only` runs the retry alone. Without it the run has both parts, now with the new sample.

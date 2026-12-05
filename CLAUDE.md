@@ -6,12 +6,12 @@ Read this first, then `PRD.md` (the product), `docs/HANDOFF.md` (state) and `doc
 
 A static site for complete beginners learning German words inside short sentences, with no account, plus a calm typing page.
 Chalkboard look. The word list follows the A1 textbook *Netzwerk neu* chapter by chapter; every sentence and all English are our own.
-Nothing is saved, nothing is sent, and the live site calls no AI and no other host.
-That changes only when the live AI of PRD §3 goes on the site (owner's decision, 2026-12-05); today `server/ai/` is used by the test alone.
+Since W-3 one thing leaves the browser: a Write answer that is not the bank sentence goes to our function `/api/judge`, which asks a model on Groq (owner's decision, 2026-12-05).
+Wortfluss stores nothing the learner types (the browser keeps one count of the day's checks), and the browser calls no other host. Fresh AI sentences are not on the site.
 
 ## Stack
 
-Vite + TypeScript, no UI framework, static output in `dist/`. Vitest (logic), Playwright with axe (browser), ESLint.
+Vite + TypeScript, no UI framework, static output in `dist/`, and one Vercel function (`api/judge.ts`). Vitest (logic), Playwright with axe (browser), ESLint.
 Versions are pinned exactly. All dependencies are dev-only. Fonts are self-hosted in `src/fonts/` (OFL, licences beside them).
 Node 24 (it runs the `.ts` scripts directly, so use only erasable TypeScript and write `.ts` in relative imports).
 
@@ -22,7 +22,7 @@ Node 24 (it runs the `.ts` scripts directly, so use only erasable TypeScript and
 | `npm run dev` | local server |
 | `npm run verify` | tsc, lint, unit tests, content:check, build; one OK line each |
 | `npm run content:check` | the content rules over every chapter file |
-| `npm run eval:ai` | the Day-0 test of the live AI (PRD §4). Without the owner's two switches it only prints its plan. The owner runs it; Claude Code is denied the switch |
+| `npm run eval:ai` | the Day-0 test of the live AI (PRD §4). Without the owner's two switches it only prints its plan. `-- --fresh-only` runs the retry of the fresh sentences alone. The owner runs it; Claude Code is denied the switch |
 | `npm run e2e` | browser tests, desktop and 375 px phone (once: `npx playwright install chromium`) |
 
 GitHub Actions runs `verify` and `e2e` on every push and pull request.
@@ -33,7 +33,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 - `src/content/` types, loader, content rules (`check.ts`). `src/ui/` screens; all visible English is in `src/ui/text.ts`.
 - `content/a1/kNN.json` one file per chapter (the source of truth; one token per line). `content/spelling-allow.json` names and words the dictionary lacks.
 - `tests/unit/`, `e2e/`. `legacy/` is v1, kept as history, not built or tested. `docs/history/` v1's documents.
-- `server/ai/` Groq client, judge, fresh sentences, pacing; never imported by `src/`. `scripts/eval/` the test run; its output goes to `eval-runs/` (ignored).
+- `server/ai/` Groq client, judge, the site's rules for it (`site.ts`, served by `api/judge.ts`), fresh sentences, pacing; never imported by `src/`. `src/judge/client.ts` asks `/api/judge`. `scripts/eval/` the test run; its output goes to `eval-runs/` (ignored).
 - `local/` (ignored by git) the Klett glossary extract. `scripts/glossary/` the extractor that makes it.
 
 ## Never break
@@ -43,7 +43,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 2. Nothing moves on by itself. Every card waits for the learner.
 3. Answer checking is lenient on case, spaces and final punctuation, and accepts ae/oe/ue/ss for ä/ö/ü/ß (that direction only, then shows the exact spelling). Never lenient on the word itself.
 4. Verb tables come from code (`conjugate`), never typed per word and never from AI.
-5. No accounts, tracking, analytics, ads, or run-time network calls. No paid service.
+5. No accounts, tracking, analytics or ads. No paid service. The only run-time call is the Write card's `/api/judge`; no key ever reaches the browser. The judge's text, shape and settings are pinned by hash: change them only on purpose, with a new test.
 6. A word is learned in a sentence. A verb is met in a sentence with its form in use.
 
 ## Content rules
@@ -89,5 +89,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-2 (branch `w-2-ai-test`) built the AI layer and its Day-0 test. The owner runs `npm run eval:ai`, then the reviewer reads the fresh sentences.
-**No screen or deploy work for the live AI before that test has passed.** Kapitel 1 passed its own test (W-1: no German error in 306 sentences). Details and open points: `docs/HANDOFF.md`.
+Round W-3 (branch `w-3-live-judge`, carries W-2) put the judge on the Write card after it passed the Day-0 test (`docs/ai-eval/day0-results.md`), prepared one retry of the fresh sentences (`npm run eval:ai -- --fresh-only`, run by the owner) and added the README.
+**No screen or deploy work for fresh sentences before that retry has passed; if it fails, they are dropped.** The owner's deploy steps and the open points: `docs/HANDOFF.md`.

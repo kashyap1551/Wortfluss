@@ -1,27 +1,31 @@
 # Handoff
 
-## State (2026-12-05, end of round W-2, branch `w-2-ai-test`, not merged)
+## State (2026-12-05, end of round W-3, branch `w-3-live-judge`, not merged)
 
-- `main` holds v2 and Kapitel 1 (pull request #1, merged). The reviewer read all 306 sentences: no German error; four English lines fixed on this branch.
-- The Wortfluss screen words are approved (`docs/WORDING.md`).
-- PRD updated for the live AI (owner's decision).
-- Built: `server/ai/` (Groq client, judge, fresh sentences, pacing) and the Day-0 test `npm run eval:ai`. No screen change, no deploy change.
-- **The test has not been run.** No call to Groq has ever been made from this code: the client and the run are tested against stand-ins only. The first real run is also the first proof that Groq accepts the request as written.
+- `main` holds v2 and Kapitel 1 (pull request #1). W-2 is not merged; this branch carries it.
+- **Day-0 test** (run by the owner): the judge passed on `openai/gpt-oss-120b`, fresh sentences failed (`docs/ai-eval/day0-results.md`).
+- **Live judge built:** `api/judge.ts` (Vercel function) → `server/ai/site.ts`; browser side `src/judge/client.ts`, the Write card, the privacy page `#/privacy`. Judge text version 1, hash `a3f3cbffb8bd`, pinned by a test.
+- **Fresh sentences:** instructions version 2, hash `664f74fdd951`, stricter code checks, a new sample. Nothing of them is on the site.
+- `README.md` is new and a DRAFT. New screen words are DRAFT in `docs/WORDING.md`.
+- **Not deployed.** The function was built with `vercel build` and called on this computer with no key and a stand-in for Groq. It has never run on Vercel and has never called Groq from the site's code. On 2026-12-05 the live link answered, and `/api/judge` there did not exist yet.
 
-## Next
+## Next, for the owner
 
-1. The owner puts `GROQ_API_KEY=...` into `.env.local` and runs the test in his own terminal (about 134 calls, about 133,000 tokens, about 17 minutes). The command is printed by `npm run eval:ai` without the switches. If it stops early, run it again; finished calls are kept.
-2. The reviewer reads the output in `eval-runs/run-*.txt`: both judge results, and every usable fresh sentence.
-3. If it passes: design the live step (server function, screens, labels, privacy line, limits). If it fails: change instructions or model, raise the version, run again.
-4. Chapters 2–12.
+1. Approve or change the DRAFT words and the README.
+2. Retry of fresh sentences, in his own terminal: the command that `npm run eval:ai -- --fresh-only` prints (60 calls, about 11 minutes by the script's estimate). Best on a day when the Groq account has not been used much (see below). Then the reviewer reads every usable sentence. A fail: record in PRD.md and DECISIONS that fresh sentences are dropped.
+3. In Groq (console.groq.com/keys): create a new key used only by Wortfluss. In Data Controls (console.groq.com/settings/data-controls) he may switch on Zero Data Retention.
+4. In Vercel: the project → Environment Variables → add `GROQ_API_KEY` with that key, for Production (and Preview, to try a preview), marked sensitive → Save.
+5. Merge when content, then redeploy (Deployments → the ⋯ of the latest production deployment → Redeploy). A new variable reaches only new deployments.
+6. Check on the live site: on a Write card, type another correct sentence (expect "Correct. That is another right way to say it."), then a wrong one (expect an explanation and "Suggested by AI:"). If the card says the check is not available, the function's log in Vercel has one line naming the reason.
 
-## Open points for the live step
+## Open points
 
-- **How far the limits reach.** By the test's estimate a judgement is about 800 tokens: with 200,000 tokens a day that is about 250 judgements a day per model for all visitors together, and about 9 a minute. Fresh sentences share the allowance. The test's output gives the real figures; the owner's limits page gives the real limits.
-- **Limits per visitor** need counting somewhere, and PRD says Wortfluss stores nothing. To be decided.
-- **Spelling at run time.** The fresh-sentence code checks need the dictionary on the server. `dictionary-de` is GPL and today a dev tool only. To be decided.
-- **Glosses of fresh sentences** are checked by code for presence only; no AI call judges them. The reviewer should read them in the test output.
-- A learner's answer has no length limit yet; the server function needs one.
+- **How many judgements a day there really are.** In the test a judgement used about 650 tokens. Groq stopped the run saying 198,851 of 200,000 tokens were used, while the run's own count for that model was 75,338. A likely reason (not confirmed): the daily limit counts each request's prompt plus the 1,000 tokens it may answer with. That gives roughly 130 judgements a day and 5 a minute for all visitors together; counting what is really used, roughly 300 and 12. The first figure is below the function's own 200. Lowering the judge's `maxTokens` would change its pinned hash and needs a decision. The owner's limits page shows the real use.
+- Limits count per Groq organisation, not per key: the live judge, a test run and anything else on that account share them.
+- Limits in the function are per running instance and start again when an instance does.
+- The function judges any `en`, `ref` and answer of up to 200 characters, not only bank sentences. Anyone can spend the day's allowance; the site then falls back. If that happens, check the pair against the bank in the function.
+- PRD §3 item 8 also names "a learner's own sentence"; only the Write card asks the judge.
+- If fresh sentences pass: their live step is still to be designed (the shared limits, and spelling on the server, as `dictionary-de` is GPL and a dev tool only). Their glosses are checked by code for presence only.
 
 ## Older open points
 
@@ -30,4 +34,4 @@
 - A session of 5 words has only 3 in progress at most, so the longest gap (6) is rarely reached near the end.
 - The compact script used to write Kapitel 1 was temporary and is not committed; edit `content/a1/k01.json` directly. For later chapters, writing token by token in JSON is slow: consider committing an authoring format.
 - The spelling check cannot judge grammar, and each entry in `content/spelling-allow.json` is trusted: add with care.
-- Not published yet. Vercel: framework preset Vite, build `npm run build`, output `dist`.
+- Chapters 2–12.
