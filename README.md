@@ -4,9 +4,17 @@ German words in real sentences, for complete beginners, with no account. **Live:
 
 The word list follows the A1 textbook *Netzwerk neu* (Klett) chapter by chapter; every sentence and all English are our own. Not affiliated with Klett. The A1 word list is complete: all 12 chapters, 1692 words, 3384 sentences.
 
+How it was built, what went wrong and what is left: [a short case study](docs/CASE-STUDY.md) (draft).
+
+![The home page, with a sample German sentence](docs/img/home.png)
+
 ## How a session works
 
 Pick 5, 10 or 20 new words. You meet each word in a sentence, later fill it into that sentence and into a second one, and finally write a whole sentence from its English. Words come back at growing gaps; a wrong answer shows the right one and comes back sooner. Every word of a sentence can be tapped for its meaning, and nothing moves on by itself. At the end you see what you learned, with plurals and verb forms. A second page, "Learn German by typing", is a minute or two of calm typing.
+
+![A gap filled correctly: the word under a green highlighter](docs/img/fill-correct.png)
+
+![The words learned, as tiles with their articles in colour](docs/img/summary.png)
 
 ## Where AI comes in
 
