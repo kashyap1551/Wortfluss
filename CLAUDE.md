@@ -30,7 +30,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 
 ## Where things are
 
-- `src/engine/` session engine, word draw, answer check, seeded random. No DOM. `src/grammar/verbs.ts` verb tables. `src/typing/match.ts`.
+- `src/engine/` session engine, word draw, answer check, seeded random. No DOM. `src/grammar/verbs.ts` verb tables. `src/typing/match.ts` (letters against the input) and `src/typing/run.ts` (a typing run: lines, clock, words at the end).
 - `src/content/` types, loader (each chapter is its own file, fetched when a session or the typing needs the words), content rules (`check.ts`). `src/ui/` screens; all visible English is in `src/ui/text.ts`. Colours, type and shapes are in `src/tokens.css`, the only place a colour is written; `src/styles.css` uses them, and `tests/colours.ts` lists the pairs the contrast test holds against WCAG AA.
 - `content/a1/kNN.json` one file per chapter (the source of truth; one token per line). `content/spelling-allow.json` names and words the dictionary lacks.
 - `tests/unit/`, `e2e/`. `legacy/` is v1, kept as history, not built or tested. `docs/history/` v1's documents.
@@ -41,8 +41,8 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 
 1. `local/` is never committed, never quoted in a document, and none of the glossary's English or example sentences goes into the site.
    Use it only for which word belongs to which chapter, and for grammar facts (article, plural, verb forms).
-2. Nothing moves on by itself. Every card waits for the learner.
-3. Answer checking is lenient on case, spaces and final punctuation, and accepts ae/oe/ue/ss for ä/ö/ü/ß and e for é (that direction only, then shows the exact spelling), in Fill, Write and typing alike. Fill and Write also take *k. o.* for *k.o.* The reason is keyboard access, not German knowledge: many keyboards lack these letters. Never lenient on the word itself.
+2. Nothing moves on by itself. Every card waits for the learner. (The typing page has no cards: since W-15, the owner’s idea, its next line comes by itself once typed.)
+3. Answer checking is lenient on case, spaces and final punctuation, and accepts ae/oe/ue/ss for ä/ö/ü/ß and e for é (that direction only, then shows the exact spelling), in Fill, Write and typing alike. Fill and Write also take *k. o.* for *k.o.* The reason is keyboard access, not German knowledge: many keyboards lack these letters. Typing asks for no punctuation at all (W-15). Never lenient on the word itself.
 4. Verb tables come from code (`conjugate`), never typed per word and never from AI.
 5. No accounts, tracking, analytics or ads. No paid service. The only run-time call is the Write card's `/api/judge`; no key ever reaches the browser. The judge's text, shape and settings are pinned by hash: change them only on purpose, with a new test.
 6. A word is learned in a sentence. A verb is met in a sentence with its form in use.
@@ -101,5 +101,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Rounds W-13 and W-14 (branch `w-13-portfolio`) added the README's pictures and `docs/CASE-STUDY.md`, which the owner has approved. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #10 (W-12) are merged.
+Round W-15 (branch `w-15-typing`) changed the typing page: no punctuation to type, the next line comes by itself, single words in the last 15% of the time. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #11 (W-13 and W-14: the README's pictures and the approved `docs/CASE-STUDY.md`) are merged.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.

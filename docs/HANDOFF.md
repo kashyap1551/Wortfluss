@@ -1,13 +1,13 @@
 # Handoff
 
-## State (2026-12-05, round W-14, branch `w-13-portfolio`, not merged)
+## State (2026-12-05, round W-15, branch `w-15-typing`, not merged)
 
-- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank, the live judge and the new look with its polish. Pull request #10 (W-12) was merged by the reviewer (merge `5dd9c44`), and the reviewer’s live check of it passed (about 10:30 Berlin time).
+- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank, the live judge, the look, the README’s pictures and the approved case study. Pull request #11 (W-13 and W-14) was merged by the reviewer after all 6 checks passed (merge `bf9a088`).
 - **The A1 bank is complete:** 12 chapters, 1692 words, 3384 sentences.
-- **This branch:** three pictures in the README (`npm run readme:shots`) and `docs/CASE-STUDY.md`. No change to the site.
-- **The case study is approved** by the owner (W-14), with the owner’s own two sentences under *Why*.
+- **This branch, the typing page:** punctuation is shown but not typed; the next sentence comes by itself; in the last 15% of the time single words follow, and the end lists sentences and words. The logic is `src/typing/match.ts` and `src/typing/run.ts` (no DOM). Fill and Write are unchanged.
+- **Waiting for the reviewer:** the DRAFT words (*Last seconds: single words.*, *Words you typed*, the typing line, PRD §1 and §3 item 4) and the choices in DECISIONS under W-15.
 - **The owner's standing go:** the reviewer merges each Wortfluss round after reading every new sentence, once all checks are green. Claude Code does not merge.
-- **Loading:** the first page's script is 30 kB (12 kB compressed) and holds no sentence; the home page then fetches Kapitel 1 (118 kB, 23 kB compressed) for its sentence. Four font files, 79 kB in all. Starting a session or the typing fetches the other chapter files.
+- **Loading:** the first page's script is 32 kB (13 kB compressed) and holds no sentence; the home page then fetches Kapitel 1 (118 kB, 23 kB compressed) for its sentence. Four font files, 79 kB in all. Starting a session or the typing fetches the other chapter files.
 - **Judge text** unchanged: version 1, hash `a3f3cbffb8bd`. **Fresh sentences:** version 2, hash `664f74fdd951`; nothing of them is on the site.
 
 ## Next
@@ -19,7 +19,8 @@ Possible steps, for the reviewer to choose; nothing of them is to be built yet.
 
 ## Open points
 
-- **Not checked in Safari or on a real phone.** The browser tests run Chromium, on a desktop screen and an emulated phone.
+- **Not checked in Safari or on a real phone.** The browser tests run Chromium, on a desktop screen and an emulated phone. Most at risk since W-15: the typing field is emptied the moment a line is finished, which may be while a phone keyboard is still composing the word. A composition faked in Chromium came out clean; a real keyboard (Gboard, iOS) may behave otherwise, for instance by putting the old word into the new line.
+- In the typing’s word phase the field is still named *Type the German sentence* (read aloud only): a change of words was not part of W-15.
 - **For the reviewer to decide:**
   - The English cannot lead only to the course's sentence for *Doktorin* (also *Ärztin*), *das Deutsche* (also *die deutsche Sprache*) and *Wir haben noch Kontakt*. Such answers go to the judge.
 - The main-clause check still refuses a main question after another greeting (*Gute Nacht, Also*), after *wie* plus another word (*wie alt, wie lange*), and with a second comma (*Hallo, wie geht es dir, Anna?*). A verb that is neither a bank verb nor irregular is known only in the forms the rule makes. The check cannot see a subordinate clause without one of its words (*Ich glaube, das ist richtig*).
