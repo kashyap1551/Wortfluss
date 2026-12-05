@@ -33,7 +33,7 @@ describe('a verb with sich', () => {
   });
 
   it('is exactly the verbs whose course row has sich', () => {
-    expect(bank.filter((w) => w.type === 'verb' && w.reflexive).map((w) => w.lemma)).toEqual(['verabreden', 'hinlegen', 'freuen']);
+    expect(bank.filter((w) => w.type === 'verb' && w.reflexive).map((w) => w.lemma)).toEqual(['verabreden', 'hinlegen', 'freuen', 'melden', 'orientieren']);
   });
 
   it('is not made of a verb the course lists without sich, though a sentence uses it so', () => {
