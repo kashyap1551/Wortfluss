@@ -24,6 +24,7 @@ Node 24 (it runs the `.ts` scripts directly, so use only erasable TypeScript and
 | `npm run content:check` | the content rules over every chapter file |
 | `npm run eval:ai` | the Day-0 test of the live AI (PRD §4). Without the owner's two switches it only prints its plan. `-- --fresh-only` runs the retry of the fresh sentences alone. The owner runs it; Claude Code is denied the switch |
 | `npm run e2e` | browser tests, desktop and 375 px phone (once: `npx playwright install chromium`) |
+| `npm run readme:shots` | takes the README's three pictures from a fresh build into `docs/img/` (same one-time install) |
 
 GitHub Actions runs `verify` and `e2e` on every push and pull request.
 
@@ -100,5 +101,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-12 (branch `w-12-polish`) polished the new look of W-11: after Check the sentence stays in the card. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #9 (W-11) are merged.
+Round W-13 (branch `w-13-portfolio`) added the README's pictures and `docs/CASE-STUDY.md`, a draft that waits for the owner's own look. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #10 (W-12) are merged.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.

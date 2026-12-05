@@ -1,11 +1,11 @@
 # Handoff
 
-## State (2026-12-05, round W-12, branch `w-12-polish`, not merged)
+## State (2026-12-05, round W-13, branch `w-13-portfolio`, not merged)
 
-- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank, the live judge and the new look of W-11. Pull request #9 (W-11) was merged by the reviewer (merge `4e2dce0`).
+- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank, the live judge and the new look with its polish. Pull request #10 (W-12) was merged by the reviewer (merge `5dd9c44`), and the reviewer’s live check of it passed (about 10:30 Berlin time).
 - **The A1 bank is complete:** 12 chapters, 1692 words, 3384 sentences.
-- **This branch:** polish of the new look (`docs/rounds/W-12.md`): the gap is a tint of the river, the dark panels are clearer, and after Check the sentence stays in the card while the panel only says how it went.
-- **For the reviewer:** look at the screenshots before merging; they are named in the round's report and are not committed.
+- **This branch:** three pictures in the README (`npm run readme:shots`) and `docs/CASE-STUDY.md`. No change to the site.
+- **Waiting for the owner:** the case study is a draft until the owner has read it, and its two sentences under *Why* are the owner’s to write.
 - **The owner's standing go:** the reviewer merges each Wortfluss round after reading every new sentence, once all checks are green. Claude Code does not merge.
 - **Loading:** the first page's script is 30 kB (12 kB compressed) and holds no sentence; the home page then fetches Kapitel 1 (118 kB, 23 kB compressed) for its sentence. Four font files, 79 kB in all. Starting a session or the typing fetches the other chapter files.
 - **Judge text** unchanged: version 1, hash `a3f3cbffb8bd`. **Fresh sentences:** version 2, hash `664f74fdd951`; nothing of them is on the site.
@@ -19,6 +19,7 @@ Possible steps, for the reviewer to choose; nothing of them is to be built yet.
 
 ## Open points
 
+- **Not checked in Safari or on a real phone.** The browser tests run Chromium, on a desktop screen and an emulated phone.
 - **For the reviewer to decide:**
   - The English cannot lead only to the course's sentence for *Doktorin* (also *Ärztin*), *das Deutsche* (also *die deutsche Sprache*) and *Wir haben noch Kontakt*. Such answers go to the judge.
 - The main-clause check still refuses a main question after another greeting (*Gute Nacht, Also*), after *wie* plus another word (*wie alt, wie lange*), and with a second comma (*Hallo, wie geht es dir, Anna?*). A verb that is neither a bank verb nor irregular is known only in the forms the rule makes. The check cannot see a subordinate clause without one of its words (*Ich glaube, das ist richtig*).
