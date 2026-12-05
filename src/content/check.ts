@@ -1,0 +1,154 @@
+/** The rules every content file must keep (CLAUDE.md, "Content rules"). Pure, so each rule has a test with a planted bad example. */
+import { conjugate } from '../grammar/verbs.ts';
+import { bare } from './text.ts';
+import type { ChapterFile, Sentence, Word } from './types.ts';
+
+export const MAX_WORDS = 8;
+export const MAX_FRAME_USERS = 2;
+
+export interface Spelling {
+  correct(word: string): boolean;
+  /** Names and words the dictionary does not know. */
+  allow: ReadonlySet<string>;
+}
+
+type Loose = Record<string, unknown>;
+
+const TYPES = ['noun', 'verb', 'adjective-adverb', 'phrase'];
+const ARTICLES = ['der', 'die', 'das', 'der/die', null];
+const SENTENCE_CHARACTERS = /^[A-Za-zÄÖÜäöüß ,.!?-]+$/;
+
+const isObject = (v: unknown): v is Loose => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
+
+/** The sentence with the learned word taken out. */
+export function frameOf(sentence: Sentence): string {
+  return sentence.tokens
+    .map((t, i) => (i === sentence.target || i === sentence.targetPrefix ? '___' : bare(t.text).toLocaleLowerCase('de-DE')))
+    .join(' ');
+}
+
+function schema(word: Loose, fail: (message: string) => void): boolean {
+  let sound = true;
+  const need = (ok: boolean, message: string) => {
+    if (!ok) {
+      sound = false;
+      fail(message);
+    }
+  };
+  need(isText(word.id) && /^[a-z0-9-]+$/.test(word.id), 'id must be lower-case letters, digits and hyphens');
+  need(TYPES.includes(word.type as string), `type must be one of ${TYPES.join(', ')}`);
+  need(isText(word.lemma), 'lemma is missing');
+  need(isText(word.en), 'English is missing');
+  need(word.partner === undefined || isText(word.partner), 'partner must be an id');
+  if (word.type === 'noun') {
+    need(ARTICLES.includes(word.article as string | null), 'article must be der, die, das, der/die or null');
+    need(word.plural === null || isText(word.plural), 'plural must be the plural form or null');
+    need(word.pluralOnly === undefined || typeof word.pluralOnly === 'boolean', 'pluralOnly must be true or false');
+  }
+  if (word.type === 'verb') {
+    need(word.infinitive === word.lemma, 'infinitive must equal the lemma');
+    need(word.prefix === null || isText(word.prefix), 'prefix must be the separable prefix or null');
+    need(word.auxiliary === 'hat' || word.auxiliary === 'ist', 'auxiliary must be hat or ist');
+    need(isText(word.participle), 'participle is missing');
+    need(isText(word.erForm), 'er-form is missing');
+  }
+  need(Array.isArray(word.sentences) && word.sentences.length === 2, 'a word needs exactly two sentences');
+  if (!Array.isArray(word.sentences)) return false;
+  for (const s of word.sentences as unknown[]) {
+    if (!isObject(s) || !Array.isArray(s.tokens) || !s.tokens.every(isObject)) {
+      need(false, 'a sentence needs de, en, tokens and target');
+      continue;
+    }
+    need(isText(s.de), 'German sentence is missing');
+    need(isText(s.en), 'English of a sentence is missing');
+    for (const t of s.tokens as Loose[]) {
+      need(isText(t.text), 'a token has no text');
+      need(isText(t.lemma), `token "${String(t.text)}" has no lemma`);
+      need(isText(t.gloss), `token "${String(t.text)}" has no gloss`);
+    }
+    const inside = (i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < (s.tokens as unknown[]).length;
+    need(inside(s.target), 'target index is outside the sentence');
+    need(s.targetPrefix === undefined || (inside(s.targetPrefix) && s.targetPrefix !== s.target), 'prefix index is wrong');
+  }
+  return sound;
+}
+
+function sentenceRules(word: Word, sentence: Sentence, spelling: Spelling, fail: (message: string) => void): void {
+  const at = (message: string) => fail(`"${sentence.de}": ${message}`);
+  if (sentence.tokens.map((t) => t.text).join(' ') !== sentence.de) at('the joined tokens do not give the sentence');
+  if (sentence.de.trim().split(/\s+/).length > MAX_WORDS) at(`more than ${MAX_WORDS} words`);
+  if (!SENTENCE_CHARACTERS.test(sentence.de)) at('a character a beginner cannot type back');
+  if (sentence.tokens[sentence.target]!.lemma !== word.lemma) at(`the target token's lemma is not "${word.lemma}"`);
+  if (sentence.targetPrefix !== undefined) {
+    const token = sentence.tokens[sentence.targetPrefix]!;
+    if (word.type !== 'verb' || token.lemma !== word.lemma || bare(token.text) !== word.prefix) {
+      at('the prefix token is not the prefix of this verb');
+    }
+  }
+  for (const token of sentence.tokens) spell(bare(token.text), spelling, at);
+}
+
+function spell(text: string, spelling: Spelling, fail: (message: string) => void): void {
+  const known = (w: string) => spelling.allow.has(w) || spelling.correct(w);
+  for (const word of text.split(' ')) {
+    if (!known(word) && !(word.includes('-') && word.split('-').every(known))) fail(`spelling: "${word}" is not in the dictionary`);
+  }
+}
+
+export function checkBank(files: readonly ChapterFile[], spelling: Spelling): string[] {
+  const errors: string[] = [];
+  const words: Word[] = [];
+  const ids = new Set<string>();
+  const lemmas = new Set<string>();
+  const sentences = new Set<string>();
+  const frames = new Map<string, Set<string>>();
+
+  for (const file of files) {
+    if (file.book !== 'A1' || !Number.isInteger(file.chapter) || !Array.isArray(file.words)) {
+      errors.push(`chapter ${String(file.chapter)}: needs book, chapter and a list of words`);
+      continue;
+    }
+    for (const word of file.words) {
+      const fail = (message: string) => errors.push(`K${file.chapter} ${String(word.id)}: ${message}`);
+      if (word.chapter !== file.chapter) fail('chapter does not match the file');
+      if (!schema(word as unknown as Loose, fail)) continue;
+      words.push(word);
+      if (ids.has(word.id)) fail('id is used twice');
+      ids.add(word.id);
+      if (lemmas.has(word.lemma)) fail(`lemma "${word.lemma}" is already in the bank`);
+      lemmas.add(word.lemma);
+
+      if (word.type === 'verb') {
+        try {
+          conjugate(word);
+        } catch (error) {
+          fail((error as Error).message);
+        }
+        spell(word.participle, spelling, fail);
+      }
+      if (word.type === 'noun' && word.plural) spell(word.plural, spelling, fail);
+
+      for (const sentence of word.sentences) {
+        sentenceRules(word, sentence, spelling, fail);
+        const key = sentence.tokens.map((t) => bare(t.text).toLocaleLowerCase('de-DE')).join(' ');
+        if (sentences.has(key)) fail(`"${sentence.de}": identical to another sentence`);
+        sentences.add(key);
+        const frame = frameOf(sentence);
+        frames.set(frame, (frames.get(frame) ?? new Set()).add(word.id));
+      }
+    }
+  }
+
+  for (const [frame, users] of frames) {
+    if (users.size > MAX_FRAME_USERS) errors.push(`frame "${frame}" is used by ${users.size} words: ${[...users].join(', ')}`);
+  }
+  for (const word of words) {
+    if (word.partner === undefined) continue;
+    const other = words.find((w) => w.id === word.partner);
+    if (!other || other === word || other.partner !== word.id || other.type !== 'noun' || word.type !== 'noun') {
+      errors.push(`${word.id}: partner "${word.partner}" must be a noun that names this one back`);
+    }
+  }
+  return errors;
+}

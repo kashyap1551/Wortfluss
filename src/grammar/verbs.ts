@@ -1,0 +1,77 @@
+/** Present tense tables, built from the infinitive and the er-form. Never written by hand per word, never by AI. */
+
+export const PERSONS = [
+  { key: 'ich', label: 'ich' },
+  { key: 'du', label: 'du' },
+  { key: 'er', label: 'er/sie/es' },
+  { key: 'wir', label: 'wir' },
+  { key: 'ihr', label: 'ihr' },
+  { key: 'sie', label: 'sie/Sie' },
+] as const;
+
+export type Person = (typeof PERSONS)[number]['key'];
+export type Table = Record<Person, string>;
+type Forms = [ich: string, du: string, er: string, wir: string, ihr: string, sie: string];
+
+const IRREGULAR: Readonly<Record<string, Forms>> = {
+  sein: ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'],
+  haben: ['habe', 'hast', 'hat', 'haben', 'habt', 'haben'],
+  werden: ['werde', 'wirst', 'wird', 'werden', 'werdet', 'werden'],
+  wissen: ['weiß', 'weißt', 'weiß', 'wissen', 'wisst', 'wissen'],
+  können: ['kann', 'kannst', 'kann', 'können', 'könnt', 'können'],
+  müssen: ['muss', 'musst', 'muss', 'müssen', 'müsst', 'müssen'],
+  dürfen: ['darf', 'darfst', 'darf', 'dürfen', 'dürft', 'dürfen'],
+  sollen: ['soll', 'sollst', 'soll', 'sollen', 'sollt', 'sollen'],
+  wollen: ['will', 'willst', 'will', 'wollen', 'wollt', 'wollen'],
+  mögen: ['mag', 'magst', 'mag', 'mögen', 'mögt', 'mögen'],
+  möchten: ['möchte', 'möchtest', 'möchte', 'möchten', 'möchtet', 'möchten'],
+};
+
+/** The stem changes German verbs make in du and er: a→ä, au→äu, o→ö, e→i or ie, and two with new consonants. */
+function changedStems(stem: string): string[] {
+  const special: Record<string, string> = { nehm: 'nimm', tret: 'tritt' };
+  const own = Object.entries(special).find(([from]) => stem.endsWith(from));
+  if (own) return [stem.slice(0, -own[0].length) + own[1]];
+  const vowel = stem.match(/(au|a|o|e)(?=[^aeiouäöü]*$)/);
+  if (!vowel) return [];
+  const to: Record<string, string[]> = { au: ['äu'], a: ['ä'], o: ['ö'], e: ['i', 'ie'] };
+  const at = vowel.index!;
+  return to[vowel[0]]!.map((v) => stem.slice(0, at) + v + stem.slice(at + vowel[0].length));
+}
+
+function regular(infinitive: string, er: string): Forms {
+  const stem = infinitive.slice(0, infinitive.endsWith('en') ? -2 : -1);
+  // arbeitest, findest, öffnest, regnest
+  const extraE = /[td]$/.test(stem) || /([bdfgkpt]|ch)[mn]$/.test(stem);
+  const hissing = (s: string) => /[sßzx]$/.test(s);
+  const ich = infinitive.endsWith('eln') ? `${stem.slice(0, -2)}le` : `${stem}e`;
+  const ihr = stem + (extraE ? 'et' : 't');
+  let du: string;
+  if (er === ihr) {
+    du = stem + (extraE ? 'est' : hissing(stem) ? 't' : 'st');
+  } else {
+    // A stem that already ends in t takes no further t: hält, rät, tritt.
+    const changed = changedStems(stem).find((c) => er === (c.endsWith('t') ? c : `${c}t`));
+    if (!changed) throw new Error(`er-form "${er}" does not fit ${infinitive}`);
+    du = changed + (hissing(changed) ? 't' : 'st');
+  }
+  return [ich, du, er, infinitive, ihr, infinitive];
+}
+
+export function conjugate(verb: { infinitive: string; prefix: string | null; erForm: string }): Table {
+  const { infinitive, prefix, erForm } = verb;
+  let base = infinitive;
+  let er = erForm;
+  if (prefix) {
+    if (!infinitive.startsWith(prefix) || !erForm.endsWith(` ${prefix}`)) {
+      throw new Error(`prefix "${prefix}" does not fit ${infinitive} / ${erForm}`);
+    }
+    base = infinitive.slice(prefix.length);
+    er = erForm.slice(0, -(prefix.length + 1));
+  }
+  const forms = IRREGULAR[base] ?? regular(base, er);
+  if (forms[2] !== er) throw new Error(`er-form "${erForm}" does not fit ${infinitive}`);
+  return Object.fromEntries(PERSONS.map((p, i) => [p.key, prefix ? `${forms[i]} ${prefix}` : forms[i]])) as Table;
+}
+
+export const perfect = (verb: { auxiliary: string; participle: string }): string => `${verb.auxiliary} ${verb.participle}`;
