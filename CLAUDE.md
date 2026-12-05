@@ -50,7 +50,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 
 **Data** (`src/content/types.ts`): id, chapter, type (`noun`, `verb`, `adjective-adverb`, `phrase`), lemma, our own English;
 nouns: article (`null` for names used without one; two, such as `der/das`, where both are said) and plural form (`null` if none, `pluralOnly` for die USA);
-verbs: infinitive, separable prefix, auxiliary, participle, er-form (a verb with no perfect of its own, *möchten*, has `null` for both and `pastInstead`, the form said instead); optional gendered `partner`;
+verbs: infinitive, separable prefix, auxiliary, participle, er-form (a verb with no perfect of its own, *möchten*, has `null` for both and `pastInstead`, the form said instead); `reflexive: true` for a verb the course lists with *sich*, whose forms then carry the pronoun; optional gendered `partner`;
 two sentences, each with `de`, `en`, `tokens` (text with punctuation, lemma, English gloss), `target`, `targetPrefix` for a separated prefix, and `also`:
 the same sentence with the other article of a noun said with either (*der/das*, *die/das*), which Write accepts too.
 A phrase learned as a unit is one token ("auf Wiedersehen").
@@ -100,5 +100,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-7 (branch `w-7-k07-k09`) added Kapitel 7, 8 and 9 (the bank: 1316 words, 2632 sentences), gave *möchten* its own past line, lets Write take either article of a noun said with either, loosened the main-clause check for more greetings, and made each chapter its own file. Pull request #4 (W-6) is merged. The reviewer's read of the new sentences: `docs/content/K07-K09-for-review.md`.
+Round W-8 (branch `w-8-k10-k12`) added Kapitel 10, 11 and 12, which completes A1 (the bank: 1692 words, 3384 sentences), and marked the verbs the course lists with *sich* (`reflexive`). Pull request #5 (W-7) is merged. The reviewer's read of the new sentences: `docs/content/K10-K12-for-review.md`.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.

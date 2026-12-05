@@ -48,6 +48,8 @@ export interface Verb extends BaseWord {
   infinitive: string;
   /** Separable prefix ("auf" in aufstehen), else null. */
   prefix: string | null;
+  /** The course lists it with sich (sich freuen): its forms and its heading carry the pronoun. Left out otherwise. */
+  reflexive?: true;
   /** null only with `pastInstead`. */
   auxiliary: 'hat' | 'ist' | null;
   participle: string | null;

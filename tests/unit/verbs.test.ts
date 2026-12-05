@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import type { ChapterFile } from '../../src/content/types';
 import { conjugate, perfect, PERSONS } from '../../src/grammar/verbs';
 
-const chapter = (n: number): ChapterFile => JSON.parse(readFileSync(new URL(`../../content/a1/k0${n}.json`, import.meta.url), 'utf8')) as ChapterFile;
+const chapter = (n: number): ChapterFile => JSON.parse(readFileSync(new URL(`../../content/a1/k${String(n).padStart(2, '0')}.json`, import.meta.url), 'utf8')) as ChapterFile;
 
 // Checked by hand. Columns: infinitive, prefix, er-form (as the glossary gives it), ich, du, er, wir, ihr, sie.
 const TABLE: [string, string | null, string, string, string, string, string, string, string][] = [
@@ -142,6 +142,20 @@ const TABLE: [string, string | null, string, string, string, string, string, str
   ['dazugehören', 'dazu', 'gehört dazu', 'gehöre dazu', 'gehörst dazu', 'gehört dazu', 'gehören dazu', 'gehört dazu', 'gehören dazu'],
   ['kennenlernen', 'kennen', 'lernt kennen', 'lerne kennen', 'lernst kennen', 'lernt kennen', 'lernen kennen', 'lernt kennen', 'lernen kennen'],
   ['ausdrücken', 'aus', 'drückt aus', 'drücke aus', 'drückst aus', 'drückt aus', 'drücken aus', 'drückt aus', 'drücken aus'],
+  // Kapitel 10 to 12.
+  ['segeln', null, 'segelt', 'segle', 'segelst', 'segelt', 'segeln', 'segelt', 'segeln'],
+  ['melden', null, 'meldet', 'melde', 'meldest', 'meldet', 'melden', 'meldet', 'melden'],
+  ['stattfinden', 'statt', 'findet statt', 'finde statt', 'findest statt', 'findet statt', 'finden statt', 'findet statt', 'finden statt'],
+  ['gefallen', null, 'gefällt', 'gefalle', 'gefällst', 'gefällt', 'gefallen', 'gefallt', 'gefallen'],
+  ['tragen', null, 'trägt', 'trage', 'trägst', 'trägt', 'tragen', 'tragt', 'tragen'],
+  ['empfehlen', null, 'empfiehlt', 'empfehle', 'empfiehlst', 'empfiehlt', 'empfehlen', 'empfehlt', 'empfehlen'],
+  ['fernsehen', 'fern', 'sieht fern', 'sehe fern', 'siehst fern', 'sieht fern', 'sehen fern', 'seht fern', 'sehen fern'],
+  ['zuhaben', 'zu', 'hat zu', 'habe zu', 'hast zu', 'hat zu', 'haben zu', 'habt zu', 'haben zu'],
+  ['benutzen', null, 'benutzt', 'benutze', 'benutzt', 'benutzt', 'benutzen', 'benutzt', 'benutzen'],
+  ['abfahren', 'ab', 'fährt ab', 'fahre ab', 'fährst ab', 'fährt ab', 'fahren ab', 'fahrt ab', 'fahren ab'],
+  ['zurückfinden', 'zurück', 'findet zurück', 'finde zurück', 'findest zurück', 'findet zurück', 'finden zurück', 'findet zurück', 'finden zurück'],
+  ['übernachten', null, 'übernachtet', 'übernachte', 'übernachtest', 'übernachtet', 'übernachten', 'übernachtet', 'übernachten'],
+  ['schütten', null, 'schüttet', 'schütte', 'schüttest', 'schüttet', 'schütten', 'schüttet', 'schütten'],
 ];
 
 // Kapitel 7 to 9, the perfect of every new verb: checked by hand, one by one (the glossary’s row where it gives one).
@@ -187,7 +201,7 @@ const PERFECTS = [
   'riechen hat gerochen',
   'bekommen hat bekommen',
   'bewegen hat bewegt',
-  'hinlegen hat hingelegt',
+  'hinlegen hat sich hingelegt',
   'kontrollieren hat kontrolliert',
   'wehtun hat wehgetan',
   'sollen hat gesollt',
@@ -214,9 +228,64 @@ const PERFECTS = [
   'umziehen ist umgezogen',
   'unterschreiben hat unterschrieben',
   'zumachen hat zugemacht',
-  'freuen hat gefreut',
+  'freuen hat sich gefreut',
   'scheinen hat geschienen',
   'aussehen hat ausgesehen',
+];
+
+// Kapitel 10 to 12, the same.
+const PERFECTS_END = [
+  'betreuen hat betreut',
+  'malen hat gemalt',
+  'segeln ist gesegelt',
+  'verdienen hat verdient',
+  'trainieren hat trainiert',
+  'mischen hat gemischt',
+  'fliegen ist geflogen',
+  'melden hat sich gemeldet',
+  'vorspielen hat vorgespielt',
+  'stattfinden hat stattgefunden',
+  'verkaufen hat verkauft',
+  'nachfragen hat nachgefragt',
+  'gefallen hat gefallen',
+  'ausgehen ist ausgegangen',
+  'tragen hat getragen',
+  'weiterhören hat weitergehört',
+  'meinen hat gemeint',
+  'schauen hat geschaut',
+  'ankommen ist angekommen',
+  'empfehlen hat empfohlen',
+  'entdecken hat entdeckt',
+  'nerven hat genervt',
+  'umtauschen hat umgetauscht',
+  'zurückschicken hat zurückgeschickt',
+  'fernsehen hat ferngesehen',
+  'anprobieren hat anprobiert',
+  'ausziehen hat ausgezogen',
+  'shoppen hat geshoppt',
+  'danken hat gedankt',
+  'kriegen hat gekriegt',
+  'zuhaben hat zugehabt',
+  'orientieren hat sich orientiert',
+  'einpacken hat eingepackt',
+  'reservieren hat reserviert',
+  'wünschen hat gewünscht',
+  'einsteigen ist eingestiegen',
+  'umsteigen ist umgestiegen',
+  'benutzen hat benutzt',
+  'abfahren ist abgefahren',
+  'aussteigen ist ausgestiegen',
+  'losfahren ist losgefahren',
+  'übernachten hat übernachtet',
+  'verpassen hat verpasst',
+  'wecken hat geweckt',
+  'zurückfahren ist zurückgefahren',
+  'zurückfinden hat zurückgefunden',
+  'chillen hat gechillt',
+  'gehören hat gehört',
+  'liegen hat gelegen',
+  'schneien hat geschneit',
+  'schütten hat geschüttet',
 ];
 
 describe('verb tables', () => {
@@ -232,6 +301,11 @@ describe('verb tables', () => {
   it('gives every verb of Kapitel 7 to 9 its perfect', () => {
     const verbs = [7, 8, 9].flatMap((n) => chapter(n).words).filter((word) => word.type === 'verb');
     expect(verbs.map((verb) => `${verb.infinitive} ${perfect(verb)}`)).toEqual(PERFECTS);
+  });
+
+  it('gives every verb of Kapitel 10 to 12 its perfect', () => {
+    const verbs = [10, 11, 12].flatMap((n) => chapter(n).words).filter((word) => word.type === 'verb');
+    expect(verbs.map((verb) => `${verb.infinitive} ${perfect(verb)}`)).toEqual(PERFECTS_END);
   });
 
   it('refuses an er-form that cannot belong to the verb', () => {

@@ -41,3 +41,7 @@ Before the review: grammar facts and chapter membership were compared by script 
 ## Second pass: the changed sentences
 
 27 changed sentences, 3 of them in German: no finding.
+
+## Reviewer’s read
+
+2026-12-05: the reviewer read all 802 new sentences of Kapitel 7 to 9 (the 314 of this chapter among them) and the 3 changed ones: no German error found. Three changes of English: *Aufforderung* is “request” in both sentences (“The request is written on the slip of paper.”, “That is a polite request.”); *dazugehören* reads “Breaks are part of sport.” and “Mistakes are part of learning.”; *Schlaftablette* 1 reads “I do not take sleeping pills.”

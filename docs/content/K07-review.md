@@ -43,3 +43,7 @@ One more of the same kind as findings 1 and 2, found by a script over every toke
 20 changed sentences: 1 finding (MINOR). geehrt 2: the English "e-mail" now led to *E-Mail*, so the sentence became "Sehr geehrter Herr Wolf, danke für Ihre E-Mail."
 
 Third pass, that sentence: nothing needs to change.
+
+## Reviewer’s read
+
+2026-12-05: the reviewer read all 802 new sentences of Kapitel 7 to 9 (the 246 of this chapter among them) and the 3 changed ones: no German error found. No change in this chapter.

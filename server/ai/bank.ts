@@ -11,8 +11,11 @@ import k06 from '../../content/a1/k06.json' with { type: 'json' };
 import k07 from '../../content/a1/k07.json' with { type: 'json' };
 import k08 from '../../content/a1/k08.json' with { type: 'json' };
 import k09 from '../../content/a1/k09.json' with { type: 'json' };
+import k10 from '../../content/a1/k10.json' with { type: 'json' };
+import k11 from '../../content/a1/k11.json' with { type: 'json' };
+import k12 from '../../content/a1/k12.json' with { type: 'json' };
 
-const CHAPTERS = [k01, k02, k03, k04, k05, k06, k07, k08, k09];
+const CHAPTERS = [k01, k02, k03, k04, k05, k06, k07, k08, k09, k10, k11, k12];
 
 const key = (en: string, de: string) => JSON.stringify([en, de]);
 

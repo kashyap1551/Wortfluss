@@ -1171,10 +1171,10 @@
       "sentences": [
         {
           "de": "Die Aufforderung steht auf dem Zettel.",
-          "en": "The prompt is written on the slip of paper.",
+          "en": "The request is written on the slip of paper.",
           "tokens": [
             {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
-            {"text": "Aufforderung", "lemma": "Aufforderung", "gloss": "prompt"},
+            {"text": "Aufforderung", "lemma": "Aufforderung", "gloss": "request"},
             {"text": "steht", "lemma": "stehen", "gloss": "is written"},
             {"text": "auf", "lemma": "auf", "gloss": "on"},
             {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
@@ -1184,13 +1184,13 @@
         },
         {
           "de": "Das ist eine höfliche Aufforderung.",
-          "en": "That is a polite prompt.",
+          "en": "That is a polite request.",
           "tokens": [
             {"text": "Das", "lemma": "der/die/das", "gloss": "that"},
             {"text": "ist", "lemma": "sein", "gloss": "is"},
             {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
             {"text": "höfliche", "lemma": "höflich", "gloss": "polite"},
-            {"text": "Aufforderung.", "lemma": "Aufforderung", "gloss": "prompt"}
+            {"text": "Aufforderung.", "lemma": "Aufforderung", "gloss": "request"}
           ],
           "target": 4
         }
@@ -2783,9 +2783,10 @@
       "chapter": 8,
       "type": "verb",
       "lemma": "hinlegen",
-      "en": "to lay down; sich hinlegen: to lie down",
+      "en": "to lie down",
       "infinitive": "hinlegen",
       "prefix": "hin",
+      "reflexive": true,
       "auxiliary": "hat",
       "participle": "hingelegt",
       "erForm": "legt hin",
@@ -4241,11 +4242,11 @@
       "sentences": [
         {
           "de": "Ich nehme keine Schlaftabletten.",
-          "en": "I take no sleeping pills.",
+          "en": "I do not take sleeping pills.",
           "tokens": [
             {"text": "Ich", "lemma": "ich", "gloss": "I"},
             {"text": "nehme", "lemma": "nehmen", "gloss": "take"},
-            {"text": "keine", "lemma": "kein", "gloss": "no"},
+            {"text": "keine", "lemma": "kein", "gloss": "not any"},
             {"text": "Schlaftabletten.", "lemma": "Schlaftablette", "gloss": "sleeping pills"}
           ],
           "target": 3
@@ -5074,11 +5075,11 @@
       "sentences": [
         {
           "de": "Pausen gehören beim Sport dazu.",
-          "en": "With sport, breaks are part of it.",
+          "en": "Breaks are part of sport.",
           "tokens": [
             {"text": "Pausen", "lemma": "Pause", "gloss": "breaks"},
             {"text": "gehören", "lemma": "dazugehören", "gloss": "are part (with dazu)"},
-            {"text": "beim", "lemma": "bei", "gloss": "with"},
+            {"text": "beim", "lemma": "bei", "gloss": "of"},
             {"text": "Sport", "lemma": "Sport", "gloss": "sport"},
             {"text": "dazu.", "lemma": "dazugehören", "gloss": "part of dazugehören"}
           ],
@@ -5087,11 +5088,11 @@
         },
         {
           "de": "Fehler gehören beim Lernen dazu.",
-          "en": "With learning, mistakes are part of it.",
+          "en": "Mistakes are part of learning.",
           "tokens": [
             {"text": "Fehler", "lemma": "Fehler", "gloss": "mistakes"},
             {"text": "gehören", "lemma": "dazugehören", "gloss": "are part (with dazu)"},
-            {"text": "beim", "lemma": "bei", "gloss": "with"},
+            {"text": "beim", "lemma": "bei", "gloss": "of"},
             {"text": "Lernen", "lemma": "Lernen", "gloss": "learning"},
             {"text": "dazu.", "lemma": "dazugehören", "gloss": "part of dazugehören"}
           ],

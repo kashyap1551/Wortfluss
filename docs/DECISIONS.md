@@ -175,3 +175,28 @@ Newest at the bottom. "W-1" marks choices made while building round W-1 that PRD
 - 2026-12-05 — Derived pairs of these chapters are partners (such as *Nachbar/Nachbarin, Zahnarzt/Zahnärztin, Vermieter/Vermieterin*).
 - 2026-12-05 — Two deviations from the course word list: the plural of *der Stock* (floor) is *Stock*, since *Stöcke* are sticks in ordinary German; and *Wohnsituation* is written without a hyphen, as people write it, so a learner who types it is right. The reviewer may overturn either.
 - 2026-12-05 — Kept as the course word list has them, against or beside the review: *das Loft*; no plural for *WLAN, Netz, Gewicht*. *freuen* is shown without *sich* in its forms, as the data has no field for it.
+
+## W-8: records (2026-12-05)
+
+- 2026-12-05 — Pull request #5 (W-7) was merged by the reviewer on the owner's go (merge `0994085`).
+- 2026-12-05 — **The owner's standing go** (reviewer's decisions in chat; the owner leaves these calls to the reviewer): the reviewer merges each Wortfluss round after reading every new sentence, once all checks are green. Claude Code still does not merge.
+- 2026-12-05 — The reviewer read all 802 new sentences of Kapitel 7 to 9 and the 3 changed ones: no German error found. Three English changes: *The request is written on the slip of paper. / That is a polite request.*; *Breaks are part of sport. / Mistakes are part of learning.*; *I do not take sleeping pills.*
+- 2026-12-05 — The reviewer accepted: the plural *Stock* of *der Stock* (floor); *Wohnsituation* without a hyphen; *das Loft*; no plural for *WLAN, Netz, Gewicht*; English that allows a second right answer stays, since the judge decides.
+
+## W-8: verbs with "sich"
+
+- 2026-12-05 — A verb whose course row has *sich* is marked in the data (`reflexive: true`). The summary card names it with *sich*, `conjugate` puts the pronoun in every present form (*freue mich*; before a separable prefix, *lege mich hin*), and the perfect is *hat sich gefreut*. This replaces the W-7 note that *freuen* is shown without *sich*.
+- 2026-12-05 — Marked, after checking every verb of Kapitel 1 to 12 against its row: *verabreden* (K2), *hinlegen* (K8), *freuen* (K9), *melden* (K10), *orientieren* (K11). A verb listed without *sich* stays as it is, even where a sentence uses it so (*merken, treffen, entschuldigen, interessieren, anziehen, abwechseln, bewegen, ausdrücken*).
+- 2026-12-05 — The pronoun is the accusative one; no verb marked needs the dative. The English of the three older verbs became *to arrange to meet*, *to lie down* and *to be glad; sich freuen auf: to look forward to*.
+
+## W-8: Kapitel 10, 11 and 12
+
+- 2026-12-05 — Left out as before; the reason for every row is in `docs/content/K10-left-out.md` to `K12-left-out.md`. *das Deutsche* (the person) is not a second word, because the lemma is the language in Kapitel 8; *Nachrichten* and *Papiere* are plurals of earlier words.
+- 2026-12-05 — Phrases: *vorbei sein, wie bitte, nur noch, viel zu, auf sein, zu sein, auf jeden Fall, nicht nur, spazieren gehen, shoppen gehen, da vorne, zum Schluss, zum Glück*.
+- 2026-12-05 — Where the course list offers two plurals, one is shown: *Parfüms* (also *Parfüme*), *Saisons* (also *Saisonen*). *Karusselle* and *Kosmetika* are as the data has them. *segeln* takes *ist*.
+- 2026-12-05 — Only derived pairs are partners (such as *Künstler/Künstlerin, Schaffner/Schaffnerin*), not *Ehemann/Ehefrau*.
+- 2026-12-05 — Präteritum: the course list of Kapitel 10 to 12 has no past-tense forms as entries, so nothing was added to the summary card. The grammar pages of the book cannot be seen from the list; the reviewer may ask for it.
+- 2026-12-05 — The word *k.o.* is only used at the end of a sentence, where its last point closes the sentence too.
+- 2026-12-05 — Three deviations from the course word list, after the review: *die Kosmetik* has no plural (*Kosmetika* belongs to *das Kosmetikum*); *Skiurlaub* and *Snowboardurlaub* are written as one word, as people write them (as for *Wohnsituation*). The reviewer may overturn any of them.
+- 2026-12-05 — Kept as the course word list has them, against the review: no plural for *Art, Kultur, Weise*; *k.o.* without a space (a learner who types *k. o.* is not counted right).
+- 2026-12-05 — The token audit after the review passes now also looks for a lemma written as an inflected form; it found one (*komme*), which went back to the reviewer.

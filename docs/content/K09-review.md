@@ -34,3 +34,7 @@ Before the review: grammar facts and chapter membership were compared by script 
 ## Second pass: the changed sentences
 
 18 changed sentences, 7 of them in German, and the entry *Wohnsituation*: no finding.
+
+## Reviewer’s read
+
+2026-12-05: the reviewer read all 802 new sentences of Kapitel 7 to 9 (the 242 of this chapter among them) and the 3 changed ones: no German error found. No change in this chapter.

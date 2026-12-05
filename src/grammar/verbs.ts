@@ -71,8 +71,11 @@ function regular(infinitive: string, er: string): Forms {
   return [ich, du, er, infinitive, ihr, infinitive];
 }
 
-export function conjugate(verb: { infinitive: string; prefix: string | null; erForm: string }): Table {
-  const { infinitive, prefix, erForm } = verb;
+/** The pronoun a verb with sich takes in each person, in the accusative: every such verb the course lists has it there. */
+const REFLEXIVE: Table = { ich: 'mich', du: 'dich', er: 'sich', wir: 'uns', ihr: 'euch', sie: 'sich' };
+
+export function conjugate(verb: { infinitive: string; prefix: string | null; erForm: string; reflexive?: boolean }): Table {
+  const { infinitive, prefix, erForm, reflexive } = verb;
   let base = infinitive;
   let er = erForm;
   if (prefix) {
@@ -84,9 +87,11 @@ export function conjugate(verb: { infinitive: string; prefix: string | null; erF
   }
   const forms = IRREGULAR[base] ?? regular(base, er);
   if (forms[2] !== er) throw new Error(`er-form "${erForm}" does not fit ${infinitive}`);
-  return Object.fromEntries(PERSONS.map((p, i) => [p.key, prefix ? `${forms[i]} ${prefix}` : forms[i]])) as Table;
+  // "lege mich hin": the pronoun stands before the separated prefix.
+  const whole = (form: string, key: Person) => [form, ...(reflexive ? [REFLEXIVE[key]] : []), ...(prefix ? [prefix] : [])].join(' ');
+  return Object.fromEntries(PERSONS.map((p, i) => [p.key, whole(forms[i]!, p.key)])) as Table;
 }
 
-/** "hat gemacht"; null for a verb with no perfect of its own. */
-export const perfect = (verb: { auxiliary: string | null; participle: string | null }): string | null =>
-  verb.auxiliary && verb.participle ? `${verb.auxiliary} ${verb.participle}` : null;
+/** "hat gemacht", "hat sich gefreut"; null for a verb with no perfect of its own. */
+export const perfect = (verb: { auxiliary: string | null; participle: string | null; reflexive?: boolean }): string | null =>
+  verb.auxiliary && verb.participle ? [verb.auxiliary, ...(verb.reflexive ? ['sich'] : []), verb.participle].join(' ') : null;
