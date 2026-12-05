@@ -100,5 +100,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-11 (branch `w-11-new-look`) gave the site its new look; behaviour, words and data are unchanged. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #8 (W-10) are merged.
+Round W-12 (branch `w-12-polish`) polished the new look of W-11: after Check the sentence stays in the card. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #9 (W-11) are merged.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.

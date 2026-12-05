@@ -372,7 +372,10 @@ test('Write: the judge accepts another right way to say it', async ({ page }) =>
 
   await fillIn(page, [OTHER]);
   await expect(card.locator('.verdict')).toHaveText('Correct. That is another right way to say it.');
-  await expect(card.locator('.result .sentence')).toHaveText(sentence.de);
+  await expect(card.locator('.sheet .sentence')).toHaveText(sentence.de);
+  await expect(card.locator('.result .sentence')).toHaveCount(0);
+  // What the learner wrote was accepted, so it stays to be seen beside the course’s sentence.
+  await expect(card.locator('input')).toHaveValue(OTHER);
   await expect(card).not.toContainText('comes back');
   await expect(page.getByRole('button', { name: 'Next' })).toBeFocused();
   expect(sent).toEqual([{ en: sentence.en, ref: sentence.de, answer: OTHER }]);
@@ -393,7 +396,9 @@ test('Write: a wrong answer gets the explanation, a suggestion by AI and the cou
   expect(order, text).toEqual([...order].sort((a, b) => a - b));
   expect(order[0], text).toBeGreaterThanOrEqual(0);
   expect(order, text).not.toContain(-1);
-  await expect(card.locator('.result .sentence')).toHaveText(sentence.de);
+  await expect(card.locator('.sheet .sentence')).toHaveText(sentence.de);
+  await expect(card.locator('.result .sentence')).toHaveCount(0);
+  await expect(card.locator('input')).toHaveCount(0);
   await expect(card).toContainText('comes back');
   await expect(card).not.toContainText(NOT_AVAILABLE);
   await checkScreen(page, 'wrong with an explanation');
@@ -551,7 +556,7 @@ test('with less motion asked for, nothing is drawn, rises or ripples', async ({ 
   const { answers } = await toFillCard(page);
   await fillIn(page, answers);
   expect(await animation('.result')).toBe('none');
-  expect(await animation('.result .hl')).toBe('none');
+  expect(await animation('.sheet .hl')).toBe('none');
   expect(await animation('.river .ripple')).toBe('none');
 });
 
@@ -581,4 +586,58 @@ test('the card under a tapped word is not squeezed at the edge, also when its fo
     });
   const { placed, free } = await heights();
   expect(placed).toBe(free);
+});
+
+/** Whether the highlighter in the card has the colour of a token. */
+const marker = (page: Page, token: 'yolk' | 'moss') =>
+  page.locator('article.card .sheet .hl').first().evaluate((element, name) => {
+    const probe = document.body.appendChild(document.createElement('span'));
+    probe.style.backgroundColor = `var(--${name})`;
+    const want = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return getComputedStyle(element).backgroundColor === want;
+  }, token);
+
+/** After Check the card holds the whole sentence over its English, and the panel only says how it went. */
+async function expectSolved(page: Page, sentence: Word['sentences'][number], right: boolean) {
+  const card = page.locator('article.card');
+  await expect(card.locator('.verdict')).toBeVisible();
+  const german = card.locator('.sheet .sentence');
+  await expect(german).toHaveText(sentence.de);
+  const marked = [sentence.targetPrefix, sentence.target].filter((i) => i !== undefined).sort((a, b) => a - b);
+  await expect(card.locator('.sheet .hl')).toHaveText(marked.map((i) => bare(sentence.tokens[i]!.text)));
+  await expect.poll(() => marker(page, right ? 'moss' : 'yolk')).toBe(true);
+  const english = card.locator('.sheet .english');
+  await expect(english).toHaveText(sentence.en);
+  expect((await english.boundingBox())!.y).toBeGreaterThan((await german.boundingBox())!.y);
+  await expect(card.locator('.result .sentence')).toHaveCount(0);
+  await expect(card.locator('input')).toHaveCount(0);
+  await expect(card.locator('.ai-notice')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Next' })).toBeFocused();
+}
+
+test('a Fill card keeps its sentence after Check: moss when right, yellow when not', async ({ page }) => {
+  const { card, sentence, answers } = await toFillCard(page);
+  await fillIn(page, answers);
+  await expectSolved(page, sentence, true);
+  await expect(card.locator('.result > *')).toHaveText(['Correct.', 'Next']);
+  await page.getByRole('button', { name: 'Next' }).click();
+  const next = await currentCard(page);
+  if (next.kind === 'meet') await page.getByRole('button', { name: 'Got it' }).click();
+  const wrong = await currentCard(page);
+  expect(wrong.kind).toBe('fill');
+  await fillIn(page, wrong.answers.map(() => 'falsch'));
+  await expectSolved(page, wrong.sentence, false);
+  await expect(card.locator('.result > *')).toHaveText([`Not quite. The answer: ${wrong.answers.join(' … ')}`, `You wrote: ${wrong.answers.map(() => 'falsch').join(' … ')}`, 'This one comes back in a moment.', 'Next']);
+});
+
+test('a Write card keeps its sentence after Check in the same way', async ({ page }) => {
+  await judgeSays(page, 502, { error: 'x' });
+  const { sentence } = await toWriteCard(page);
+  await fillIn(page, [sentence.de]);
+  await expectSolved(page, sentence, true);
+  await page.getByRole('button', { name: 'Next' }).click();
+  const next = await toWriteCard(page);
+  await fillIn(page, [OTHER]);
+  await expectSolved(page, next.sentence, false);
 });
