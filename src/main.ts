@@ -1,0 +1,64 @@
+import { WORDS } from './content/load.ts';
+import { drawWords } from './engine/draw.ts';
+import { rng } from './engine/random.ts';
+import { Session } from './engine/session.ts';
+import './styles.css';
+import { choose } from './ui/choose.ts';
+import { home } from './ui/home.ts';
+import { sessionScreen } from './ui/session.ts';
+import { summary } from './ui/summary.ts';
+import { TEXT } from './ui/text.ts';
+import { typing } from './ui/typing.ts';
+
+const app = document.querySelector<HTMLElement>('#app')!;
+
+/** ?seed=7 replays the same words in the same order (used by the browser tests). */
+const given = Number(new URLSearchParams(location.search).get('seed'));
+const seeds = rng(given || Date.now());
+const newSeed = () => Math.floor(seeds() * 2 ** 31);
+
+let session: Session | null = null;
+let leave: (() => void) | null = null;
+let first = true;
+
+function start(count: number): void {
+  const seed = newSeed();
+  session = new Session(drawWords(WORDS, count, rng(seed)), seed);
+  location.hash = '#/session';
+}
+
+function render(): void {
+  leave?.();
+  leave = null;
+  const route = location.hash.replace(/^#\/?/, '');
+  let nodes: HTMLElement[];
+  let title = '';
+  if (route === 'learn') {
+    nodes = choose(start);
+    title = TEXT.chooseTitle;
+  } else if (route === 'session') {
+    if (!session?.current) return location.replace('#/learn');
+    nodes = sessionScreen(session, () => location.replace('#/summary'));
+    title = TEXT.startLearning;
+  } else if (route === 'summary') {
+    if (!session || session.current) return location.replace('#/');
+    nodes = summary(session);
+    title = TEXT.summaryTitle;
+  } else if (route === 'typing') {
+    const screen = typing(rng(newSeed()));
+    nodes = screen.nodes;
+    leave = screen.leave;
+    title = TEXT.typingTitle;
+  } else {
+    nodes = home();
+  }
+  document.title = title ? `${title} · ${TEXT.appName}` : TEXT.appName;
+  app.replaceChildren(...nodes);
+  window.scrollTo(0, 0);
+  // A new screen starts at its heading; the session focuses its own card.
+  if (!first) app.querySelector<HTMLElement>('h1[tabindex]')?.focus();
+  first = false;
+}
+
+window.addEventListener('hashchange', render);
+render();
