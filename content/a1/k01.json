@@ -674,7 +674,7 @@
       "sentences": [
         {
           "de": "Der Kranke bleibt heute im Bett.",
-          "en": "The sick man (one noun) is staying in bed today.",
+          "en": "The sick man is staying in bed today.",
           "tokens": [
             {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
             {"text": "Kranke", "lemma": "Kranke", "gloss": "sick man"},
@@ -687,7 +687,7 @@
         },
         {
           "de": "Die Kranken trinken warmen Tee.",
-          "en": "The sick people (one noun) are drinking warm tea.",
+          "en": "The sick people are drinking warm tea.",
           "tokens": [
             {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
             {"text": "Kranken", "lemma": "Kranke", "gloss": "sick people"},
@@ -886,7 +886,7 @@
       "sentences": [
         {
           "de": "Wie schreibt man das?",
-          "en": "How does one write that?",
+          "en": "How do you write that?",
           "tokens": [
             {"text": "Wie", "lemma": "wie", "gloss": "how"},
             {"text": "schreibt", "lemma": "schreiben", "gloss": "writes"},
@@ -2987,7 +2987,7 @@
       "sentences": [
         {
           "de": "Der Fußweg dauert nur zehn Minuten.",
-          "en": "The walk (the way on foot) takes only ten minutes.",
+          "en": "The walk takes only ten minutes.",
           "tokens": [
             {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
             {"text": "Fußweg", "lemma": "Fußweg", "gloss": "way on foot"},

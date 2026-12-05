@@ -61,3 +61,15 @@ No findings.
 | --- | --- | --- | --- | --- | --- |
 | 41 | MINOR | telefon 1 | Das Telefon klingelt schon wieder. | New English "yet again" did not match the gloss of schon. | Gloss: "already (schon wieder = yet again)". |
 | 42 | MINOR | zehn 1 | Der Fußweg dauert nur zehn Minuten. | "The way on foot takes …" is awkward. | English: "The walk (the way on foot) takes only ten minutes." |
+
+## The reviewer's read (round W-2, 2026-12-05)
+
+306 sentences read: no German error found. English changed:
+
+| German | New English |
+| --- | --- |
+| Der Kranke bleibt heute im Bett. | The sick man is staying in bed today. |
+| Die Kranken trinken warmen Tee. | The sick people are drinking warm tea. |
+| Der Fußweg dauert nur zehn Minuten. | The walk takes only ten minutes. |
+| Wie schreibt man das? | How do you write that? |
+
