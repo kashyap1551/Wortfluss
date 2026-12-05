@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { bare } from '../src/content/text.ts';
@@ -6,7 +6,12 @@ import type { ChapterFile, Word } from '../src/content/types.ts';
 import { drawWords } from '../src/engine/draw.ts';
 import { rng } from '../src/engine/random.ts';
 
-const bank: Word[] = (JSON.parse(readFileSync(new URL('../content/a1/k01.json', import.meta.url), 'utf8')) as ChapterFile).words;
+/** Every chapter file, in the order the app loads them (src/content/load.ts). */
+const chapters = new URL('../content/a1/', import.meta.url);
+const bank: Word[] = readdirSync(chapters)
+  .filter((name) => name.endsWith('.json'))
+  .sort()
+  .flatMap((name) => (JSON.parse(readFileSync(new URL(name, chapters), 'utf8')) as ChapterFile).words);
 const wordById = (id: string) => bank.find((w) => w.id === id)!;
 
 /** The words the app draws for ?seed=, computed the same way as src/main.ts. */
