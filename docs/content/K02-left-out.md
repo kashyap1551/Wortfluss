@@ -1,6 +1,6 @@
 # Kapitel 2: glossary rows that are not words of their own
 
-The Kapitel 2 list has 250 rows; the bank has 203 words from it. The row *dritt* is taught as *zu dritt*, and the row *es gibt* as the verb *geben*. Every other row is below, German only.
+The Kapitel 2 list has 250 rows; the bank has 204 words from it (*Café* since W-6). The row *dritt* is taught as *zu dritt*, and the row *es gibt* as the verb *geben*. Every other row is below, German only.
 
 | Section | Word | Reason |
 | --- | --- | --- |
@@ -20,7 +20,6 @@ The Kapitel 2 list has 250 rows; the bank has 203 words from it. The row *dritt*
 | 4c | Satzmelodie | pronunciation term of the course |
 | 5a | auf | bare preposition: appears in sentences, glossed |
 | 5a | für | bare preposition: appears in sentences, glossed |
-| 5b | Café | é cannot be typed with the site’s keys yet (open point in the handoff) |
 | 5b | durch | bare preposition: appears in sentences, glossed |
 | 5b | Ja-/Nein-Frage | grammar term |
 | 5b | jede, jeder | pronoun, article or determiner: appears in sentences, glossed |
@@ -52,4 +51,4 @@ The Kapitel 2 list has 250 rows; the bank has 203 words from it. The row *dritt*
 | 12b | kein, keine | pronoun, article or determiner: appears in sentences, glossed |
 | 12b | Zumba | brand name: sentences name no brands |
 
-47 rows left out.
+46 rows left out.

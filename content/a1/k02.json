@@ -1850,6 +1850,42 @@
       ]
     },
     {
+      "id": "cafe",
+      "chapter": 2,
+      "type": "noun",
+      "lemma": "Café",
+      "en": "café",
+      "article": "das",
+      "plural": "Cafés",
+      "sentences": [
+        {
+          "de": "Das neue Café ist sehr schön.",
+          "en": "The new café is very nice.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "neue", "lemma": "neu", "gloss": "new"},
+            {"text": "Café", "lemma": "Café", "gloss": "café"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "schön.", "lemma": "schön", "gloss": "nice"}
+          ],
+          "target": 2
+        },
+        {
+          "de": "Heute frühstücken wir im Café.",
+          "en": "We are having breakfast at the café today.",
+          "tokens": [
+            {"text": "Heute", "lemma": "heute", "gloss": "today"},
+            {"text": "frühstücken", "lemma": "frühstücken", "gloss": "are having breakfast"},
+            {"text": "wir", "lemma": "wir", "gloss": "we"},
+            {"text": "im", "lemma": "in", "gloss": "in the"},
+            {"text": "Café.", "lemma": "Café", "gloss": "café"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
       "id": "kursraum",
       "chapter": 2,
       "type": "noun",

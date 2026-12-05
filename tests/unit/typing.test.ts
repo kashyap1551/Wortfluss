@@ -24,6 +24,14 @@ describe('typing match', () => {
     expect(marks('Käse', 'Kaese')).toBe('++++');
   });
 
+  it('counts e as é, at once, and not é as e', () => {
+    expect(marks('Café', 'Cafe')).toBe('++++');
+    expect(marks('Café', 'Café')).toBe('++++');
+    expect(matchTyping('Café.', 'cafe.')).toMatchObject({ done: true, used: 5 });
+    expect(marks('Café', 'Cafa')).toBe('+++x');
+    expect(marks('Tee', 'Teé')).toBe('++x');
+  });
+
   it('waits for the second letter of a pair before judging', () => {
     expect(marks('für', 'fu')).toBe('+~.');
     expect(matchTyping('für', 'fu').caret).toBe(1);

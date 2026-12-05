@@ -23,6 +23,20 @@ describe('answer check', () => {
     expect(checkAnswer('schön', 'schon').correct).toBe(false);
   });
 
+  it('accepts e for é, and says the spelling was not exact', () => {
+    expect(checkAnswer('Café', 'Cafe')).toEqual({ correct: true, exact: false });
+    expect(checkAnswer('Das Café ist schön.', 'das cafe ist schoen')).toEqual({ correct: true, exact: false });
+    expect(checkAnswer('Café', 'café')).toEqual({ correct: true, exact: true });
+    expect(checkAnswer('Café', 'Café')).toEqual({ correct: true, exact: true });
+  });
+
+  it('does not accept é for e, another accent, or a missing letter', () => {
+    expect(checkAnswer('Tee', 'Teé').correct).toBe(false);
+    expect(checkAnswer('Café', 'Cafè').correct).toBe(false);
+    expect(checkAnswer('Café', 'Caf').correct).toBe(false);
+    expect(checkAnswer('Café', 'Cafee').correct).toBe(false);
+  });
+
   it('is strict about the word itself', () => {
     expect(checkAnswer('komme', 'kommst').correct).toBe(false);
     expect(checkAnswer('komme', '').correct).toBe(false);

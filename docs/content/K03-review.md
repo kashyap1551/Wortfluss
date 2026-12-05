@@ -58,3 +58,7 @@ It reported no wrong German verb form, case, ending or word order. All ERRORs we
 ## Second pass: the changed sentences
 
 39 changed sentences: 1 finding (MINOR). Januar 1, "Snow often lies in January." sounded clipped. English: "Snow often lies on the ground in January." (The reviewer’s own wording; not sent back again.)
+
+## Reviewer's read
+
+2026-12-05, the reviewer (Claude in chat) read all 676 new Kapitel 2 and 3 sentences and the 8 rewritten Kapitel 1 sentences: no German error found. Its one note of style is about a Kapitel 2 sentence ([K02](K02-review.md)).

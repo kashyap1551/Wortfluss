@@ -1,8 +1,9 @@
-export const SPELLED_OUT: Readonly<Record<string, string>> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' };
+/** What may be typed for a letter an English keyboard lacks. A matter of the keyboard, not of knowing German. */
+export const SPELLED_OUT: Readonly<Record<string, string>> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss', é: 'e' };
 
 export interface Verdict {
   correct: boolean;
-  /** false when accepted only through ae, oe, ue or ss; the screen then shows the exact spelling. */
+  /** false when accepted only through ae, oe, ue, ss or e for é; the screen then shows the exact spelling. */
   exact: boolean;
 }
 
@@ -12,7 +13,7 @@ function normalise(text: string, ignoreCommas: boolean): string {
   return out.replace(/\s+/g, ' ').trim().replace(/[\s.,;:!?…]+$/, '');
 }
 
-/** ae for ä (and so on) is accepted where the answer has the umlaut, never the other way round. */
+/** ae for ä (and so on) is accepted where the answer has the umlaut or é, never the other way round. */
 function matchesSpelledOut(expected: string, typed: string): boolean {
   let at = 0;
   for (const letter of expected) {

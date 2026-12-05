@@ -1,5 +1,5 @@
 /** The rules every content file must keep (CLAUDE.md, "Content rules"). Pure, so each rule has a test with a planted bad example. */
-import { conjugate } from '../grammar/verbs.ts';
+import { conjugate, irregularForms } from '../grammar/verbs.ts';
 import { bare } from './text.ts';
 import type { ChapterFile, Sentence, Word } from './types.ts';
 
@@ -15,11 +15,17 @@ export interface Spelling {
 type Loose = Record<string, unknown>;
 
 const TYPES = ['noun', 'verb', 'adjective-adverb', 'phrase'];
-const ARTICLES = ['der', 'die', 'das', 'der/die', null];
-const SENTENCE_CHARACTERS = /^[A-Za-zÄÖÜäöüß ,.!?-]+$/;
+const ARTICLES = ['der', 'die', 'das', 'der/die', 'der/das', 'die/das', null];
+const SENTENCE_CHARACTERS = /^[A-Za-zÄÖÜäöüßé ,.!?-]+$/;
 const FEMALE_NOTE = /\(female\b/i;
 /** A comma before one of these opens a subordinate clause (or looks as if it did). A1 sentences are main clauses only. */
 const SUBORDINATE = /,\s*(dass|weil|wenn|ob|welche[mnrs]?|wie|was|wo)(?!\p{L})/iu;
+/** The W-words among them: after a short opener they may begin a main clause ("Ja, wo bist du?"). */
+const W_WORD = /^(welche[mnrs]?|wie|was|wo)$/;
+/** What may stand before such a comma, besides a name. */
+const OPENERS = new Set(['entschuldigung', 'hallo', 'ja', 'nein', 'bitte', 'okay', 'tschüs', 'danke']);
+const MAX_OPENER_WORDS = 2;
+const NAME_GLOSS = /\(name\)/;
 
 const isObject = (v: unknown): v is Loose => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
@@ -34,6 +40,36 @@ export function frameOf(sentence: Sentence): string {
 /** The text of a sentence as it counts when two are compared: no punctuation, no case. */
 export const sentenceKey = (sentence: Sentence): string =>
   sentence.tokens.map((t) => bare(t.text).toLocaleLowerCase('de-DE')).join(' ');
+
+/** True when a word is a present-tense form of the verb named. */
+type FiniteForm = (lemma: string, form: string) => boolean;
+
+const lower = (text: string) => bare(text).toLocaleLowerCase('de-DE');
+
+/** Knows the verbs given and those that follow no rule. Of any other it says no, so the main-clause check stays shut. */
+function finiteForms(words: readonly Word[]): FiniteForm {
+  const known = new Map<string, Set<string>>();
+  for (const word of words) {
+    if (word.type !== 'verb') continue;
+    try {
+      // A separable verb is asked about without its prefix, which stands apart.
+      known.set(word.lemma, new Set(Object.values(conjugate(word)).map((form) => form.split(' ')[0]!)));
+    } catch {
+      // The bank check names a verb that cannot be conjugated.
+    }
+  }
+  return (lemma, form) => known.get(lemma)?.has(form) ?? irregularForms(lemma)?.includes(form) ?? false;
+}
+
+/** "Entschuldigung, wo ist der Bahnhof?": one or two openers, a comma, a W-word, at once a finite verb, and no further comma. */
+function isQuestionAfterOpener(sentence: Sentence, finite: FiniteForm): boolean {
+  const { tokens } = sentence;
+  const at = tokens.findIndex((t, i) => i > 0 && tokens[i - 1]!.text.endsWith(',') && W_WORD.test(lower(t.text)));
+  if (at < 1 || at > MAX_OPENER_WORDS) return false;
+  const opens = tokens.slice(0, at).every((t) => OPENERS.has(lower(t.text)) || NAME_GLOSS.test(t.gloss));
+  const verb = tokens[at + 1];
+  return opens && verb !== undefined && finite(verb.lemma, lower(verb.text)) && !tokens.slice(at).some((t) => t.text.endsWith(','));
+}
 
 type Need = (ok: boolean, message: string) => void;
 
@@ -73,7 +109,7 @@ function schema(word: Loose, fail: (message: string) => void): boolean {
   need(isText(word.en), 'English is missing');
   need(word.partner === undefined || isText(word.partner), 'partner must be an id');
   if (word.type === 'noun') {
-    need(ARTICLES.includes(word.article as string | null), 'article must be der, die, das, der/die or null');
+    need(ARTICLES.includes(word.article as string | null), 'article must be der, die, das, two of them (der/die, der/das, die/das) or null');
     need(word.plural === null || isText(word.plural), 'plural must be the plural form or null');
     need(word.pluralOnly === undefined || typeof word.pluralOnly === 'boolean', 'pluralOnly must be true or false');
   }
@@ -90,14 +126,14 @@ function schema(word: Loose, fail: (message: string) => void): boolean {
   return state.sound;
 }
 
-function sentenceRules(word: Word, sentence: Sentence, spelling: Spelling, fail: (message: string) => void): void {
+function sentenceRules(word: Word, sentence: Sentence, spelling: Spelling, finite: FiniteForm, fail: (message: string) => void): void {
   const at = (message: string) => fail(`"${sentence.de}": ${message}`);
   if (sentence.tokens.map((t) => t.text).join(' ') !== sentence.de) at('the joined tokens do not give the sentence');
   if (sentence.de.trim().split(/\s+/).length > MAX_WORDS) at(`more than ${MAX_WORDS} words`);
   if (!SENTENCE_CHARACTERS.test(sentence.de)) at('a character a beginner cannot type back');
   const english = [sentence.en, ...sentence.tokens.map((t) => t.gloss)];
   if (!FEMALE_NOTE.test(word.en) && english.some((text) => FEMALE_NOTE.test(text))) at('"(female)" in the English, though the word\'s own English has none');
-  if (SUBORDINATE.test(sentence.de)) at('a subordinate clause: a comma before a subordinating word');
+  if (SUBORDINATE.test(sentence.de) && !isQuestionAfterOpener(sentence, finite)) at('a subordinate clause: a comma before a subordinating word');
   if (sentence.tokens[sentence.target]!.lemma !== word.lemma) at(`the target token's lemma is not "${word.lemma}"`);
   if (sentence.targetPrefix !== undefined) {
     const token = sentence.tokens[sentence.targetPrefix]!;
@@ -127,7 +163,7 @@ export function checkFreshSentence(word: Word, sentence: unknown, spelling: Spel
   sentenceShape(sentence, need);
   if (!state.sound) return errors;
   const sound = sentence as Sentence;
-  sentenceRules(word, sound, spelling, (message) => errors.push(message));
+  sentenceRules(word, sound, spelling, finiteForms([word]), (message) => errors.push(message));
   if (taken.has(sentenceKey(sound))) errors.push(`"${sound.de}": identical to another sentence`);
   return errors;
 }
@@ -139,6 +175,8 @@ export function checkBank(files: readonly ChapterFile[], spelling: Spelling): st
   const lemmas = new Set<string>();
   const sentences = new Set<string>();
   const frames = new Map<string, Set<string>>();
+  const everyWord = files.flatMap((file) => (Array.isArray(file.words) ? file.words : []));
+  const finite = finiteForms(everyWord.filter((word) => word?.type === 'verb'));
 
   for (const file of files) {
     if (file.book !== 'A1' || !Number.isInteger(file.chapter) || !Array.isArray(file.words)) {
@@ -168,7 +206,7 @@ export function checkBank(files: readonly ChapterFile[], spelling: Spelling): st
       if (word.type === 'noun' && word.plural) spell(word.plural, spelling, fail);
 
       for (const sentence of word.sentences) {
-        sentenceRules(word, sentence, spelling, fail);
+        sentenceRules(word, sentence, spelling, finite, fail);
         const key = sentenceKey(sentence);
         if (sentences.has(key)) fail(`"${sentence.de}": identical to another sentence`);
         sentences.add(key);

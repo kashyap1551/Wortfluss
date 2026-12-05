@@ -1,0 +1,4521 @@
+{
+  "book": "A1",
+  "chapter": 5,
+  "words": [
+    {
+      "id": "alltag",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Alltag",
+      "en": "everyday life",
+      "article": "der",
+      "plural": null,
+      "sentences": [
+        {
+          "de": "Mein Alltag ist oft stressig.",
+          "en": "My everyday life is often stressful.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Alltag", "lemma": "Alltag", "gloss": "everyday life"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "oft", "lemma": "oft", "gloss": "often"},
+            {"text": "stressig.", "lemma": "stressig", "gloss": "stressful"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Im Alltag spreche ich viel Deutsch.",
+          "en": "In everyday life I speak a lot of German.",
+          "tokens": [
+            {"text": "Im", "lemma": "in", "gloss": "in the"},
+            {"text": "Alltag", "lemma": "Alltag", "gloss": "everyday life"},
+            {"text": "spreche", "lemma": "sprechen", "gloss": "speak"},
+            {"text": "ich", "lemma": "ich", "gloss": "I"},
+            {"text": "viel", "lemma": "viel", "gloss": "a lot"},
+            {"text": "Deutsch.", "lemma": "Deutsch", "gloss": "German"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "besuchen",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "besuchen",
+      "en": "to visit; to attend (a course)",
+      "infinitive": "besuchen",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "besucht",
+      "erForm": "besucht",
+      "sentences": [
+        {
+          "de": "Wir besuchen am Sonntag unsere Oma.",
+          "en": "We are visiting our grandma on Sunday.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "besuchen", "lemma": "besuchen", "gloss": "are visiting"},
+            {"text": "am", "lemma": "an", "gloss": "on"},
+            {"text": "Sonntag", "lemma": "Sonntag", "gloss": "Sunday"},
+            {"text": "unsere", "lemma": "unser", "gloss": "our"},
+            {"text": "Oma.", "lemma": "Oma", "gloss": "grandma"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Besuchst du einen Deutschkurs?",
+          "en": "Are you attending a German course?",
+          "tokens": [
+            {"text": "Besuchst", "lemma": "besuchen", "gloss": "are attending"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "einen", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Deutschkurs?", "lemma": "Deutschkurs", "gloss": "German course"}
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "id": "bibliothek",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Bibliothek",
+      "en": "library",
+      "article": "die",
+      "plural": "Bibliotheken",
+      "sentences": [
+        {
+          "de": "Die Bibliothek ist samstags geschlossen.",
+          "en": "The library is closed on Saturdays.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Bibliothek", "lemma": "Bibliothek", "gloss": "library"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "samstags", "lemma": "samstags", "gloss": "on Saturdays"},
+            {"text": "geschlossen.", "lemma": "geschlossen", "gloss": "closed"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich lerne gern in der Bibliothek.",
+          "en": "I like studying in the library.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "lerne", "lemma": "lernen", "gloss": "study"},
+            {"text": "gern", "lemma": "gern", "gloss": "like to"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Bibliothek.", "lemma": "Bibliothek", "gloss": "library"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "duschen",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "duschen",
+      "en": "to take a shower",
+      "infinitive": "duschen",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "geduscht",
+      "erForm": "duscht",
+      "sentences": [
+        {
+          "de": "Ich dusche jeden Morgen.",
+          "en": "I take a shower every morning.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "dusche", "lemma": "duschen", "gloss": "shower"},
+            {"text": "jeden", "lemma": "jeder", "gloss": "every"},
+            {"text": "Morgen.", "lemma": "Morgen", "gloss": "morning"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Nach dem Sport duscht Paul immer.",
+          "en": "Paul always takes a shower after sport.",
+          "tokens": [
+            {"text": "Nach", "lemma": "nach", "gloss": "after"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Sport", "lemma": "Sport", "gloss": "sport"},
+            {"text": "duscht", "lemma": "duschen", "gloss": "showers"},
+            {"text": "Paul", "lemma": "Paul", "gloss": "Paul (name)"},
+            {"text": "immer.", "lemma": "immer", "gloss": "always"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "familie",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Familie",
+      "en": "family",
+      "article": "die",
+      "plural": "Familien",
+      "sentences": [
+        {
+          "de": "Meine Familie wohnt in Hamburg.",
+          "en": "My family lives in Hamburg.",
+          "tokens": [
+            {"text": "Meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Familie", "lemma": "Familie", "gloss": "family"},
+            {"text": "wohnt", "lemma": "wohnen", "gloss": "lives"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "Hamburg.", "lemma": "Hamburg", "gloss": "Hamburg"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Hast du eine große Familie?",
+          "en": "Do you have a big family?",
+          "tokens": [
+            {"text": "Hast", "lemma": "haben", "gloss": "have"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "große", "lemma": "groß", "gloss": "big"},
+            {"text": "Familie?", "lemma": "Familie", "gloss": "family"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "mensa",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Mensa",
+      "en": "university canteen",
+      "article": "die",
+      "plural": "Mensen",
+      "sentences": [
+        {
+          "de": "Die Mensa ist billig und gut.",
+          "en": "The university canteen is cheap and good.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Mensa", "lemma": "Mensa", "gloss": "university canteen"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "billig", "lemma": "billig", "gloss": "cheap"},
+            {"text": "und", "lemma": "und", "gloss": "and"},
+            {"text": "gut.", "lemma": "gut", "gloss": "good"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Wir essen mittags in der Mensa.",
+          "en": "We eat in the university canteen at midday.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "essen", "lemma": "essen", "gloss": "eat"},
+            {"text": "mittags", "lemma": "mittags", "gloss": "at midday"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Mensa.", "lemma": "Mensa", "gloss": "university canteen"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "oma",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Oma",
+      "en": "grandma",
+      "article": "die",
+      "plural": "Omas",
+      "sentences": [
+        {
+          "de": "Meine Oma kocht die beste Suppe.",
+          "en": "My grandma cooks the best soup.",
+          "tokens": [
+            {"text": "Meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Oma", "lemma": "Oma", "gloss": "grandma"},
+            {"text": "kocht", "lemma": "kochen", "gloss": "cooks"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "beste", "lemma": "gut", "gloss": "best"},
+            {"text": "Suppe.", "lemma": "Suppe", "gloss": "soup"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Die Oma liest den Kindern Geschichten vor.",
+          "en": "The grandma reads stories aloud to the children.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Oma", "lemma": "Oma", "gloss": "grandma"},
+            {"text": "liest", "lemma": "vorlesen", "gloss": "reads"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kindern", "lemma": "Kind", "gloss": "children"},
+            {"text": "Geschichten", "lemma": "Geschichte", "gloss": "stories"},
+            {"text": "vor.", "lemma": "vorlesen", "gloss": "aloud (part of vorlesen)"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "treffen",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "treffen",
+      "en": "to meet",
+      "infinitive": "treffen",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "getroffen",
+      "erForm": "trifft",
+      "sentences": [
+        {
+          "de": "Ich treffe heute meine Freunde.",
+          "en": "I am meeting my friends today.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "treffe", "lemma": "treffen", "gloss": "am meeting"},
+            {"text": "heute", "lemma": "heute", "gloss": "today"},
+            {"text": "meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Freunde.", "lemma": "Freund", "gloss": "friends"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Wo treffen wir uns?",
+          "en": "Where shall we meet?",
+          "tokens": [
+            {"text": "Wo", "lemma": "wo", "gloss": "where"},
+            {"text": "treffen", "lemma": "treffen", "gloss": "meet"},
+            {"text": "wir", "lemma": "wir", "gloss": "we"},
+            {"text": "uns?", "lemma": "wir", "gloss": "each other"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "uni",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Uni",
+      "en": "uni, university",
+      "article": "die",
+      "plural": "Unis",
+      "sentences": [
+        {
+          "de": "Die Uni beginnt im Oktober.",
+          "en": "University starts in October.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Uni", "lemma": "Uni", "gloss": "university"},
+            {"text": "beginnt", "lemma": "beginnen", "gloss": "starts"},
+            {"text": "im", "lemma": "in", "gloss": "in the"},
+            {"text": "Oktober.", "lemma": "Oktober", "gloss": "October"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Fährst du mit dem Rad zur Uni?",
+          "en": "Do you go to uni by bike?",
+          "tokens": [
+            {"text": "Fährst", "lemma": "fahren", "gloss": "do go"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "mit", "lemma": "mit", "gloss": "with"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Rad", "lemma": "Rad", "gloss": "bike"},
+            {"text": "zur", "lemma": "zu", "gloss": "to the"},
+            {"text": "Uni?", "lemma": "Uni", "gloss": "university"}
+          ],
+          "target": 6
+        }
+      ]
+    },
+    {
+      "id": "nummerieren",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "nummerieren",
+      "en": "to number",
+      "infinitive": "nummerieren",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "nummeriert",
+      "erForm": "nummeriert",
+      "sentences": [
+        {
+          "de": "Bitte nummerieren Sie die Sätze.",
+          "en": "Please number the sentences. (formal)",
+          "tokens": [
+            {"text": "Bitte", "lemma": "bitte", "gloss": "please"},
+            {"text": "nummerieren", "lemma": "nummerieren", "gloss": "number"},
+            {"text": "Sie", "lemma": "Sie", "gloss": "you (formal)"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Sätze.", "lemma": "Satz", "gloss": "sentences"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich nummeriere die Seiten mit dem Stift.",
+          "en": "I am numbering the pages with the pen.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "nummeriere", "lemma": "nummerieren", "gloss": "am numbering"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Seiten", "lemma": "Seite", "gloss": "pages"},
+            {"text": "mit", "lemma": "mit", "gloss": "with"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Stift.", "lemma": "Stift", "gloss": "pen"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "lange",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "lange",
+      "en": "long, for a long time",
+      "sentences": [
+        {
+          "de": "Der Film dauert sehr lange.",
+          "en": "The film lasts a very long time.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Film", "lemma": "Film", "gloss": "film"},
+            {"text": "dauert", "lemma": "dauern", "gloss": "lasts"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "lange.", "lemma": "lange", "gloss": "a long time"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Wartest du schon lange?",
+          "en": "Have you been waiting long?",
+          "tokens": [
+            {"text": "Wartest", "lemma": "warten", "gloss": "are waiting"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "schon", "lemma": "schon", "gloss": "already"},
+            {"text": "lange?", "lemma": "lange", "gloss": "long"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "zeitung",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Zeitung",
+      "en": "newspaper",
+      "article": "die",
+      "plural": "Zeitungen",
+      "sentences": [
+        {
+          "de": "Mein Opa liest jeden Tag die Zeitung.",
+          "en": "My grandpa reads the newspaper every day.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Opa", "lemma": "Opa", "gloss": "grandpa"},
+            {"text": "liest", "lemma": "lesen", "gloss": "reads"},
+            {"text": "jeden", "lemma": "jeder", "gloss": "every"},
+            {"text": "Tag", "lemma": "Tag", "gloss": "day"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Zeitung.", "lemma": "Zeitung", "gloss": "newspaper"}
+          ],
+          "target": 6
+        },
+        {
+          "de": "Die Zeitung liegt auf dem Sofa.",
+          "en": "The newspaper is lying on the sofa.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Zeitung", "lemma": "Zeitung", "gloss": "newspaper"},
+            {"text": "liegt", "lemma": "liegen", "gloss": "is lying"},
+            {"text": "auf", "lemma": "auf", "gloss": "on"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Sofa.", "lemma": "Sofa", "gloss": "sofa"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "zu-mittag",
+      "chapter": 5,
+      "type": "phrase",
+      "lemma": "zu Mittag",
+      "en": "for lunch; zu Mittag essen: to have lunch",
+      "sentences": [
+        {
+          "de": "Wir essen um eins zu Mittag.",
+          "en": "We have lunch at one.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "essen", "lemma": "essen", "gloss": "have"},
+            {"text": "um", "lemma": "um", "gloss": "at"},
+            {"text": "eins", "lemma": "eins", "gloss": "one"},
+            {"text": "zu Mittag.", "lemma": "zu Mittag", "gloss": "lunch"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Was gibt es zu Mittag?",
+          "en": "What is there for lunch?",
+          "tokens": [
+            {"text": "Was", "lemma": "was", "gloss": "what"},
+            {"text": "gibt", "lemma": "geben", "gloss": "is there (es gibt)"},
+            {"text": "es", "lemma": "es", "gloss": "there"},
+            {"text": "zu Mittag?", "lemma": "zu Mittag", "gloss": "for lunch"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "abwechselnd",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "abwechselnd",
+      "en": "taking turns, alternately",
+      "sentences": [
+        {
+          "de": "Wir kochen abwechselnd.",
+          "en": "We take turns cooking.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "kochen", "lemma": "kochen", "gloss": "cook"},
+            {"text": "abwechselnd.", "lemma": "abwechselnd", "gloss": "taking turns"}
+          ],
+          "target": 2
+        },
+        {
+          "de": "Anna und Ben lesen abwechselnd laut.",
+          "en": "Anna and Ben take turns reading aloud.",
+          "tokens": [
+            {"text": "Anna", "lemma": "Anna", "gloss": "Anna (name)"},
+            {"text": "und", "lemma": "und", "gloss": "and"},
+            {"text": "Ben", "lemma": "Ben", "gloss": "Ben (name)"},
+            {"text": "lesen", "lemma": "lesen", "gloss": "read"},
+            {"text": "abwechselnd", "lemma": "abwechselnd", "gloss": "taking turns"},
+            {"text": "laut.", "lemma": "laut", "gloss": "aloud"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "buero",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Büro",
+      "en": "office",
+      "article": "das",
+      "plural": "Büros",
+      "sentences": [
+        {
+          "de": "Das Büro ist im dritten Stock.",
+          "en": "The office is on the third floor.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Büro", "lemma": "Büro", "gloss": "office"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "im", "lemma": "in", "gloss": "in the"},
+            {"text": "dritten", "lemma": "dritte", "gloss": "third"},
+            {"text": "Stock.", "lemma": "Stock", "gloss": "floor"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich gehe um acht ins Büro.",
+          "en": "I am going to the office at eight.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "gehe", "lemma": "gehen", "gloss": "am going"},
+            {"text": "um", "lemma": "um", "gloss": "at"},
+            {"text": "acht", "lemma": "acht", "gloss": "eight"},
+            {"text": "ins", "lemma": "in", "gloss": "into the"},
+            {"text": "Büro.", "lemma": "Büro", "gloss": "office"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "uhrzeit",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Uhrzeit",
+      "en": "time (of day)",
+      "article": "die",
+      "plural": "Uhrzeiten",
+      "sentences": [
+        {
+          "de": "Die Uhrzeit steht auf dem Ticket.",
+          "en": "The time is on the ticket.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Uhrzeit", "lemma": "Uhrzeit", "gloss": "time"},
+            {"text": "steht", "lemma": "stehen", "gloss": "is shown"},
+            {"text": "auf", "lemma": "auf", "gloss": "on"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Ticket.", "lemma": "Ticket", "gloss": "ticket"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Welche Uhrzeit passt dir?",
+          "en": "What time suits you?",
+          "tokens": [
+            {"text": "Welche", "lemma": "welcher", "gloss": "which"},
+            {"text": "Uhrzeit", "lemma": "Uhrzeit", "gloss": "time"},
+            {"text": "passt", "lemma": "passen", "gloss": "suits"},
+            {"text": "dir?", "lemma": "du", "gloss": "you"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "inoffiziell",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "inoffiziell",
+      "en": "unofficial, informal",
+      "sentences": [
+        {
+          "de": "Das ist eine inoffizielle Information.",
+          "en": "That is unofficial information.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "that"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "inoffizielle", "lemma": "inoffiziell", "gloss": "unofficial"},
+            {"text": "Information.", "lemma": "Information", "gloss": "information"}
+          ],
+          "target": 3
+        },
+        {
+          "de": "Inoffiziell sagt man halb drei.",
+          "en": "Unofficially you say half past two.",
+          "tokens": [
+            {"text": "Inoffiziell", "lemma": "inoffiziell", "gloss": "unofficially"},
+            {"text": "sagt", "lemma": "sagen", "gloss": "says"},
+            {"text": "man", "lemma": "man", "gloss": "one, you"},
+            {"text": "halb", "lemma": "halb", "gloss": "half"},
+            {"text": "drei.", "lemma": "drei", "gloss": "three"}
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "id": "offiziell",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "offiziell",
+      "en": "official",
+      "sentences": [
+        {
+          "de": "Der Termin ist noch nicht offiziell.",
+          "en": "The date is not official yet.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Termin", "lemma": "Termin", "gloss": "date"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "noch", "lemma": "noch", "gloss": "yet"},
+            {"text": "nicht", "lemma": "nicht", "gloss": "not"},
+            {"text": "offiziell.", "lemma": "offiziell", "gloss": "official"}
+          ],
+          "target": 5
+        },
+        {
+          "de": "Die offizielle Sprache ist Deutsch.",
+          "en": "The official language is German.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "offizielle", "lemma": "offiziell", "gloss": "official"},
+            {"text": "Sprache", "lemma": "Sprache", "gloss": "language"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "Deutsch.", "lemma": "Deutsch", "gloss": "German"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "spaet",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "spät",
+      "en": "late",
+      "sentences": [
+        {
+          "de": "Es ist schon sehr spät.",
+          "en": "It is already very late.",
+          "tokens": [
+            {"text": "Es", "lemma": "es", "gloss": "it"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "schon", "lemma": "schon", "gloss": "already"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "spät.", "lemma": "spät", "gloss": "late"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Wie spät ist es?",
+          "en": "What time is it?",
+          "tokens": [
+            {"text": "Wie", "lemma": "wie", "gloss": "how"},
+            {"text": "spät", "lemma": "spät", "gloss": "late (wie spät: what time)"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "es?", "lemma": "es", "gloss": "it"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "viertel",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Viertel",
+      "en": "quarter",
+      "article": "das",
+      "plural": "Viertel",
+      "sentences": [
+        {
+          "de": "Es ist Viertel vor acht.",
+          "en": "It is quarter to eight.",
+          "tokens": [
+            {"text": "Es", "lemma": "es", "gloss": "it"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "Viertel", "lemma": "Viertel", "gloss": "quarter"},
+            {"text": "vor", "lemma": "vor", "gloss": "to"},
+            {"text": "acht.", "lemma": "acht", "gloss": "eight"}
+          ],
+          "target": 2
+        },
+        {
+          "de": "Der Zug kommt um Viertel nach neun.",
+          "en": "The train is coming at quarter past nine.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Zug", "lemma": "Zug", "gloss": "train"},
+            {"text": "kommt", "lemma": "kommen", "gloss": "is coming"},
+            {"text": "um", "lemma": "um", "gloss": "at"},
+            {"text": "Viertel", "lemma": "Viertel", "gloss": "quarter"},
+            {"text": "nach", "lemma": "nach", "gloss": "past"},
+            {"text": "neun.", "lemma": "neun", "gloss": "nine"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "englisch-test",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Englisch-Test",
+      "en": "English test",
+      "article": "der",
+      "plural": "Englisch-Tests",
+      "sentences": [
+        {
+          "de": "Morgen schreiben wir einen Englisch-Test.",
+          "en": "We are taking an English test tomorrow.",
+          "tokens": [
+            {"text": "Morgen", "lemma": "morgen", "gloss": "tomorrow"},
+            {"text": "schreiben", "lemma": "schreiben", "gloss": "take"},
+            {"text": "wir", "lemma": "wir", "gloss": "we"},
+            {"text": "einen", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Englisch-Test.", "lemma": "Englisch-Test", "gloss": "English test"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Der Englisch-Test ist ganz leicht.",
+          "en": "The English test is quite easy.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Englisch-Test", "lemma": "Englisch-Test", "gloss": "English test"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "ganz", "lemma": "ganz", "gloss": "quite"},
+            {"text": "leicht.", "lemma": "leicht", "gloss": "easy"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "geburtstag",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Geburtstag",
+      "en": "birthday",
+      "article": "der",
+      "plural": "Geburtstage",
+      "sentences": [
+        {
+          "de": "Wann hast du Geburtstag?",
+          "en": "When is your birthday?",
+          "tokens": [
+            {"text": "Wann", "lemma": "wann", "gloss": "when"},
+            {"text": "hast", "lemma": "haben", "gloss": "have"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "Geburtstag?", "lemma": "Geburtstag", "gloss": "birthday"}
+          ],
+          "target": 3
+        },
+        {
+          "de": "Alles Gute zum Geburtstag!",
+          "en": "Happy birthday!",
+          "tokens": [
+            {"text": "Alles", "lemma": "alles", "gloss": "all"},
+            {"text": "Gute", "lemma": "gut", "gloss": "best"},
+            {"text": "zum", "lemma": "zu", "gloss": "to the"},
+            {"text": "Geburtstag!", "lemma": "Geburtstag", "gloss": "birthday"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "geige",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Geige",
+      "en": "violin",
+      "article": "die",
+      "plural": "Geigen",
+      "sentences": [
+        {
+          "de": "Sara spielt seit drei Jahren Geige.",
+          "en": "Sara has been playing the violin for three years.",
+          "tokens": [
+            {"text": "Sara", "lemma": "Sara", "gloss": "Sara (name)"},
+            {"text": "spielt", "lemma": "spielen", "gloss": "plays"},
+            {"text": "seit", "lemma": "seit", "gloss": "since, for"},
+            {"text": "drei", "lemma": "drei", "gloss": "three"},
+            {"text": "Jahren", "lemma": "Jahr", "gloss": "years"},
+            {"text": "Geige.", "lemma": "Geige", "gloss": "violin"}
+          ],
+          "target": 5
+        },
+        {
+          "de": "Die Geige ist sehr alt.",
+          "en": "The violin is very old.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Geige", "lemma": "Geige", "gloss": "violin"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "alt.", "lemma": "alt", "gloss": "old"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "geigenunterricht",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Geigenunterricht",
+      "en": "violin lesson",
+      "article": "der",
+      "plural": null,
+      "sentences": [
+        {
+          "de": "Der Geigenunterricht beginnt um vier.",
+          "en": "The violin lesson starts at four.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Geigenunterricht", "lemma": "Geigenunterricht", "gloss": "violin lesson"},
+            {"text": "beginnt", "lemma": "beginnen", "gloss": "starts"},
+            {"text": "um", "lemma": "um", "gloss": "at"},
+            {"text": "vier.", "lemma": "vier", "gloss": "four"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Mia hat dienstags Geigenunterricht.",
+          "en": "Mia has violin lessons on Tuesdays.",
+          "tokens": [
+            {"text": "Mia", "lemma": "Mia", "gloss": "Mia (name)"},
+            {"text": "hat", "lemma": "haben", "gloss": "has"},
+            {"text": "dienstags", "lemma": "dienstags", "gloss": "on Tuesdays"},
+            {"text": "Geigenunterricht.", "lemma": "Geigenunterricht", "gloss": "violin lessons"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "kalender",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Kalender",
+      "en": "calendar",
+      "article": "der",
+      "plural": "Kalender",
+      "sentences": [
+        {
+          "de": "Der Kalender hängt an der Wand.",
+          "en": "The calendar hangs on the wall.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kalender", "lemma": "Kalender", "gloss": "calendar"},
+            {"text": "hängt", "lemma": "hängen", "gloss": "hangs"},
+            {"text": "an", "lemma": "an", "gloss": "on"},
+            {"text": "der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Wand.", "lemma": "Wand", "gloss": "wall"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich schreibe den Termin in den Kalender.",
+          "en": "I am writing the appointment in the calendar.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "schreibe", "lemma": "schreiben", "gloss": "am writing"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Termin", "lemma": "Termin", "gloss": "appointment"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kalender.", "lemma": "Kalender", "gloss": "calendar"}
+          ],
+          "target": 6
+        }
+      ]
+    },
+    {
+      "id": "mathe-test",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Mathe-Test",
+      "en": "maths test",
+      "article": "der",
+      "plural": "Mathe-Tests",
+      "sentences": [
+        {
+          "de": "Der Mathe-Test ist am Freitag.",
+          "en": "The maths test is on Friday.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Mathe-Test", "lemma": "Mathe-Test", "gloss": "maths test"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "am", "lemma": "an", "gloss": "on"},
+            {"text": "Freitag.", "lemma": "Freitag", "gloss": "Friday"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich lerne für den Mathe-Test.",
+          "en": "I am studying for the maths test.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "lerne", "lemma": "lernen", "gloss": "am studying"},
+            {"text": "für", "lemma": "für", "gloss": "for"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Mathe-Test.", "lemma": "Mathe-Test", "gloss": "maths test"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "mutter",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Mutter",
+      "en": "mother",
+      "article": "die",
+      "plural": "Mütter",
+      "sentences": [
+        {
+          "de": "Meine Mutter arbeitet im Krankenhaus.",
+          "en": "My mother works at the hospital.",
+          "tokens": [
+            {"text": "Meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Mutter", "lemma": "Mutter", "gloss": "mother"},
+            {"text": "arbeitet", "lemma": "arbeiten", "gloss": "works"},
+            {"text": "im", "lemma": "in", "gloss": "at the"},
+            {"text": "Krankenhaus.", "lemma": "Krankenhaus", "gloss": "hospital"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Die Mutter von Tom heißt Maria.",
+          "en": "Tom’s mother is called Maria.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Mutter", "lemma": "Mutter", "gloss": "mother"},
+            {"text": "von", "lemma": "von", "gloss": "of"},
+            {"text": "Tom", "lemma": "Tom", "gloss": "Tom (name)"},
+            {"text": "heißt", "lemma": "heißen", "gloss": "is called"},
+            {"text": "Maria.", "lemma": "Maria", "gloss": "Maria (name)"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "onkel",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Onkel",
+      "en": "uncle",
+      "article": "der",
+      "plural": "Onkel",
+      "sentences": [
+        {
+          "de": "Mein Onkel lebt in Wien.",
+          "en": "My uncle lives in Vienna.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Onkel", "lemma": "Onkel", "gloss": "uncle"},
+            {"text": "lebt", "lemma": "leben", "gloss": "lives"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "Wien.", "lemma": "Wien", "gloss": "Vienna"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Am Wochenende besuche ich meinen Onkel.",
+          "en": "I am visiting my uncle at the weekend.",
+          "tokens": [
+            {"text": "Am", "lemma": "an", "gloss": "on the"},
+            {"text": "Wochenende", "lemma": "Wochenende", "gloss": "weekend"},
+            {"text": "besuche", "lemma": "besuchen", "gloss": "am visiting"},
+            {"text": "ich", "lemma": "ich", "gloss": "I"},
+            {"text": "meinen", "lemma": "mein", "gloss": "my"},
+            {"text": "Onkel.", "lemma": "Onkel", "gloss": "uncle"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "spiel",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Spiel",
+      "en": "game, match",
+      "article": "das",
+      "plural": "Spiele",
+      "sentences": [
+        {
+          "de": "Das Spiel beginnt um drei.",
+          "en": "The match starts at three.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Spiel", "lemma": "Spiel", "gloss": "match"},
+            {"text": "beginnt", "lemma": "beginnen", "gloss": "starts"},
+            {"text": "um", "lemma": "um", "gloss": "at"},
+            {"text": "drei.", "lemma": "drei", "gloss": "three"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Kennst du das Spiel?",
+          "en": "Do you know the game?",
+          "tokens": [
+            {"text": "Kennst", "lemma": "kennen", "gloss": "do know"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Spiel?", "lemma": "Spiel", "gloss": "game"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Training",
+      "en": "training, practice",
+      "article": "das",
+      "plural": "Trainings",
+      "sentences": [
+        {
+          "de": "Das Training ist heute sehr hart.",
+          "en": "Training is very hard today.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Training", "lemma": "Training", "gloss": "training"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "heute", "lemma": "heute", "gloss": "today"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "hart.", "lemma": "hart", "gloss": "hard"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ben geht zweimal pro Woche zum Training.",
+          "en": "Ben goes to training twice a week.",
+          "tokens": [
+            {"text": "Ben", "lemma": "Ben", "gloss": "Ben (name)"},
+            {"text": "geht", "lemma": "gehen", "gloss": "goes"},
+            {"text": "zweimal", "lemma": "zweimal", "gloss": "twice"},
+            {"text": "pro", "lemma": "pro", "gloss": "per"},
+            {"text": "Woche", "lemma": "Woche", "gloss": "week"},
+            {"text": "zum", "lemma": "zu", "gloss": "to the"},
+            {"text": "Training.", "lemma": "Training", "gloss": "training"}
+          ],
+          "target": 6
+        }
+      ]
+    },
+    {
+      "id": "trompete",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Trompete",
+      "en": "trumpet",
+      "article": "die",
+      "plural": "Trompeten",
+      "sentences": [
+        {
+          "de": "Die Trompete ist sehr laut.",
+          "en": "The trumpet is very loud.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Trompete", "lemma": "Trompete", "gloss": "trumpet"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "laut.", "lemma": "laut", "gloss": "loud"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Jonas spielt sehr gut Trompete.",
+          "en": "Jonas plays the trumpet very well.",
+          "tokens": [
+            {"text": "Jonas", "lemma": "Jonas", "gloss": "Jonas (name)"},
+            {"text": "spielt", "lemma": "spielen", "gloss": "plays"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "gut", "lemma": "gut", "gloss": "well"},
+            {"text": "Trompete.", "lemma": "Trompete", "gloss": "trumpet"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "wie-lange",
+      "chapter": 5,
+      "type": "phrase",
+      "lemma": "wie lange",
+      "en": "how long",
+      "sentences": [
+        {
+          "de": "Wie lange bleibst du?",
+          "en": "How long are you staying?",
+          "tokens": [
+            {"text": "Wie lange", "lemma": "wie lange", "gloss": "how long"},
+            {"text": "bleibst", "lemma": "bleiben", "gloss": "are staying"},
+            {"text": "du?", "lemma": "du", "gloss": "you"}
+          ],
+          "target": 0
+        },
+        {
+          "de": "Wie lange dauert der Kurs?",
+          "en": "How long does the course last?",
+          "tokens": [
+            {"text": "Wie lange", "lemma": "wie lange", "gloss": "how long"},
+            {"text": "dauert", "lemma": "dauern", "gloss": "lasts"},
+            {"text": "der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kurs?", "lemma": "Kurs", "gloss": "course"}
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "id": "bleiben",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "bleiben",
+      "en": "to stay",
+      "infinitive": "bleiben",
+      "prefix": null,
+      "auxiliary": "ist",
+      "participle": "geblieben",
+      "erForm": "bleibt",
+      "sentences": [
+        {
+          "de": "Heute bleibe ich zu Hause.",
+          "en": "I am staying at home today.",
+          "tokens": [
+            {"text": "Heute", "lemma": "heute", "gloss": "today"},
+            {"text": "bleibe", "lemma": "bleiben", "gloss": "am staying"},
+            {"text": "ich", "lemma": "ich", "gloss": "I"},
+            {"text": "zu Hause.", "lemma": "zu Hause", "gloss": "at home"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Wir bleiben drei Tage in Berlin.",
+          "en": "We are staying in Berlin for three days.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "bleiben", "lemma": "bleiben", "gloss": "are staying"},
+            {"text": "drei", "lemma": "drei", "gloss": "three"},
+            {"text": "Tage", "lemma": "Tag", "gloss": "days"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "Berlin.", "lemma": "Berlin", "gloss": "Berlin"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "eltern",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Eltern",
+      "en": "parents",
+      "article": "die",
+      "plural": null,
+      "pluralOnly": true,
+      "sentences": [
+        {
+          "de": "Meine Eltern leben auf dem Land.",
+          "en": "My parents live in the countryside.",
+          "tokens": [
+            {"text": "Meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Eltern", "lemma": "Eltern", "gloss": "parents"},
+            {"text": "leben", "lemma": "leben", "gloss": "live"},
+            {"text": "auf", "lemma": "auf", "gloss": "in"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Land.", "lemma": "Land", "gloss": "countryside"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich rufe heute meine Eltern an.",
+          "en": "I am ringing my parents today.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "rufe", "lemma": "anrufen", "gloss": "ring"},
+            {"text": "heute", "lemma": "heute", "gloss": "today"},
+            {"text": "meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Eltern", "lemma": "Eltern", "gloss": "parents"},
+            {"text": "an.", "lemma": "anrufen", "gloss": "up (part of anrufen)"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "falsch",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "falsch",
+      "en": "wrong",
+      "sentences": [
+        {
+          "de": "Die Antwort ist leider falsch.",
+          "en": "Unfortunately the answer is wrong.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Antwort", "lemma": "Antwort", "gloss": "answer"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "leider", "lemma": "leider", "gloss": "unfortunately"},
+            {"text": "falsch.", "lemma": "falsch", "gloss": "wrong"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Du hast die falsche Nummer.",
+          "en": "You have the wrong number.",
+          "tokens": [
+            {"text": "Du", "lemma": "du", "gloss": "you"},
+            {"text": "hast", "lemma": "haben", "gloss": "have"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "falsche", "lemma": "falsch", "gloss": "wrong"},
+            {"text": "Nummer.", "lemma": "Nummer", "gloss": "number"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "kind",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Kind",
+      "en": "child",
+      "article": "das",
+      "plural": "Kinder",
+      "sentences": [
+        {
+          "de": "Das Kind spielt im Garten.",
+          "en": "The child is playing in the garden.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kind", "lemma": "Kind", "gloss": "child"},
+            {"text": "spielt", "lemma": "spielen", "gloss": "is playing"},
+            {"text": "im", "lemma": "in", "gloss": "in the"},
+            {"text": "Garten.", "lemma": "Garten", "gloss": "garden"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Wir haben zwei Kinder.",
+          "en": "We have two children.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "haben", "lemma": "haben", "gloss": "have"},
+            {"text": "zwei", "lemma": "zwei", "gloss": "two"},
+            {"text": "Kinder.", "lemma": "Kind", "gloss": "children"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "krank",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "krank",
+      "en": "ill, sick",
+      "sentences": [
+        {
+          "de": "Lena ist heute krank.",
+          "en": "Lena is ill today.",
+          "tokens": [
+            {"text": "Lena", "lemma": "Lena", "gloss": "Lena (name)"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "heute", "lemma": "heute", "gloss": "today"},
+            {"text": "krank.", "lemma": "krank", "gloss": "ill"}
+          ],
+          "target": 3
+        },
+        {
+          "de": "Mein kranker Hund schläft viel.",
+          "en": "My sick dog sleeps a lot.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "kranker", "lemma": "krank", "gloss": "sick"},
+            {"text": "Hund", "lemma": "Hund", "gloss": "dog"},
+            {"text": "schläft", "lemma": "schlafen", "gloss": "sleeps"},
+            {"text": "viel.", "lemma": "viel", "gloss": "a lot"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "musikschule",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Musikschule",
+      "en": "music school",
+      "article": "die",
+      "plural": "Musikschulen",
+      "sentences": [
+        {
+          "de": "Die Musikschule ist neben dem Rathaus.",
+          "en": "The music school is next to the town hall.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Musikschule", "lemma": "Musikschule", "gloss": "music school"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "neben", "lemma": "neben", "gloss": "next to"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Rathaus.", "lemma": "Rathaus", "gloss": "town hall"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Unsere Kinder gehen in eine Musikschule.",
+          "en": "Our children go to a music school.",
+          "tokens": [
+            {"text": "Unsere", "lemma": "unser", "gloss": "our"},
+            {"text": "Kinder", "lemma": "Kind", "gloss": "children"},
+            {"text": "gehen", "lemma": "gehen", "gloss": "go"},
+            {"text": "in", "lemma": "in", "gloss": "to"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Musikschule.", "lemma": "Musikschule", "gloss": "music school"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "sohn",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Sohn",
+      "en": "son",
+      "article": "der",
+      "plural": "Söhne",
+      "sentences": [
+        {
+          "de": "Unser Sohn ist fünf Jahre alt.",
+          "en": "Our son is five years old.",
+          "tokens": [
+            {"text": "Unser", "lemma": "unser", "gloss": "our"},
+            {"text": "Sohn", "lemma": "Sohn", "gloss": "son"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "fünf", "lemma": "fünf", "gloss": "five"},
+            {"text": "Jahre", "lemma": "Jahr", "gloss": "years"},
+            {"text": "alt.", "lemma": "alt", "gloss": "old"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Frau Berger hat zwei Söhne.",
+          "en": "Mrs Berger has two sons.",
+          "tokens": [
+            {"text": "Frau", "lemma": "Frau", "gloss": "Mrs"},
+            {"text": "Berger", "lemma": "Berger", "gloss": "Berger (name)"},
+            {"text": "hat", "lemma": "haben", "gloss": "has"},
+            {"text": "zwei", "lemma": "zwei", "gloss": "two"},
+            {"text": "Söhne.", "lemma": "Sohn", "gloss": "sons"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "telefonieren",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "telefonieren",
+      "en": "to be on the phone, to phone",
+      "infinitive": "telefonieren",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "telefoniert",
+      "erForm": "telefoniert",
+      "sentences": [
+        {
+          "de": "Ich telefoniere gerade mit Mama.",
+          "en": "I am on the phone with Mum right now.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "telefoniere", "lemma": "telefonieren", "gloss": "am on the phone"},
+            {"text": "gerade", "lemma": "gerade", "gloss": "right now"},
+            {"text": "mit", "lemma": "mit", "gloss": "with"},
+            {"text": "Mama.", "lemma": "Mama", "gloss": "mum"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Sie telefoniert jeden Abend lange.",
+          "en": "She talks on the phone for a long time every evening.",
+          "tokens": [
+            {"text": "Sie", "lemma": "sie", "gloss": "she"},
+            {"text": "telefoniert", "lemma": "telefonieren", "gloss": "talks on the phone"},
+            {"text": "jeden", "lemma": "jeder", "gloss": "every"},
+            {"text": "Abend", "lemma": "Abend", "gloss": "evening"},
+            {"text": "lange.", "lemma": "lange", "gloss": "for a long time"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "tochter",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Tochter",
+      "en": "daughter",
+      "article": "die",
+      "plural": "Töchter",
+      "sentences": [
+        {
+          "de": "Ihre Tochter studiert in Köln.",
+          "en": "Her daughter studies in Cologne.",
+          "tokens": [
+            {"text": "Ihre", "lemma": "ihr", "gloss": "her"},
+            {"text": "Tochter", "lemma": "Tochter", "gloss": "daughter"},
+            {"text": "studiert", "lemma": "studieren", "gloss": "studies"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "Köln.", "lemma": "Köln", "gloss": "Cologne"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich hole meine Tochter ab.",
+          "en": "I am picking my daughter up.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "hole", "lemma": "abholen", "gloss": "pick"},
+            {"text": "meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Tochter", "lemma": "Tochter", "gloss": "daughter"},
+            {"text": "ab.", "lemma": "abholen", "gloss": "up (part of abholen)"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "trompetenunterricht",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Trompetenunterricht",
+      "en": "trumpet lesson",
+      "article": "der",
+      "plural": null,
+      "sentences": [
+        {
+          "de": "Heute habe ich Trompetenunterricht.",
+          "en": "I have a trumpet lesson today.",
+          "tokens": [
+            {"text": "Heute", "lemma": "heute", "gloss": "today"},
+            {"text": "habe", "lemma": "haben", "gloss": "have"},
+            {"text": "ich", "lemma": "ich", "gloss": "I"},
+            {"text": "Trompetenunterricht.", "lemma": "Trompetenunterricht", "gloss": "a trumpet lesson"}
+          ],
+          "target": 3
+        },
+        {
+          "de": "Der Trompetenunterricht ist ziemlich teuer.",
+          "en": "The trumpet lessons are quite expensive.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Trompetenunterricht", "lemma": "Trompetenunterricht", "gloss": "trumpet lesson"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "ziemlich", "lemma": "ziemlich", "gloss": "quite"},
+            {"text": "teuer.", "lemma": "teuer", "gloss": "expensive"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "vater",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Vater",
+      "en": "father",
+      "article": "der",
+      "plural": "Väter",
+      "sentences": [
+        {
+          "de": "Mein Vater kocht sehr gut.",
+          "en": "My father cooks very well.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Vater", "lemma": "Vater", "gloss": "father"},
+            {"text": "kocht", "lemma": "kochen", "gloss": "cooks"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "gut.", "lemma": "gut", "gloss": "well"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Der Vater bringt die Kinder zur Schule.",
+          "en": "The father takes the children to school.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Vater", "lemma": "Vater", "gloss": "father"},
+            {"text": "bringt", "lemma": "bringen", "gloss": "takes"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kinder", "lemma": "Kind", "gloss": "children"},
+            {"text": "zur", "lemma": "zu", "gloss": "to"},
+            {"text": "Schule.", "lemma": "Schule", "gloss": "school"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "zu-hause",
+      "chapter": 5,
+      "type": "phrase",
+      "lemma": "zu Hause",
+      "en": "at home",
+      "sentences": [
+        {
+          "de": "Am Abend bin ich zu Hause.",
+          "en": "I am at home in the evening.",
+          "tokens": [
+            {"text": "Am", "lemma": "an", "gloss": "in the"},
+            {"text": "Abend", "lemma": "Abend", "gloss": "evening"},
+            {"text": "bin", "lemma": "sein", "gloss": "am"},
+            {"text": "ich", "lemma": "ich", "gloss": "I"},
+            {"text": "zu Hause.", "lemma": "zu Hause", "gloss": "at home"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Zu Hause sprechen wir Arabisch.",
+          "en": "At home we speak Arabic.",
+          "tokens": [
+            {"text": "Zu Hause", "lemma": "zu Hause", "gloss": "at home"},
+            {"text": "sprechen", "lemma": "sprechen", "gloss": "speak"},
+            {"text": "wir", "lemma": "wir", "gloss": "we"},
+            {"text": "Arabisch.", "lemma": "Arabisch", "gloss": "Arabic"}
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "id": "beschreiben",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "beschreiben",
+      "en": "to describe",
+      "infinitive": "beschreiben",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "beschrieben",
+      "erForm": "beschreibt",
+      "sentences": [
+        {
+          "de": "Bitte beschreiben Sie das Bild.",
+          "en": "Please describe the picture. (formal)",
+          "tokens": [
+            {"text": "Bitte", "lemma": "bitte", "gloss": "please"},
+            {"text": "beschreiben", "lemma": "beschreiben", "gloss": "describe"},
+            {"text": "Sie", "lemma": "Sie", "gloss": "you (formal)"},
+            {"text": "das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Bild.", "lemma": "Bild", "gloss": "picture"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Er beschreibt mir den Weg.",
+          "en": "He describes the way to me.",
+          "tokens": [
+            {"text": "Er", "lemma": "er", "gloss": "he"},
+            {"text": "beschreibt", "lemma": "beschreiben", "gloss": "describes"},
+            {"text": "mir", "lemma": "ich", "gloss": "to me"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Weg.", "lemma": "Weg", "gloss": "way"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "bruder",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Bruder",
+      "en": "brother",
+      "article": "der",
+      "plural": "Brüder",
+      "sentences": [
+        {
+          "de": "Mein Bruder ist größer als ich.",
+          "en": "My brother is taller than me.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Bruder", "lemma": "Bruder", "gloss": "brother"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "größer", "lemma": "groß", "gloss": "taller"},
+            {"text": "als", "lemma": "als", "gloss": "than"},
+            {"text": "ich.", "lemma": "ich", "gloss": "I"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Hast du auch einen Bruder?",
+          "en": "Do you have a brother too?",
+          "tokens": [
+            {"text": "Hast", "lemma": "haben", "gloss": "have"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "auch", "lemma": "auch", "gloss": "also, too"},
+            {"text": "einen", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Bruder?", "lemma": "Bruder", "gloss": "brother"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "ledig",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "ledig",
+      "en": "single, unmarried",
+      "sentences": [
+        {
+          "de": "Mein Onkel ist noch ledig.",
+          "en": "My uncle is still single.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Onkel", "lemma": "Onkel", "gloss": "uncle"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "noch", "lemma": "noch", "gloss": "still"},
+            {"text": "ledig.", "lemma": "ledig", "gloss": "single"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Sind Sie ledig oder verheiratet?",
+          "en": "Are you single or married? (formal)",
+          "tokens": [
+            {"text": "Sind", "lemma": "sein", "gloss": "are"},
+            {"text": "Sie", "lemma": "Sie", "gloss": "you (formal)"},
+            {"text": "ledig", "lemma": "ledig", "gloss": "single"},
+            {"text": "oder", "lemma": "oder", "gloss": "or"},
+            {"text": "verheiratet?", "lemma": "verheiratet", "gloss": "married"}
+          ],
+          "target": 2
+        }
+      ]
+    },
+    {
+      "id": "schwester",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Schwester",
+      "en": "sister",
+      "article": "die",
+      "plural": "Schwestern",
+      "sentences": [
+        {
+          "de": "Meine Schwester heißt Mia.",
+          "en": "My sister is called Mia.",
+          "tokens": [
+            {"text": "Meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Schwester", "lemma": "Schwester", "gloss": "sister"},
+            {"text": "heißt", "lemma": "heißen", "gloss": "is called"},
+            {"text": "Mia.", "lemma": "Mia", "gloss": "Mia (name)"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich teile das Zimmer mit meiner Schwester.",
+          "en": "I share the room with my sister.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "teile", "lemma": "teilen", "gloss": "share"},
+            {"text": "das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Zimmer", "lemma": "Zimmer", "gloss": "room"},
+            {"text": "mit", "lemma": "mit", "gloss": "with"},
+            {"text": "meiner", "lemma": "mein", "gloss": "my"},
+            {"text": "Schwester.", "lemma": "Schwester", "gloss": "sister"}
+          ],
+          "target": 6
+        }
+      ]
+    },
+    {
+      "id": "techniker",
+      "chapter": 5,
+      "partner": "technikerin",
+      "type": "noun",
+      "lemma": "Techniker",
+      "en": "technician",
+      "article": "der",
+      "plural": "Techniker",
+      "sentences": [
+        {
+          "de": "Der Techniker repariert den Computer.",
+          "en": "The technician is repairing the computer.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Techniker", "lemma": "Techniker", "gloss": "technician"},
+            {"text": "repariert", "lemma": "reparieren", "gloss": "is repairing"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Computer.", "lemma": "Computer", "gloss": "computer"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Wann kommt der Techniker?",
+          "en": "When is the technician coming?",
+          "tokens": [
+            {"text": "Wann", "lemma": "wann", "gloss": "when"},
+            {"text": "kommt", "lemma": "kommen", "gloss": "is coming"},
+            {"text": "der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Techniker?", "lemma": "Techniker", "gloss": "technician"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "technikerin",
+      "chapter": 5,
+      "partner": "techniker",
+      "type": "noun",
+      "lemma": "Technikerin",
+      "en": "technician (female)",
+      "article": "die",
+      "plural": "Technikerinnen",
+      "sentences": [
+        {
+          "de": "Die Technikerin hilft mir sofort.",
+          "en": "The technician (female) helps me at once.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Technikerin", "lemma": "Technikerin", "gloss": "technician"},
+            {"text": "hilft", "lemma": "helfen", "gloss": "helps"},
+            {"text": "mir", "lemma": "ich", "gloss": "me"},
+            {"text": "sofort.", "lemma": "sofort", "gloss": "at once"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Mia arbeitet als Technikerin beim Radio.",
+          "en": "Mia works as a technician (female) in radio.",
+          "tokens": [
+            {"text": "Mia", "lemma": "Mia", "gloss": "Mia (name)"},
+            {"text": "arbeitet", "lemma": "arbeiten", "gloss": "works"},
+            {"text": "als", "lemma": "als", "gloss": "as"},
+            {"text": "Technikerin", "lemma": "Technikerin", "gloss": "technician"},
+            {"text": "beim", "lemma": "bei", "gloss": "at the"},
+            {"text": "Radio.", "lemma": "Radio", "gloss": "radio"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "verheiratet",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "verheiratet",
+      "en": "married",
+      "sentences": [
+        {
+          "de": "Meine Schwester ist seit Juni verheiratet.",
+          "en": "My sister has been married since June.",
+          "tokens": [
+            {"text": "Meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Schwester", "lemma": "Schwester", "gloss": "sister"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "seit", "lemma": "seit", "gloss": "since"},
+            {"text": "Juni", "lemma": "Juni", "gloss": "June"},
+            {"text": "verheiratet.", "lemma": "verheiratet", "gloss": "married"}
+          ],
+          "target": 5
+        },
+        {
+          "de": "Er ist mit Anna verheiratet.",
+          "en": "He is married to Anna.",
+          "tokens": [
+            {"text": "Er", "lemma": "er", "gloss": "he"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "mit", "lemma": "mit", "gloss": "with"},
+            {"text": "Anna", "lemma": "Anna", "gloss": "Anna (name)"},
+            {"text": "verheiratet.", "lemma": "verheiratet", "gloss": "married"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "geschwister",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Geschwister",
+      "en": "brothers and sisters",
+      "article": "die",
+      "plural": null,
+      "pluralOnly": true,
+      "sentences": [
+        {
+          "de": "Ich habe drei Geschwister.",
+          "en": "I have three brothers and sisters.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "habe", "lemma": "haben", "gloss": "have"},
+            {"text": "drei", "lemma": "drei", "gloss": "three"},
+            {"text": "Geschwister.", "lemma": "Geschwister", "gloss": "brothers and sisters"}
+          ],
+          "target": 3
+        },
+        {
+          "de": "Meine Geschwister wohnen weit weg.",
+          "en": "My brothers and sisters live far away.",
+          "tokens": [
+            {"text": "Meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Geschwister", "lemma": "Geschwister", "gloss": "brothers and sisters"},
+            {"text": "wohnen", "lemma": "wohnen", "gloss": "live"},
+            {"text": "weit", "lemma": "weit", "gloss": "far"},
+            {"text": "weg.", "lemma": "weg", "gloss": "away"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "grosseltern",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Großeltern",
+      "en": "grandparents",
+      "article": "die",
+      "plural": null,
+      "pluralOnly": true,
+      "sentences": [
+        {
+          "de": "Die Großeltern kommen zu Besuch.",
+          "en": "The grandparents are coming to visit.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Großeltern", "lemma": "Großeltern", "gloss": "grandparents"},
+            {"text": "kommen", "lemma": "kommen", "gloss": "are coming"},
+            {"text": "zu", "lemma": "zu", "gloss": "to"},
+            {"text": "Besuch.", "lemma": "Besuch", "gloss": "visit"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Meine Großeltern haben einen schönen Garten.",
+          "en": "My grandparents have a beautiful garden.",
+          "tokens": [
+            {"text": "Meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Großeltern", "lemma": "Großeltern", "gloss": "grandparents"},
+            {"text": "haben", "lemma": "haben", "gloss": "have"},
+            {"text": "einen", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "schönen", "lemma": "schön", "gloss": "beautiful"},
+            {"text": "Garten.", "lemma": "Garten", "gloss": "garden"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "grossmutter",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Großmutter",
+      "en": "grandmother",
+      "article": "die",
+      "plural": "Großmütter",
+      "sentences": [
+        {
+          "de": "Meine Großmutter backt wunderbar.",
+          "en": "My grandmother bakes wonderfully.",
+          "tokens": [
+            {"text": "Meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Großmutter", "lemma": "Großmutter", "gloss": "grandmother"},
+            {"text": "backt", "lemma": "backen", "gloss": "bakes"},
+            {"text": "wunderbar.", "lemma": "wunderbar", "gloss": "wonderfully"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Wie alt ist deine Großmutter?",
+          "en": "How old is your grandmother?",
+          "tokens": [
+            {"text": "Wie", "lemma": "wie", "gloss": "how"},
+            {"text": "alt", "lemma": "alt", "gloss": "old"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "deine", "lemma": "dein", "gloss": "your"},
+            {"text": "Großmutter?", "lemma": "Großmutter", "gloss": "grandmother"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "grossvater",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Großvater",
+      "en": "grandfather",
+      "article": "der",
+      "plural": "Großväter",
+      "sentences": [
+        {
+          "de": "Mein Großvater erzählt gute Witze.",
+          "en": "My grandfather tells good jokes.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Großvater", "lemma": "Großvater", "gloss": "grandfather"},
+            {"text": "erzählt", "lemma": "erzählen", "gloss": "tells"},
+            {"text": "gute", "lemma": "gut", "gloss": "good"},
+            {"text": "Witze.", "lemma": "Witz", "gloss": "jokes"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Der Großvater schläft im Sessel.",
+          "en": "The grandfather is sleeping in the armchair.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Großvater", "lemma": "Großvater", "gloss": "grandfather"},
+            {"text": "schläft", "lemma": "schlafen", "gloss": "is sleeping"},
+            {"text": "im", "lemma": "in", "gloss": "in the"},
+            {"text": "Sessel.", "lemma": "Sessel", "gloss": "armchair"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "opa",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Opa",
+      "en": "grandpa",
+      "article": "der",
+      "plural": "Opas",
+      "sentences": [
+        {
+          "de": "Opa hat einen kleinen Hund.",
+          "en": "Grandpa has a small dog.",
+          "tokens": [
+            {"text": "Opa", "lemma": "Opa", "gloss": "grandpa"},
+            {"text": "hat", "lemma": "haben", "gloss": "has"},
+            {"text": "einen", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "kleinen", "lemma": "klein", "gloss": "small"},
+            {"text": "Hund.", "lemma": "Hund", "gloss": "dog"}
+          ],
+          "target": 0
+        },
+        {
+          "de": "Mein Opa fährt noch Fahrrad.",
+          "en": "My grandpa still rides a bicycle.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Opa", "lemma": "Opa", "gloss": "grandpa"},
+            {"text": "fährt", "lemma": "fahren", "gloss": "rides"},
+            {"text": "noch", "lemma": "noch", "gloss": "still"},
+            {"text": "Fahrrad.", "lemma": "Fahrrad", "gloss": "bicycle"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "verwandte",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Verwandte",
+      "en": "relative; changes like an adjective: ein Verwandter",
+      "article": "der/die",
+      "plural": "Verwandten",
+      "sentences": [
+        {
+          "de": "Meine Verwandten leben in Polen.",
+          "en": "My relatives live in Poland.",
+          "tokens": [
+            {"text": "Meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Verwandten", "lemma": "Verwandte", "gloss": "relatives"},
+            {"text": "leben", "lemma": "leben", "gloss": "live"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "Polen.", "lemma": "Polen", "gloss": "Poland"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Zum Fest kommen alle Verwandten.",
+          "en": "All the relatives are coming to the celebration.",
+          "tokens": [
+            {"text": "Zum", "lemma": "zu", "gloss": "to the"},
+            {"text": "Fest", "lemma": "Fest", "gloss": "celebration"},
+            {"text": "kommen", "lemma": "kommen", "gloss": "are coming"},
+            {"text": "alle", "lemma": "alle", "gloss": "all"},
+            {"text": "Verwandten.", "lemma": "Verwandte", "gloss": "relatives"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "fantasie",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Fantasie",
+      "en": "imagination",
+      "article": "die",
+      "plural": null,
+      "sentences": [
+        {
+          "de": "Kinder haben viel Fantasie.",
+          "en": "Children have a lot of imagination.",
+          "tokens": [
+            {"text": "Kinder", "lemma": "Kind", "gloss": "children"},
+            {"text": "haben", "lemma": "haben", "gloss": "have"},
+            {"text": "viel", "lemma": "viel", "gloss": "a lot of"},
+            {"text": "Fantasie.", "lemma": "Fantasie", "gloss": "imagination"}
+          ],
+          "target": 3
+        },
+        {
+          "de": "Für die Geschichte brauchst du Fantasie.",
+          "en": "You need imagination for the story.",
+          "tokens": [
+            {"text": "Für", "lemma": "für", "gloss": "for"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Geschichte", "lemma": "Geschichte", "gloss": "story"},
+            {"text": "brauchst", "lemma": "brauchen", "gloss": "need"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "Fantasie.", "lemma": "Fantasie", "gloss": "imagination"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "baby",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Baby",
+      "en": "baby",
+      "article": "das",
+      "plural": "Babys",
+      "sentences": [
+        {
+          "de": "Das Baby ist erst zwei Monate alt.",
+          "en": "The baby is only two months old.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Baby", "lemma": "Baby", "gloss": "baby"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "erst", "lemma": "erst", "gloss": "only"},
+            {"text": "zwei", "lemma": "zwei", "gloss": "two"},
+            {"text": "Monate", "lemma": "Monat", "gloss": "months"},
+            {"text": "alt.", "lemma": "alt", "gloss": "old"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Meine Schwester bekommt ein Baby.",
+          "en": "My sister is having a baby.",
+          "tokens": [
+            {"text": "Meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Schwester", "lemma": "Schwester", "gloss": "sister"},
+            {"text": "bekommt", "lemma": "bekommen", "gloss": "is having"},
+            {"text": "ein", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Baby.", "lemma": "Baby", "gloss": "baby"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "junge",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Junge",
+      "en": "boy",
+      "article": "der",
+      "plural": "Jungen",
+      "sentences": [
+        {
+          "de": "Der Junge spielt mit dem Ball.",
+          "en": "The boy is playing with the ball.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Junge", "lemma": "Junge", "gloss": "boy"},
+            {"text": "spielt", "lemma": "spielen", "gloss": "is playing"},
+            {"text": "mit", "lemma": "mit", "gloss": "with"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Ball.", "lemma": "Ball", "gloss": "ball"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "In meiner Klasse sind zehn Jungen.",
+          "en": "There are ten boys in my class.",
+          "tokens": [
+            {"text": "In", "lemma": "in", "gloss": "in"},
+            {"text": "meiner", "lemma": "mein", "gloss": "my"},
+            {"text": "Klasse", "lemma": "Klasse", "gloss": "class"},
+            {"text": "sind", "lemma": "sein", "gloss": "are"},
+            {"text": "zehn", "lemma": "zehn", "gloss": "ten"},
+            {"text": "Jungen.", "lemma": "Junge", "gloss": "boys"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "maedchen",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Mädchen",
+      "en": "girl",
+      "article": "das",
+      "plural": "Mädchen",
+      "sentences": [
+        {
+          "de": "Das Mädchen liest ein Buch.",
+          "en": "The girl is reading a book.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Mädchen", "lemma": "Mädchen", "gloss": "girl"},
+            {"text": "liest", "lemma": "lesen", "gloss": "is reading"},
+            {"text": "ein", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Buch.", "lemma": "Buch", "gloss": "book"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Wie heißt das kleine Mädchen?",
+          "en": "What is the little girl’s name?",
+          "tokens": [
+            {"text": "Wie", "lemma": "wie", "gloss": "how"},
+            {"text": "heißt", "lemma": "heißen", "gloss": "is called"},
+            {"text": "das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "kleine", "lemma": "klein", "gloss": "little"},
+            {"text": "Mädchen?", "lemma": "Mädchen", "gloss": "girl"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "regel",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Regel",
+      "en": "rule",
+      "article": "die",
+      "plural": "Regeln",
+      "sentences": [
+        {
+          "de": "Die Regel ist ganz einfach.",
+          "en": "The rule is quite simple.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Regel", "lemma": "Regel", "gloss": "rule"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "ganz", "lemma": "ganz", "gloss": "quite"},
+            {"text": "einfach.", "lemma": "einfach", "gloss": "simple"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Das Spiel hat drei Regeln.",
+          "en": "The game has three rules.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Spiel", "lemma": "Spiel", "gloss": "game"},
+            {"text": "hat", "lemma": "haben", "gloss": "has"},
+            {"text": "drei", "lemma": "drei", "gloss": "three"},
+            {"text": "Regeln.", "lemma": "Regel", "gloss": "rules"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "ball",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Ball",
+      "en": "ball",
+      "article": "der",
+      "plural": "Bälle",
+      "sentences": [
+        {
+          "de": "Der Ball liegt unter dem Tisch.",
+          "en": "The ball is lying under the table.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Ball", "lemma": "Ball", "gloss": "ball"},
+            {"text": "liegt", "lemma": "liegen", "gloss": "is lying"},
+            {"text": "unter", "lemma": "unter", "gloss": "under"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Tisch.", "lemma": "Tisch", "gloss": "table"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Wirf mir bitte den Ball!",
+          "en": "Please throw me the ball!",
+          "tokens": [
+            {"text": "Wirf", "lemma": "werfen", "gloss": "throw"},
+            {"text": "mir", "lemma": "ich", "gloss": "me"},
+            {"text": "bitte", "lemma": "bitte", "gloss": "please"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Ball!", "lemma": "Ball", "gloss": "ball"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "gaestebuch",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Gästebuch",
+      "en": "guest book",
+      "article": "das",
+      "plural": "Gästebücher",
+      "sentences": [
+        {
+          "de": "Ich schreibe etwas ins Gästebuch.",
+          "en": "I am writing something in the guest book.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "schreibe", "lemma": "schreiben", "gloss": "am writing"},
+            {"text": "etwas", "lemma": "etwas", "gloss": "something"},
+            {"text": "ins", "lemma": "in", "gloss": "into the"},
+            {"text": "Gästebuch.", "lemma": "Gästebuch", "gloss": "guest book"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Das Gästebuch liegt an der Rezeption.",
+          "en": "The guest book is at the reception.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Gästebuch", "lemma": "Gästebuch", "gloss": "guest book"},
+            {"text": "liegt", "lemma": "liegen", "gloss": "is lying"},
+            {"text": "an", "lemma": "an", "gloss": "at"},
+            {"text": "der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Rezeption.", "lemma": "Rezeption", "gloss": "reception"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "homepage",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Homepage",
+      "en": "home page",
+      "article": "die",
+      "plural": "Homepages",
+      "sentences": [
+        {
+          "de": "Unsere Schule hat eine neue Homepage.",
+          "en": "Our school has a new home page.",
+          "tokens": [
+            {"text": "Unsere", "lemma": "unser", "gloss": "our"},
+            {"text": "Schule", "lemma": "Schule", "gloss": "school"},
+            {"text": "hat", "lemma": "haben", "gloss": "has"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "neue", "lemma": "neu", "gloss": "new"},
+            {"text": "Homepage.", "lemma": "Homepage", "gloss": "home page"}
+          ],
+          "target": 5
+        },
+        {
+          "de": "Die Adresse steht auf der Homepage.",
+          "en": "The address is on the home page.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Adresse", "lemma": "Adresse", "gloss": "address"},
+            {"text": "steht", "lemma": "stehen", "gloss": "is shown"},
+            {"text": "auf", "lemma": "auf", "gloss": "on"},
+            {"text": "der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Homepage.", "lemma": "Homepage", "gloss": "home page"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "hund",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Hund",
+      "en": "dog",
+      "article": "der",
+      "plural": "Hunde",
+      "sentences": [
+        {
+          "de": "Der Hund läuft durch den Park.",
+          "en": "The dog is running through the park.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Hund", "lemma": "Hund", "gloss": "dog"},
+            {"text": "läuft", "lemma": "laufen", "gloss": "is running"},
+            {"text": "durch", "lemma": "durch", "gloss": "through"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Park.", "lemma": "Park", "gloss": "park"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich gehe mit dem Hund spazieren.",
+          "en": "I am going for a walk with the dog.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "gehe", "lemma": "spazieren gehen", "gloss": "am going"},
+            {"text": "mit", "lemma": "mit", "gloss": "with"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Hund", "lemma": "Hund", "gloss": "dog"},
+            {"text": "spazieren.", "lemma": "spazieren gehen", "gloss": "for a walk"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "motorrad",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Motorrad",
+      "en": "motorbike",
+      "article": "das",
+      "plural": "Motorräder",
+      "sentences": [
+        {
+          "de": "Das Motorrad ist sehr schnell.",
+          "en": "The motorbike is very fast.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Motorrad", "lemma": "Motorrad", "gloss": "motorbike"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "schnell.", "lemma": "schnell", "gloss": "fast"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Mein Bruder fährt gern Motorrad.",
+          "en": "My brother likes riding a motorbike.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Bruder", "lemma": "Bruder", "gloss": "brother"},
+            {"text": "fährt", "lemma": "fahren", "gloss": "rides"},
+            {"text": "gern", "lemma": "gern", "gloss": "likes to"},
+            {"text": "Motorrad.", "lemma": "Motorrad", "gloss": "motorbike"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Sport",
+      "en": "sport",
+      "article": "der",
+      "plural": null,
+      "sentences": [
+        {
+          "de": "Sport ist gesund.",
+          "en": "Sport is healthy.",
+          "tokens": [
+            {"text": "Sport", "lemma": "Sport", "gloss": "sport"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "gesund.", "lemma": "gesund", "gloss": "healthy"}
+          ],
+          "target": 0
+        },
+        {
+          "de": "Welchen Sport machst du?",
+          "en": "Which sport do you do?",
+          "tokens": [
+            {"text": "Welchen", "lemma": "welcher", "gloss": "which"},
+            {"text": "Sport", "lemma": "Sport", "gloss": "sport"},
+            {"text": "machst", "lemma": "machen", "gloss": "do"},
+            {"text": "du?", "lemma": "du", "gloss": "you"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "willkommen",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "willkommen",
+      "en": "welcome",
+      "sentences": [
+        {
+          "de": "Herzlich willkommen in Hamburg!",
+          "en": "A warm welcome to Hamburg!",
+          "tokens": [
+            {"text": "Herzlich", "lemma": "herzlich", "gloss": "warmly"},
+            {"text": "willkommen", "lemma": "willkommen", "gloss": "welcome"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "Hamburg!", "lemma": "Hamburg", "gloss": "Hamburg"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Gäste sind bei uns immer willkommen.",
+          "en": "Guests are always welcome at our house.",
+          "tokens": [
+            {"text": "Gäste", "lemma": "Gast", "gloss": "guests"},
+            {"text": "sind", "lemma": "sein", "gloss": "are"},
+            {"text": "bei", "lemma": "bei", "gloss": "at"},
+            {"text": "uns", "lemma": "wir", "gloss": "our house"},
+            {"text": "immer", "lemma": "immer", "gloss": "always"},
+            {"text": "willkommen.", "lemma": "willkommen", "gloss": "welcome"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "cool",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "cool",
+      "en": "cool",
+      "sentences": [
+        {
+          "de": "Deine Jacke ist echt cool.",
+          "en": "Your jacket is really cool.",
+          "tokens": [
+            {"text": "Deine", "lemma": "dein", "gloss": "your"},
+            {"text": "Jacke", "lemma": "Jacke", "gloss": "jacket"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "echt", "lemma": "echt", "gloss": "really"},
+            {"text": "cool.", "lemma": "cool", "gloss": "cool"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Das ist eine coole Idee!",
+          "en": "That is a cool idea!",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "that"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "coole", "lemma": "cool", "gloss": "cool"},
+            {"text": "Idee!", "lemma": "Idee", "gloss": "idea"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "eintrag",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Eintrag",
+      "en": "entry",
+      "article": "der",
+      "plural": "Einträge",
+      "sentences": [
+        {
+          "de": "Der erste Eintrag ist von Paul.",
+          "en": "The first entry is from Paul.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "erste", "lemma": "erste", "gloss": "first"},
+            {"text": "Eintrag", "lemma": "Eintrag", "gloss": "entry"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "von", "lemma": "von", "gloss": "of"},
+            {"text": "Paul.", "lemma": "Paul", "gloss": "Paul (name)"}
+          ],
+          "target": 2
+        },
+        {
+          "de": "Ich lese die Einträge im Gästebuch.",
+          "en": "I am reading the entries in the guest book.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "lese", "lemma": "lesen", "gloss": "am reading"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Einträge", "lemma": "Eintrag", "gloss": "entries"},
+            {"text": "im", "lemma": "in", "gloss": "in the"},
+            {"text": "Gästebuch.", "lemma": "Gästebuch", "gloss": "guest book"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "familienfoto",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Familienfoto",
+      "en": "family photo",
+      "article": "das",
+      "plural": "Familienfotos",
+      "sentences": [
+        {
+          "de": "Das Familienfoto steht auf dem Schrank.",
+          "en": "The family photo stands on the cupboard.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Familienfoto", "lemma": "Familienfoto", "gloss": "family photo"},
+            {"text": "steht", "lemma": "stehen", "gloss": "stands"},
+            {"text": "auf", "lemma": "auf", "gloss": "on"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Schrank.", "lemma": "Schrank", "gloss": "cupboard"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich zeige dir ein Familienfoto.",
+          "en": "I am showing you a family photo.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "zeige", "lemma": "zeigen", "gloss": "am showing"},
+            {"text": "dir", "lemma": "du", "gloss": "you"},
+            {"text": "ein", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Familienfoto.", "lemma": "Familienfoto", "gloss": "family photo"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "hamster",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Hamster",
+      "en": "hamster",
+      "article": "der",
+      "plural": "Hamster",
+      "sentences": [
+        {
+          "de": "Der Hamster schläft den ganzen Tag.",
+          "en": "The hamster sleeps all day.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Hamster", "lemma": "Hamster", "gloss": "hamster"},
+            {"text": "schläft", "lemma": "schlafen", "gloss": "sleeps"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "ganzen", "lemma": "ganz", "gloss": "whole"},
+            {"text": "Tag.", "lemma": "Tag", "gloss": "day"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Unser Hamster heißt Krümel.",
+          "en": "Our hamster is called Krümel.",
+          "tokens": [
+            {"text": "Unser", "lemma": "unser", "gloss": "our"},
+            {"text": "Hamster", "lemma": "Hamster", "gloss": "hamster"},
+            {"text": "heißt", "lemma": "heißen", "gloss": "is called"},
+            {"text": "Krümel.", "lemma": "Krümel", "gloss": "Krümel (name)"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "hey",
+      "chapter": 5,
+      "type": "phrase",
+      "lemma": "hey",
+      "en": "hey",
+      "sentences": [
+        {
+          "de": "Hey, wer ist das?",
+          "en": "Hey, who is that?",
+          "tokens": [
+            {"text": "Hey,", "lemma": "hey", "gloss": "hey"},
+            {"text": "wer", "lemma": "wer", "gloss": "who"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "das?", "lemma": "der/die/das", "gloss": "that"}
+          ],
+          "target": 0
+        },
+        {
+          "de": "Hey, das ist mein Platz!",
+          "en": "Hey, that is my seat!",
+          "tokens": [
+            {"text": "Hey,", "lemma": "hey", "gloss": "hey"},
+            {"text": "das", "lemma": "der/die/das", "gloss": "that"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Platz!", "lemma": "Platz", "gloss": "seat"}
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "id": "maus",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Maus",
+      "en": "mouse",
+      "article": "die",
+      "plural": "Mäuse",
+      "sentences": [
+        {
+          "de": "Die Maus ist sehr klein.",
+          "en": "The mouse is very small.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Maus", "lemma": "Maus", "gloss": "mouse"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "klein.", "lemma": "klein", "gloss": "small"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Im Keller wohnt eine Maus.",
+          "en": "A mouse lives in the cellar.",
+          "tokens": [
+            {"text": "Im", "lemma": "in", "gloss": "in the"},
+            {"text": "Keller", "lemma": "Keller", "gloss": "cellar"},
+            {"text": "wohnt", "lemma": "wohnen", "gloss": "lives"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Maus.", "lemma": "Maus", "gloss": "mouse"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "saxofon",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Saxofon",
+      "en": "saxophone",
+      "article": "das",
+      "plural": "Saxofone",
+      "sentences": [
+        {
+          "de": "Das Saxofon klingt sehr schön.",
+          "en": "The saxophone sounds very beautiful.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Saxofon", "lemma": "Saxofon", "gloss": "saxophone"},
+            {"text": "klingt", "lemma": "klingen", "gloss": "sounds"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "schön.", "lemma": "schön", "gloss": "beautiful"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Mein Onkel spielt Saxofon in einer Band.",
+          "en": "My uncle plays the saxophone in a band.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Onkel", "lemma": "Onkel", "gloss": "uncle"},
+            {"text": "spielt", "lemma": "spielen", "gloss": "plays"},
+            {"text": "Saxofon", "lemma": "Saxofon", "gloss": "saxophone"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "einer", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Band.", "lemma": "Band", "gloss": "band"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "tour",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Tour",
+      "en": "tour, trip",
+      "article": "die",
+      "plural": "Touren",
+      "sentences": [
+        {
+          "de": "Die Tour dauert vier Stunden.",
+          "en": "The tour takes four hours.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Tour", "lemma": "Tour", "gloss": "tour"},
+            {"text": "dauert", "lemma": "dauern", "gloss": "takes"},
+            {"text": "vier", "lemma": "vier", "gloss": "four"},
+            {"text": "Stunden.", "lemma": "Stunde", "gloss": "hours"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Wir machen eine Tour mit dem Rad.",
+          "en": "We are going on a trip by bike.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "machen", "lemma": "machen", "gloss": "go on"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Tour", "lemma": "Tour", "gloss": "trip"},
+            {"text": "mit", "lemma": "mit", "gloss": "with"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Rad.", "lemma": "Rad", "gloss": "bike"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "karte",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Karte",
+      "en": "card",
+      "article": "die",
+      "plural": "Karten",
+      "sentences": [
+        {
+          "de": "Ich schicke dir eine Karte aus Italien.",
+          "en": "I am sending you a card from Italy.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "schicke", "lemma": "schicken", "gloss": "am sending"},
+            {"text": "dir", "lemma": "du", "gloss": "you"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Karte", "lemma": "Karte", "gloss": "card"},
+            {"text": "aus", "lemma": "aus", "gloss": "from"},
+            {"text": "Italien.", "lemma": "Italien", "gloss": "Italy"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Auf der Karte steht ein Wort.",
+          "en": "There is a word written on the card.",
+          "tokens": [
+            {"text": "Auf", "lemma": "auf", "gloss": "on"},
+            {"text": "der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Karte", "lemma": "Karte", "gloss": "card"},
+            {"text": "steht", "lemma": "stehen", "gloss": "is written"},
+            {"text": "ein", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Wort.", "lemma": "Wort", "gloss": "word"}
+          ],
+          "target": 2
+        }
+      ]
+    },
+    {
+      "id": "stapel",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Stapel",
+      "en": "pile, stack",
+      "article": "der",
+      "plural": "Stapel",
+      "sentences": [
+        {
+          "de": "Der Stapel Bücher ist hoch.",
+          "en": "The pile of books is high.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Stapel", "lemma": "Stapel", "gloss": "pile"},
+            {"text": "Bücher", "lemma": "Buch", "gloss": "books"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "hoch.", "lemma": "hoch", "gloss": "high"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Bitte nehmen Sie eine Karte vom Stapel.",
+          "en": "Please take a card from the pile. (formal)",
+          "tokens": [
+            {"text": "Bitte", "lemma": "bitte", "gloss": "please"},
+            {"text": "nehmen", "lemma": "nehmen", "gloss": "take"},
+            {"text": "Sie", "lemma": "Sie", "gloss": "you (formal)"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Karte", "lemma": "Karte", "gloss": "card"},
+            {"text": "vom", "lemma": "von", "gloss": "from the"},
+            {"text": "Stapel.", "lemma": "Stapel", "gloss": "pile"}
+          ],
+          "target": 6
+        }
+      ]
+    },
+    {
+      "id": "ziehen",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "ziehen",
+      "en": "to pull, to draw",
+      "infinitive": "ziehen",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "gezogen",
+      "erForm": "zieht",
+      "sentences": [
+        {
+          "de": "Du ziehst die erste Karte.",
+          "en": "You draw the first card.",
+          "tokens": [
+            {"text": "Du", "lemma": "du", "gloss": "you"},
+            {"text": "ziehst", "lemma": "ziehen", "gloss": "draw"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "erste", "lemma": "erste", "gloss": "first"},
+            {"text": "Karte.", "lemma": "Karte", "gloss": "card"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Der Junge zieht den Schlitten durch den Schnee.",
+          "en": "The boy is pulling the sledge through the snow.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Junge", "lemma": "Junge", "gloss": "boy"},
+            {"text": "zieht", "lemma": "ziehen", "gloss": "is pulling"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Schlitten", "lemma": "Schlitten", "gloss": "sledge"},
+            {"text": "durch", "lemma": "durch", "gloss": "through"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Schnee.", "lemma": "Schnee", "gloss": "snow"}
+          ],
+          "target": 2
+        }
+      ]
+    },
+    {
+      "id": "gruss",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Gruß",
+      "en": "greeting; Liebe Grüße: best wishes",
+      "article": "der",
+      "plural": "Grüße",
+      "sentences": [
+        {
+          "de": "Liebe Grüße aus Wien!",
+          "en": "Best wishes from Vienna!",
+          "tokens": [
+            {"text": "Liebe", "lemma": "lieb", "gloss": "dear (Liebe Grüße: best wishes)"},
+            {"text": "Grüße", "lemma": "Gruß", "gloss": "wishes"},
+            {"text": "aus", "lemma": "aus", "gloss": "from"},
+            {"text": "Wien!", "lemma": "Wien", "gloss": "Vienna"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Einen schönen Gruß an deine Eltern!",
+          "en": "Kind regards to your parents!",
+          "tokens": [
+            {"text": "Einen", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "schönen", "lemma": "schön", "gloss": "nice"},
+            {"text": "Gruß", "lemma": "Gruß", "gloss": "greeting"},
+            {"text": "an", "lemma": "an", "gloss": "to"},
+            {"text": "deine", "lemma": "dein", "gloss": "your"},
+            {"text": "Eltern!", "lemma": "Eltern", "gloss": "parents"}
+          ],
+          "target": 2
+        }
+      ]
+    },
+    {
+      "id": "hausaufgabe",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Hausaufgabe",
+      "en": "homework task; pl: homework",
+      "article": "die",
+      "plural": "Hausaufgaben",
+      "sentences": [
+        {
+          "de": "Ich mache jetzt meine Hausaufgaben.",
+          "en": "I am doing my homework now.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "mache", "lemma": "machen", "gloss": "am doing"},
+            {"text": "jetzt", "lemma": "jetzt", "gloss": "now"},
+            {"text": "meine", "lemma": "mein", "gloss": "my"},
+            {"text": "Hausaufgaben.", "lemma": "Hausaufgabe", "gloss": "homework"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Die Hausaufgabe ist für Montag.",
+          "en": "The homework task is for Monday.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Hausaufgabe", "lemma": "Hausaufgabe", "gloss": "homework task"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "für", "lemma": "für", "gloss": "for"},
+            {"text": "Montag.", "lemma": "Montag", "gloss": "Monday"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "koennen",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "können",
+      "en": "can, to be able to",
+      "infinitive": "können",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "gekonnt",
+      "erForm": "kann",
+      "sentences": [
+        {
+          "de": "Ich kann gut schwimmen.",
+          "en": "I can swim well.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "kann", "lemma": "können", "gloss": "can"},
+            {"text": "gut", "lemma": "gut", "gloss": "well"},
+            {"text": "schwimmen.", "lemma": "schwimmen", "gloss": "swim"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Kannst du morgen kommen?",
+          "en": "Can you come tomorrow?",
+          "tokens": [
+            {"text": "Kannst", "lemma": "können", "gloss": "can"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "morgen", "lemma": "morgen", "gloss": "tomorrow"},
+            {"text": "kommen?", "lemma": "kommen", "gloss": "come"}
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "id": "lieb",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "lieb",
+      "en": "dear; kind, sweet",
+      "sentences": [
+        {
+          "de": "Lieber Paul, vielen Dank für alles!",
+          "en": "Dear Paul, many thanks for everything!",
+          "tokens": [
+            {"text": "Lieber", "lemma": "lieb", "gloss": "dear"},
+            {"text": "Paul,", "lemma": "Paul", "gloss": "Paul (name)"},
+            {"text": "vielen", "lemma": "viel", "gloss": "many"},
+            {"text": "Dank", "lemma": "Dank", "gloss": "thanks"},
+            {"text": "für", "lemma": "für", "gloss": "for"},
+            {"text": "alles!", "lemma": "alles", "gloss": "everything"}
+          ],
+          "target": 0
+        },
+        {
+          "de": "Unser Nachbar ist sehr lieb zu uns.",
+          "en": "Our neighbour is very kind to us.",
+          "tokens": [
+            {"text": "Unser", "lemma": "unser", "gloss": "our"},
+            {"text": "Nachbar", "lemma": "Nachbar", "gloss": "neighbour"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "lieb", "lemma": "lieb", "gloss": "kind"},
+            {"text": "zu", "lemma": "zu", "gloss": "to"},
+            {"text": "uns.", "lemma": "wir", "gloss": "us"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "muessen",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "müssen",
+      "en": "must, to have to",
+      "infinitive": "müssen",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "gemusst",
+      "erForm": "muss",
+      "sentences": [
+        {
+          "de": "Ich muss heute lange arbeiten.",
+          "en": "I have to work for a long time today.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "muss", "lemma": "müssen", "gloss": "have to"},
+            {"text": "heute", "lemma": "heute", "gloss": "today"},
+            {"text": "lange", "lemma": "lange", "gloss": "a long time"},
+            {"text": "arbeiten.", "lemma": "arbeiten", "gloss": "work"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Musst du schon gehen?",
+          "en": "Do you have to go already?",
+          "tokens": [
+            {"text": "Musst", "lemma": "müssen", "gloss": "do have to"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "schon", "lemma": "schon", "gloss": "already"},
+            {"text": "gehen?", "lemma": "gehen", "gloss": "go"}
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "id": "naechste",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "nächste",
+      "en": "next",
+      "sentences": [
+        {
+          "de": "Die nächste Station ist der Hauptbahnhof.",
+          "en": "The next stop is the main station.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "nächste", "lemma": "nächste", "gloss": "next"},
+            {"text": "Station", "lemma": "Station", "gloss": "stop"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Hauptbahnhof.", "lemma": "Hauptbahnhof", "gloss": "main station"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Nächste Woche habe ich frei.",
+          "en": "Next week I am off.",
+          "tokens": [
+            {"text": "Nächste", "lemma": "nächste", "gloss": "next"},
+            {"text": "Woche", "lemma": "Woche", "gloss": "week"},
+            {"text": "habe", "lemma": "freihaben", "gloss": "am"},
+            {"text": "ich", "lemma": "ich", "gloss": "I"},
+            {"text": "frei.", "lemma": "freihaben", "gloss": "off (part of freihaben)"}
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Problem",
+      "en": "problem",
+      "article": "das",
+      "plural": "Probleme",
+      "sentences": [
+        {
+          "de": "Das ist kein Problem.",
+          "en": "That is no problem.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "that"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "kein", "lemma": "kein", "gloss": "no"},
+            {"text": "Problem.", "lemma": "Problem", "gloss": "problem"}
+          ],
+          "target": 3
+        },
+        {
+          "de": "Ich habe ein Problem mit dem Computer.",
+          "en": "I have a problem with the computer.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "habe", "lemma": "haben", "gloss": "have"},
+            {"text": "ein", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Problem", "lemma": "Problem", "gloss": "problem"},
+            {"text": "mit", "lemma": "mit", "gloss": "with"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Computer.", "lemma": "Computer", "gloss": "computer"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "sonntagnachmittag",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Sonntagnachmittag",
+      "en": "Sunday afternoon",
+      "article": "der",
+      "plural": "Sonntagnachmittage",
+      "sentences": [
+        {
+          "de": "Der Sonntagnachmittag ist immer ruhig.",
+          "en": "Sunday afternoon is always quiet.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Sonntagnachmittag", "lemma": "Sonntagnachmittag", "gloss": "Sunday afternoon"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "immer", "lemma": "immer", "gloss": "always"},
+            {"text": "ruhig.", "lemma": "ruhig", "gloss": "quiet"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Am Sonntagnachmittag trinken wir Kaffee.",
+          "en": "On Sunday afternoon we drink coffee.",
+          "tokens": [
+            {"text": "Am", "lemma": "an", "gloss": "on the"},
+            {"text": "Sonntagnachmittag", "lemma": "Sonntagnachmittag", "gloss": "Sunday afternoon"},
+            {"text": "trinken", "lemma": "trinken", "gloss": "drink"},
+            {"text": "wir", "lemma": "wir", "gloss": "we"},
+            {"text": "Kaffee.", "lemma": "Kaffee", "gloss": "coffee"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Stress",
+      "en": "stress",
+      "article": "der",
+      "plural": null,
+      "sentences": [
+        {
+          "de": "Ich habe im Büro viel Stress.",
+          "en": "I have a lot of stress at the office.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "habe", "lemma": "haben", "gloss": "have"},
+            {"text": "im", "lemma": "in", "gloss": "in the"},
+            {"text": "Büro", "lemma": "Büro", "gloss": "office"},
+            {"text": "viel", "lemma": "viel", "gloss": "a lot of"},
+            {"text": "Stress.", "lemma": "Stress", "gloss": "stress"}
+          ],
+          "target": 5
+        },
+        {
+          "de": "Zu viel Stress ist nicht gesund.",
+          "en": "Too much stress is not healthy.",
+          "tokens": [
+            {"text": "Zu", "lemma": "zu", "gloss": "too"},
+            {"text": "viel", "lemma": "viel", "gloss": "much"},
+            {"text": "Stress", "lemma": "Stress", "gloss": "stress"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "nicht", "lemma": "nicht", "gloss": "not"},
+            {"text": "gesund.", "lemma": "gesund", "gloss": "healthy"}
+          ],
+          "target": 2
+        }
+      ]
+    },
+    {
+      "id": "wollen",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "wollen",
+      "en": "to want",
+      "infinitive": "wollen",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "gewollt",
+      "erForm": "will",
+      "sentences": [
+        {
+          "de": "Ich will Deutsch lernen.",
+          "en": "I want to learn German.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "will", "lemma": "wollen", "gloss": "want to"},
+            {"text": "Deutsch", "lemma": "Deutsch", "gloss": "German"},
+            {"text": "lernen.", "lemma": "lernen", "gloss": "learn"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Wollt ihr mit uns essen?",
+          "en": "Do you want to eat with us? (plural)",
+          "tokens": [
+            {"text": "Wollt", "lemma": "wollen", "gloss": "want to"},
+            {"text": "ihr", "lemma": "ihr", "gloss": "you (plural)"},
+            {"text": "mit", "lemma": "mit", "gloss": "with"},
+            {"text": "uns", "lemma": "wir", "gloss": "us"},
+            {"text": "essen?", "lemma": "essen", "gloss": "eat"}
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "id": "party",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Party",
+      "en": "party",
+      "article": "die",
+      "plural": "Partys",
+      "sentences": [
+        {
+          "de": "Die Party beginnt um neun.",
+          "en": "The party starts at nine.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Party", "lemma": "Party", "gloss": "party"},
+            {"text": "beginnt", "lemma": "beginnen", "gloss": "starts"},
+            {"text": "um", "lemma": "um", "gloss": "at"},
+            {"text": "neun.", "lemma": "neun", "gloss": "nine"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Am Samstag gehe ich auf eine Party.",
+          "en": "On Saturday I am going to a party.",
+          "tokens": [
+            {"text": "Am", "lemma": "an", "gloss": "on"},
+            {"text": "Samstag", "lemma": "Samstag", "gloss": "Saturday"},
+            {"text": "gehe", "lemma": "gehen", "gloss": "am going"},
+            {"text": "ich", "lemma": "ich", "gloss": "I"},
+            {"text": "auf", "lemma": "auf", "gloss": "to"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Party.", "lemma": "Party", "gloss": "party"}
+          ],
+          "target": 6
+        }
+      ]
+    },
+    {
+      "id": "dreimal",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "dreimal",
+      "en": "three times",
+      "sentences": [
+        {
+          "de": "Ich gehe dreimal pro Woche joggen.",
+          "en": "I go jogging three times a week.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "gehe", "lemma": "gehen", "gloss": "go"},
+            {"text": "dreimal", "lemma": "dreimal", "gloss": "three times"},
+            {"text": "pro", "lemma": "pro", "gloss": "per"},
+            {"text": "Woche", "lemma": "Woche", "gloss": "week"},
+            {"text": "joggen.", "lemma": "joggen", "gloss": "jogging"}
+          ],
+          "target": 2
+        },
+        {
+          "de": "Er ruft dreimal am Tag an.",
+          "en": "He rings three times a day.",
+          "tokens": [
+            {"text": "Er", "lemma": "er", "gloss": "he"},
+            {"text": "ruft", "lemma": "anrufen", "gloss": "rings"},
+            {"text": "dreimal", "lemma": "dreimal", "gloss": "three times"},
+            {"text": "am", "lemma": "an", "gloss": "a"},
+            {"text": "Tag", "lemma": "Tag", "gloss": "day"},
+            {"text": "an.", "lemma": "anrufen", "gloss": "up (part of anrufen)"}
+          ],
+          "target": 2
+        }
+      ]
+    },
+    {
+      "id": "idee",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Idee",
+      "en": "idea",
+      "article": "die",
+      "plural": "Ideen",
+      "sentences": [
+        {
+          "de": "Deine Idee ist super.",
+          "en": "Your idea is great.",
+          "tokens": [
+            {"text": "Deine", "lemma": "dein", "gloss": "your"},
+            {"text": "Idee", "lemma": "Idee", "gloss": "idea"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "super.", "lemma": "super", "gloss": "great"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Hast du eine bessere Idee?",
+          "en": "Do you have a better idea?",
+          "tokens": [
+            {"text": "Hast", "lemma": "haben", "gloss": "have"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "bessere", "lemma": "gut", "gloss": "better"},
+            {"text": "Idee?", "lemma": "Idee", "gloss": "idea"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "leidtun",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "leidtun",
+      "en": "to be sorry (es tut mir leid: I am sorry)",
+      "infinitive": "leidtun",
+      "prefix": "leid",
+      "auxiliary": "hat",
+      "participle": "leidgetan",
+      "erForm": "tut leid",
+      "sentences": [
+        {
+          "de": "Die Kinder tun mir wirklich leid.",
+          "en": "I feel really sorry for the children.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kinder", "lemma": "Kind", "gloss": "children"},
+            {"text": "tun", "lemma": "leidtun", "gloss": "make"},
+            {"text": "mir", "lemma": "ich", "gloss": "me"},
+            {"text": "wirklich", "lemma": "wirklich", "gloss": "really"},
+            {"text": "leid.", "lemma": "leidtun", "gloss": "sorry (part of leidtun)"}
+          ],
+          "target": 2,
+          "targetPrefix": 5
+        },
+        {
+          "de": "Der alte Mann tut mir leid.",
+          "en": "I feel sorry for the old man.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "alte", "lemma": "alt", "gloss": "old"},
+            {"text": "Mann", "lemma": "Mann", "gloss": "man"},
+            {"text": "tut", "lemma": "leidtun", "gloss": "makes"},
+            {"text": "mir", "lemma": "ich", "gloss": "me"},
+            {"text": "leid.", "lemma": "leidtun", "gloss": "sorry (part of leidtun)"}
+          ],
+          "target": 3,
+          "targetPrefix": 5
+        }
+      ]
+    },
+    {
+      "id": "schade",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "schade",
+      "en": "a pity, a shame",
+      "sentences": [
+        {
+          "de": "Das ist wirklich schade.",
+          "en": "That is really a pity.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "that"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "wirklich", "lemma": "wirklich", "gloss": "really"},
+            {"text": "schade.", "lemma": "schade", "gloss": "a pity"}
+          ],
+          "target": 3
+        },
+        {
+          "de": "Schade, du gehst schon!",
+          "en": "What a pity, you are going already!",
+          "tokens": [
+            {"text": "Schade,", "lemma": "schade", "gloss": "what a pity"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "gehst", "lemma": "gehen", "gloss": "are going"},
+            {"text": "schon!", "lemma": "schon", "gloss": "already"}
+          ],
+          "target": 0
+        }
+      ]
+    },
+    {
+      "id": "sprachkurs",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Sprachkurs",
+      "en": "language course",
+      "article": "der",
+      "plural": "Sprachkurse",
+      "sentences": [
+        {
+          "de": "Der Sprachkurs beginnt am Montag.",
+          "en": "The language course starts on Monday.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Sprachkurs", "lemma": "Sprachkurs", "gloss": "language course"},
+            {"text": "beginnt", "lemma": "beginnen", "gloss": "starts"},
+            {"text": "am", "lemma": "an", "gloss": "on"},
+            {"text": "Montag.", "lemma": "Montag", "gloss": "Monday"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich mache in Berlin einen Sprachkurs.",
+          "en": "I am doing a language course in Berlin.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "mache", "lemma": "machen", "gloss": "am doing"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "Berlin", "lemma": "Berlin", "gloss": "Berlin"},
+            {"text": "einen", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Sprachkurs.", "lemma": "Sprachkurs", "gloss": "language course"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "verschieden",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "verschieden",
+      "en": "different, various",
+      "sentences": [
+        {
+          "de": "Wir sprechen verschiedene Sprachen.",
+          "en": "We speak different languages.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "sprechen", "lemma": "sprechen", "gloss": "speak"},
+            {"text": "verschiedene", "lemma": "verschieden", "gloss": "different"},
+            {"text": "Sprachen.", "lemma": "Sprache", "gloss": "languages"}
+          ],
+          "target": 2
+        },
+        {
+          "de": "Die beiden Brüder sind sehr verschieden.",
+          "en": "The two brothers are very different.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "beiden", "lemma": "beide", "gloss": "two"},
+            {"text": "Brüder", "lemma": "Bruder", "gloss": "brothers"},
+            {"text": "sind", "lemma": "sein", "gloss": "are"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "verschieden.", "lemma": "verschieden", "gloss": "different"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "auf-wiederhoeren",
+      "chapter": 5,
+      "type": "phrase",
+      "lemma": "auf Wiederhören",
+      "en": "goodbye (on the phone)",
+      "sentences": [
+        {
+          "de": "Auf Wiederhören, Frau Berger!",
+          "en": "Goodbye, Mrs Berger! (on the phone)",
+          "tokens": [
+            {"text": "Auf Wiederhören,", "lemma": "auf Wiederhören", "gloss": "goodbye"},
+            {"text": "Frau", "lemma": "Frau", "gloss": "Mrs"},
+            {"text": "Berger!", "lemma": "Berger", "gloss": "Berger (name)"}
+          ],
+          "target": 0
+        },
+        {
+          "de": "Vielen Dank für den Anruf, auf Wiederhören!",
+          "en": "Many thanks for the call, goodbye! (on the phone)",
+          "tokens": [
+            {"text": "Vielen", "lemma": "viel", "gloss": "many"},
+            {"text": "Dank", "lemma": "Dank", "gloss": "thanks"},
+            {"text": "für", "lemma": "für", "gloss": "for"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Anruf,", "lemma": "Anruf", "gloss": "call"},
+            {"text": "auf Wiederhören!", "lemma": "auf Wiederhören", "gloss": "goodbye"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "aussage",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Aussage",
+      "en": "statement",
+      "article": "die",
+      "plural": "Aussagen",
+      "sentences": [
+        {
+          "de": "Die Aussage ist richtig.",
+          "en": "The statement is correct.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Aussage", "lemma": "Aussage", "gloss": "statement"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "richtig.", "lemma": "richtig", "gloss": "correct"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ist die Aussage wahr oder falsch?",
+          "en": "Is the statement true or false?",
+          "tokens": [
+            {"text": "Ist", "lemma": "sein", "gloss": "is"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Aussage", "lemma": "Aussage", "gloss": "statement"},
+            {"text": "wahr", "lemma": "wahr", "gloss": "true"},
+            {"text": "oder", "lemma": "oder", "gloss": "or"},
+            {"text": "falsch?", "lemma": "falsch", "gloss": "false"}
+          ],
+          "target": 2
+        }
+      ]
+    },
+    {
+      "id": "noch-mal",
+      "chapter": 5,
+      "type": "phrase",
+      "lemma": "noch mal",
+      "en": "again, once more",
+      "sentences": [
+        {
+          "de": "Sagen Sie das bitte noch mal!",
+          "en": "Please say that again! (formal)",
+          "tokens": [
+            {"text": "Sagen", "lemma": "sagen", "gloss": "say"},
+            {"text": "Sie", "lemma": "Sie", "gloss": "you (formal)"},
+            {"text": "das", "lemma": "der/die/das", "gloss": "that"},
+            {"text": "bitte", "lemma": "bitte", "gloss": "please"},
+            {"text": "noch mal!", "lemma": "noch mal", "gloss": "again"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Wo wohnst du noch mal?",
+          "en": "Where do you live again?",
+          "tokens": [
+            {"text": "Wo", "lemma": "wo", "gloss": "where"},
+            {"text": "wohnst", "lemma": "wohnen", "gloss": "do live"},
+            {"text": "du", "lemma": "du", "gloss": "you"},
+            {"text": "noch mal?", "lemma": "noch mal", "gloss": "again"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "praxis",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Praxis",
+      "en": "practice, surgery (of a doctor)",
+      "article": "die",
+      "plural": "Praxen",
+      "sentences": [
+        {
+          "de": "Die Praxis ist mittwochs geschlossen.",
+          "en": "The practice is closed on Wednesdays.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Praxis", "lemma": "Praxis", "gloss": "practice"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "mittwochs", "lemma": "mittwochs", "gloss": "on Wednesdays"},
+            {"text": "geschlossen.", "lemma": "geschlossen", "gloss": "closed"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich rufe die Praxis an.",
+          "en": "I am ringing the surgery.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "rufe", "lemma": "anrufen", "gloss": "am ringing"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Praxis", "lemma": "Praxis", "gloss": "surgery"},
+            {"text": "an.", "lemma": "anrufen", "gloss": "up (part of anrufen)"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "tun",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "tun",
+      "en": "to do",
+      "infinitive": "tun",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "getan",
+      "erForm": "tut",
+      "sentences": [
+        {
+          "de": "Ich kann nichts für dich tun.",
+          "en": "I cannot do anything for you.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "kann", "lemma": "können", "gloss": "can"},
+            {"text": "nichts", "lemma": "nichts", "gloss": "nothing"},
+            {"text": "für", "lemma": "für", "gloss": "for"},
+            {"text": "dich", "lemma": "du", "gloss": "you"},
+            {"text": "tun.", "lemma": "tun", "gloss": "do"}
+          ],
+          "target": 5
+        },
+        {
+          "de": "Ich habe heute viel zu tun.",
+          "en": "I have a lot to do today.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "habe", "lemma": "haben", "gloss": "have"},
+            {"text": "heute", "lemma": "heute", "gloss": "today"},
+            {"text": "viel", "lemma": "viel", "gloss": "a lot"},
+            {"text": "zu", "lemma": "zu", "gloss": "to"},
+            {"text": "tun.", "lemma": "tun", "gloss": "do"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "hoeflich",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "höflich",
+      "en": "polite",
+      "sentences": [
+        {
+          "de": "Der Kellner ist sehr höflich.",
+          "en": "The waiter is very polite.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kellner", "lemma": "Kellner", "gloss": "waiter"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "höflich.", "lemma": "höflich", "gloss": "polite"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Bitte fragen Sie höflich.",
+          "en": "Please ask politely. (formal)",
+          "tokens": [
+            {"text": "Bitte", "lemma": "bitte", "gloss": "please"},
+            {"text": "fragen", "lemma": "fragen", "gloss": "ask"},
+            {"text": "Sie", "lemma": "Sie", "gloss": "you (formal)"},
+            {"text": "höflich.", "lemma": "höflich", "gloss": "politely"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "hoeflichkeit",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Höflichkeit",
+      "en": "politeness",
+      "article": "die",
+      "plural": null,
+      "sentences": [
+        {
+          "de": "Höflichkeit ist hier sehr wichtig.",
+          "en": "Politeness is very important here.",
+          "tokens": [
+            {"text": "Höflichkeit", "lemma": "Höflichkeit", "gloss": "politeness"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "hier", "lemma": "hier", "gloss": "here"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "wichtig.", "lemma": "wichtig", "gloss": "important"}
+          ],
+          "target": 0
+        },
+        {
+          "de": "Ich frage nur aus Höflichkeit.",
+          "en": "I am only asking out of politeness.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "frage", "lemma": "fragen", "gloss": "am asking"},
+            {"text": "nur", "lemma": "nur", "gloss": "only"},
+            {"text": "aus", "lemma": "aus", "gloss": "out of"},
+            {"text": "Höflichkeit.", "lemma": "Höflichkeit", "gloss": "politeness"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "kunde",
+      "chapter": 5,
+      "partner": "kundin",
+      "type": "noun",
+      "lemma": "Kunde",
+      "en": "customer",
+      "article": "der",
+      "plural": "Kunden",
+      "sentences": [
+        {
+          "de": "Der Kunde wartet an der Kasse.",
+          "en": "The customer is waiting at the till.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kunde", "lemma": "Kunde", "gloss": "customer"},
+            {"text": "wartet", "lemma": "warten", "gloss": "is waiting"},
+            {"text": "an", "lemma": "an", "gloss": "at"},
+            {"text": "der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kasse.", "lemma": "Kasse", "gloss": "till"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Wir haben heute viele Kunden.",
+          "en": "We have many customers today.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "haben", "lemma": "haben", "gloss": "have"},
+            {"text": "heute", "lemma": "heute", "gloss": "today"},
+            {"text": "viele", "lemma": "viel", "gloss": "many"},
+            {"text": "Kunden.", "lemma": "Kunde", "gloss": "customers"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "kundin",
+      "chapter": 5,
+      "partner": "kunde",
+      "type": "noun",
+      "lemma": "Kundin",
+      "en": "customer (female)",
+      "article": "die",
+      "plural": "Kundinnen",
+      "sentences": [
+        {
+          "de": "Die Kundin möchte bezahlen.",
+          "en": "The customer (female) would like to pay.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kundin", "lemma": "Kundin", "gloss": "customer"},
+            {"text": "möchte", "lemma": "möchten", "gloss": "would like"},
+            {"text": "bezahlen.", "lemma": "bezahlen", "gloss": "pay"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich helfe einer Kundin.",
+          "en": "I am helping a customer (female).",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "helfe", "lemma": "helfen", "gloss": "am helping"},
+            {"text": "einer", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Kundin.", "lemma": "Kundin", "gloss": "customer"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "offen",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "offen",
+      "en": "open",
+      "sentences": [
+        {
+          "de": "Das Fenster ist noch offen.",
+          "en": "The window is still open.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Fenster", "lemma": "Fenster", "gloss": "window"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "noch", "lemma": "noch", "gloss": "still"},
+            {"text": "offen.", "lemma": "offen", "gloss": "open"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Ist die Apotheke heute offen?",
+          "en": "Is the pharmacy open today?",
+          "tokens": [
+            {"text": "Ist", "lemma": "sein", "gloss": "is"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Apotheke", "lemma": "Apotheke", "gloss": "pharmacy"},
+            {"text": "heute", "lemma": "heute", "gloss": "today"},
+            {"text": "offen?", "lemma": "offen", "gloss": "open"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "sprachschule",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Sprachschule",
+      "en": "language school",
+      "article": "die",
+      "plural": "Sprachschulen",
+      "sentences": [
+        {
+          "de": "Die Sprachschule liegt im Zentrum.",
+          "en": "The language school is in the centre.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Sprachschule", "lemma": "Sprachschule", "gloss": "language school"},
+            {"text": "liegt", "lemma": "liegen", "gloss": "is"},
+            {"text": "im", "lemma": "in", "gloss": "in the"},
+            {"text": "Zentrum.", "lemma": "Zentrum", "gloss": "centre"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Ich lerne Deutsch an einer Sprachschule.",
+          "en": "I am learning German at a language school.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "lerne", "lemma": "lernen", "gloss": "am learning"},
+            {"text": "Deutsch", "lemma": "Deutsch", "gloss": "German"},
+            {"text": "an", "lemma": "an", "gloss": "at"},
+            {"text": "einer", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Sprachschule.", "lemma": "Sprachschule", "gloss": "language school"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "telefongespraech",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Telefongespräch",
+      "en": "phone call, phone conversation",
+      "article": "das",
+      "plural": "Telefongespräche",
+      "sentences": [
+        {
+          "de": "Das Telefongespräch dauert sehr lange.",
+          "en": "The phone call is taking very long.",
+          "tokens": [
+            {"text": "Das", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Telefongespräch", "lemma": "Telefongespräch", "gloss": "phone call"},
+            {"text": "dauert", "lemma": "dauern", "gloss": "is taking"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "lange.", "lemma": "lange", "gloss": "long"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Nach dem Telefongespräch komme ich.",
+          "en": "I am coming after the phone call.",
+          "tokens": [
+            {"text": "Nach", "lemma": "nach", "gloss": "after"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Telefongespräch", "lemma": "Telefongespräch", "gloss": "phone call"},
+            {"text": "komme", "lemma": "kommen", "gloss": "am coming"},
+            {"text": "ich.", "lemma": "ich", "gloss": "I"}
+          ],
+          "target": 2
+        }
+      ]
+    },
+    {
+      "id": "unhoeflich",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "unhöflich",
+      "en": "impolite, rude",
+      "sentences": [
+        {
+          "de": "Der Verkäufer ist leider sehr unhöflich.",
+          "en": "Unfortunately the shop assistant is very impolite.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Verkäufer", "lemma": "Verkäufer", "gloss": "shop assistant"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "leider", "lemma": "leider", "gloss": "unfortunately"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "unhöflich.", "lemma": "unhöflich", "gloss": "impolite"}
+          ],
+          "target": 5
+        },
+        {
+          "de": "Sei bitte nicht so unhöflich!",
+          "en": "Please do not be so rude!",
+          "tokens": [
+            {"text": "Sei", "lemma": "sein", "gloss": "be"},
+            {"text": "bitte", "lemma": "bitte", "gloss": "please"},
+            {"text": "nicht", "lemma": "nicht", "gloss": "not"},
+            {"text": "so", "lemma": "so", "gloss": "so"},
+            {"text": "unhöflich!", "lemma": "unhöflich", "gloss": "rude"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "ueberlegen",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "überlegen",
+      "en": "to think about, to consider",
+      "infinitive": "überlegen",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "überlegt",
+      "erForm": "überlegt",
+      "sentences": [
+        {
+          "de": "Ich überlege noch.",
+          "en": "I am still thinking about it.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "überlege", "lemma": "überlegen", "gloss": "am thinking about it"},
+            {"text": "noch.", "lemma": "noch", "gloss": "still"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Sie überlegt kurz und sagt ja.",
+          "en": "She thinks briefly and says yes.",
+          "tokens": [
+            {"text": "Sie", "lemma": "sie", "gloss": "she"},
+            {"text": "überlegt", "lemma": "überlegen", "gloss": "thinks"},
+            {"text": "kurz", "lemma": "kurz", "gloss": "briefly"},
+            {"text": "und", "lemma": "und", "gloss": "and"},
+            {"text": "sagt", "lemma": "sagen", "gloss": "says"},
+            {"text": "ja.", "lemma": "ja", "gloss": "yes"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "vereinbaren",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "vereinbaren",
+      "en": "to arrange, to agree on",
+      "infinitive": "vereinbaren",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "vereinbart",
+      "erForm": "vereinbart",
+      "sentences": [
+        {
+          "de": "Ich möchte einen Termin vereinbaren.",
+          "en": "I would like to arrange an appointment.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "möchte", "lemma": "möchten", "gloss": "would like"},
+            {"text": "einen", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Termin", "lemma": "Termin", "gloss": "appointment"},
+            {"text": "vereinbaren.", "lemma": "vereinbaren", "gloss": "arrange"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Wir vereinbaren einen neuen Treffpunkt.",
+          "en": "We are agreeing on a new meeting place.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "vereinbaren", "lemma": "vereinbaren", "gloss": "are agreeing on"},
+            {"text": "einen", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "neuen", "lemma": "neu", "gloss": "new"},
+            {"text": "Treffpunkt.", "lemma": "Treffpunkt", "gloss": "meeting place"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "vorbereiten",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "vorbereiten",
+      "en": "to prepare, to get ready",
+      "infinitive": "vorbereiten",
+      "prefix": "vor",
+      "auxiliary": "hat",
+      "participle": "vorbereitet",
+      "erForm": "bereitet vor",
+      "sentences": [
+        {
+          "de": "Ich bereite die Party vor.",
+          "en": "I am preparing the party.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "bereite", "lemma": "vorbereiten", "gloss": "am preparing"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Party", "lemma": "Party", "gloss": "party"},
+            {"text": "vor.", "lemma": "vorbereiten", "gloss": "part of vorbereiten"}
+          ],
+          "target": 1,
+          "targetPrefix": 4
+        },
+        {
+          "de": "Der Lehrer bereitet den Test vor.",
+          "en": "The teacher prepares the test.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Lehrer", "lemma": "Lehrer", "gloss": "teacher"},
+            {"text": "bereitet", "lemma": "vorbereiten", "gloss": "prepares"},
+            {"text": "den", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Test", "lemma": "Test", "gloss": "test"},
+            {"text": "vor.", "lemma": "vorbereiten", "gloss": "part of vorbereiten"}
+          ],
+          "target": 2,
+          "targetPrefix": 5
+        }
+      ]
+    },
+    {
+      "id": "vorher",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "vorher",
+      "en": "beforehand",
+      "sentences": [
+        {
+          "de": "Wir essen vorher eine Kleinigkeit.",
+          "en": "We are having a little something to eat beforehand.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "essen", "lemma": "essen", "gloss": "are eating"},
+            {"text": "vorher", "lemma": "vorher", "gloss": "beforehand"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Kleinigkeit.", "lemma": "Kleinigkeit", "gloss": "snack, little something"}
+          ],
+          "target": 2
+        },
+        {
+          "de": "Ruf mich bitte vorher an!",
+          "en": "Please ring me beforehand!",
+          "tokens": [
+            {"text": "Ruf", "lemma": "anrufen", "gloss": "ring"},
+            {"text": "mich", "lemma": "ich", "gloss": "me"},
+            {"text": "bitte", "lemma": "bitte", "gloss": "please"},
+            {"text": "vorher", "lemma": "vorher", "gloss": "beforehand"},
+            {"text": "an!", "lemma": "anrufen", "gloss": "up (part of anrufen)"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "bar",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Bar",
+      "en": "bar",
+      "article": "die",
+      "plural": "Bars",
+      "sentences": [
+        {
+          "de": "Die Bar ist bis Mitternacht offen.",
+          "en": "The bar is open until midnight.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Bar", "lemma": "Bar", "gloss": "bar"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "bis", "lemma": "bis", "gloss": "until"},
+            {"text": "Mitternacht", "lemma": "Mitternacht", "gloss": "midnight"},
+            {"text": "offen.", "lemma": "offen", "gloss": "open"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Nach dem Kino gehen wir in eine Bar.",
+          "en": "After the cinema we are going to a bar.",
+          "tokens": [
+            {"text": "Nach", "lemma": "nach", "gloss": "after"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Kino", "lemma": "Kino", "gloss": "cinema"},
+            {"text": "gehen", "lemma": "gehen", "gloss": "go"},
+            {"text": "wir", "lemma": "wir", "gloss": "we"},
+            {"text": "in", "lemma": "in", "gloss": "to"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Bar.", "lemma": "Bar", "gloss": "bar"}
+          ],
+          "target": 7
+        }
+      ]
+    },
+    {
+      "id": "besprechung",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Besprechung",
+      "en": "meeting",
+      "article": "die",
+      "plural": "Besprechungen",
+      "sentences": [
+        {
+          "de": "Die Besprechung beginnt um zehn.",
+          "en": "The meeting starts at ten.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Besprechung", "lemma": "Besprechung", "gloss": "meeting"},
+            {"text": "beginnt", "lemma": "beginnen", "gloss": "starts"},
+            {"text": "um", "lemma": "um", "gloss": "at"},
+            {"text": "zehn.", "lemma": "zehn", "gloss": "ten"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Mein Chef ist in einer Besprechung.",
+          "en": "My boss is in a meeting.",
+          "tokens": [
+            {"text": "Mein", "lemma": "mein", "gloss": "my"},
+            {"text": "Chef", "lemma": "Chef", "gloss": "boss"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "einer", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Besprechung.", "lemma": "Besprechung", "gloss": "meeting"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "da-sein",
+      "chapter": 5,
+      "type": "phrase",
+      "lemma": "da sein",
+      "en": "to be there, to be here",
+      "sentences": [
+        {
+          "de": "Ich kann um sieben da sein.",
+          "en": "I can be there at seven.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "kann", "lemma": "können", "gloss": "can"},
+            {"text": "um", "lemma": "um", "gloss": "at"},
+            {"text": "sieben", "lemma": "sieben", "gloss": "seven"},
+            {"text": "da sein.", "lemma": "da sein", "gloss": "be there"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Wir wollen pünktlich da sein.",
+          "en": "We want to be there on time.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "wollen", "lemma": "wollen", "gloss": "want to"},
+            {"text": "pünktlich", "lemma": "pünktlich", "gloss": "on time"},
+            {"text": "da sein.", "lemma": "da sein", "gloss": "be there"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "minute",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Minute",
+      "en": "minute",
+      "article": "die",
+      "plural": "Minuten",
+      "sentences": [
+        {
+          "de": "Ich brauche nur eine Minute.",
+          "en": "I only need a minute.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "brauche", "lemma": "brauchen", "gloss": "need"},
+            {"text": "nur", "lemma": "nur", "gloss": "only"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Minute.", "lemma": "Minute", "gloss": "minute"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Der Bus kommt in fünf Minuten.",
+          "en": "The bus is coming in five minutes.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Bus", "lemma": "Bus", "gloss": "bus"},
+            {"text": "kommt", "lemma": "kommen", "gloss": "is coming"},
+            {"text": "in", "lemma": "in", "gloss": "in"},
+            {"text": "fünf", "lemma": "fünf", "gloss": "five"},
+            {"text": "Minuten.", "lemma": "Minute", "gloss": "minutes"}
+          ],
+          "target": 5
+        }
+      ]
+    },
+    {
+      "id": "puenktlichkeit",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Pünktlichkeit",
+      "en": "punctuality",
+      "article": "die",
+      "plural": null,
+      "sentences": [
+        {
+          "de": "Pünktlichkeit ist meinem Chef wichtig.",
+          "en": "Punctuality is important to my boss.",
+          "tokens": [
+            {"text": "Pünktlichkeit", "lemma": "Pünktlichkeit", "gloss": "punctuality"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "meinem", "lemma": "mein", "gloss": "my"},
+            {"text": "Chef", "lemma": "Chef", "gloss": "boss"},
+            {"text": "wichtig.", "lemma": "wichtig", "gloss": "important"}
+          ],
+          "target": 0
+        },
+        {
+          "de": "Die Pünktlichkeit ist hier ein Problem.",
+          "en": "Punctuality is a problem here.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Pünktlichkeit", "lemma": "Pünktlichkeit", "gloss": "punctuality"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "hier", "lemma": "hier", "gloss": "here"},
+            {"text": "ein", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Problem.", "lemma": "Problem", "gloss": "problem"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "sitzen",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "sitzen",
+      "en": "to sit",
+      "infinitive": "sitzen",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "gesessen",
+      "erForm": "sitzt",
+      "sentences": [
+        {
+          "de": "Wir sitzen gern auf dem Balkon.",
+          "en": "We like sitting on the balcony.",
+          "tokens": [
+            {"text": "Wir", "lemma": "wir", "gloss": "we"},
+            {"text": "sitzen", "lemma": "sitzen", "gloss": "sit"},
+            {"text": "gern", "lemma": "gern", "gloss": "like to"},
+            {"text": "auf", "lemma": "auf", "gloss": "on"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Balkon.", "lemma": "Balkon", "gloss": "balcony"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Die Katze sitzt auf dem Stuhl.",
+          "en": "The cat is sitting on the chair.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Katze", "lemma": "Katze", "gloss": "cat"},
+            {"text": "sitzt", "lemma": "sitzen", "gloss": "is sitting"},
+            {"text": "auf", "lemma": "auf", "gloss": "on"},
+            {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Stuhl.", "lemma": "Stuhl", "gloss": "chair"}
+          ],
+          "target": 2
+        }
+      ]
+    },
+    {
+      "id": "zu",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "zu",
+      "en": "too (more than is good)",
+      "sentences": [
+        {
+          "de": "Der Mantel ist mir zu groß.",
+          "en": "The coat is too big for me.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Mantel", "lemma": "Mantel", "gloss": "coat"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "mir", "lemma": "ich", "gloss": "for me"},
+            {"text": "zu", "lemma": "zu", "gloss": "too"},
+            {"text": "groß.", "lemma": "groß", "gloss": "big"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Du kommst schon wieder zu spät.",
+          "en": "You are too late again.",
+          "tokens": [
+            {"text": "Du", "lemma": "du", "gloss": "you"},
+            {"text": "kommst", "lemma": "kommen", "gloss": "are coming"},
+            {"text": "schon", "lemma": "schon", "gloss": "already (schon wieder: yet again)"},
+            {"text": "wieder", "lemma": "wieder", "gloss": "again"},
+            {"text": "zu", "lemma": "zu", "gloss": "too"},
+            {"text": "spät.", "lemma": "spät", "gloss": "late"}
+          ],
+          "target": 4
+        }
+      ]
+    },
+    {
+      "id": "halbe-stunde",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "halbe Stunde",
+      "en": "half an hour",
+      "article": "die",
+      "plural": "halben Stunden",
+      "sentences": [
+        {
+          "de": "Ich warte schon eine halbe Stunde.",
+          "en": "I have been waiting for half an hour already.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "warte", "lemma": "warten", "gloss": "have been waiting"},
+            {"text": "schon", "lemma": "schon", "gloss": "already"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "halbe Stunde.", "lemma": "halbe Stunde", "gloss": "half an hour"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Eine halbe Stunde ist nicht lang.",
+          "en": "Half an hour is not long.",
+          "tokens": [
+            {"text": "Eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "halbe Stunde", "lemma": "halbe Stunde", "gloss": "half an hour"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "nicht", "lemma": "nicht", "gloss": "not"},
+            {"text": "lang.", "lemma": "lang", "gloss": "long"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "sekunde",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Sekunde",
+      "en": "second",
+      "article": "die",
+      "plural": "Sekunden",
+      "sentences": [
+        {
+          "de": "Eine Minute hat sechzig Sekunden.",
+          "en": "A minute has sixty seconds.",
+          "tokens": [
+            {"text": "Eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Minute", "lemma": "Minute", "gloss": "minute"},
+            {"text": "hat", "lemma": "haben", "gloss": "has"},
+            {"text": "sechzig", "lemma": "sechzig", "gloss": "sixty"},
+            {"text": "Sekunden.", "lemma": "Sekunde", "gloss": "seconds"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Warte bitte eine Sekunde!",
+          "en": "Please wait a second!",
+          "tokens": [
+            {"text": "Warte", "lemma": "warten", "gloss": "wait"},
+            {"text": "bitte", "lemma": "bitte", "gloss": "please"},
+            {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
+            {"text": "Sekunde!", "lemma": "Sekunde", "gloss": "second"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "verspaetung",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Verspätung",
+      "en": "delay",
+      "article": "die",
+      "plural": "Verspätungen",
+      "sentences": [
+        {
+          "de": "Der Zug hat zehn Minuten Verspätung.",
+          "en": "The train is ten minutes late.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Zug", "lemma": "Zug", "gloss": "train"},
+            {"text": "hat", "lemma": "haben", "gloss": "has"},
+            {"text": "zehn", "lemma": "zehn", "gloss": "ten"},
+            {"text": "Minuten", "lemma": "Minute", "gloss": "minutes"},
+            {"text": "Verspätung.", "lemma": "Verspätung", "gloss": "delay"}
+          ],
+          "target": 5
+        },
+        {
+          "de": "Die Verspätung ist leider sehr groß.",
+          "en": "Unfortunately the delay is very big.",
+          "tokens": [
+            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Verspätung", "lemma": "Verspätung", "gloss": "delay"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "leider", "lemma": "leider", "gloss": "unfortunately"},
+            {"text": "sehr", "lemma": "sehr", "gloss": "very"},
+            {"text": "groß.", "lemma": "groß", "gloss": "big"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "entschuldigen",
+      "chapter": 5,
+      "type": "verb",
+      "lemma": "entschuldigen",
+      "en": "to excuse; sich entschuldigen: to apologise",
+      "infinitive": "entschuldigen",
+      "prefix": null,
+      "auxiliary": "hat",
+      "participle": "entschuldigt",
+      "erForm": "entschuldigt",
+      "sentences": [
+        {
+          "de": "Ich entschuldige mich für die Störung.",
+          "en": "I apologise for the disturbance.",
+          "tokens": [
+            {"text": "Ich", "lemma": "ich", "gloss": "I"},
+            {"text": "entschuldige", "lemma": "entschuldigen", "gloss": "apologise"},
+            {"text": "mich", "lemma": "ich", "gloss": "myself"},
+            {"text": "für", "lemma": "für", "gloss": "for"},
+            {"text": "die", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Störung.", "lemma": "Störung", "gloss": "disturbance"}
+          ],
+          "target": 1
+        },
+        {
+          "de": "Er entschuldigt sich bei seiner Freundin.",
+          "en": "He apologises to his girlfriend.",
+          "tokens": [
+            {"text": "Er", "lemma": "er", "gloss": "he"},
+            {"text": "entschuldigt", "lemma": "entschuldigen", "gloss": "apologises"},
+            {"text": "sich", "lemma": "sich", "gloss": "himself"},
+            {"text": "bei", "lemma": "bei", "gloss": "to"},
+            {"text": "seiner", "lemma": "sein", "gloss": "his"},
+            {"text": "Freundin.", "lemma": "Freundin", "gloss": "girlfriend"}
+          ],
+          "target": 1
+        }
+      ]
+    },
+    {
+      "id": "puenktlich",
+      "chapter": 5,
+      "type": "adjective-adverb",
+      "lemma": "pünktlich",
+      "en": "punctual, on time",
+      "sentences": [
+        {
+          "de": "Der Bus ist heute pünktlich.",
+          "en": "The bus is on time today.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Bus", "lemma": "Bus", "gloss": "bus"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "heute", "lemma": "heute", "gloss": "today"},
+            {"text": "pünktlich.", "lemma": "pünktlich", "gloss": "on time"}
+          ],
+          "target": 4
+        },
+        {
+          "de": "Bitte seid morgen pünktlich!",
+          "en": "Please be on time tomorrow! (plural)",
+          "tokens": [
+            {"text": "Bitte", "lemma": "bitte", "gloss": "please"},
+            {"text": "seid", "lemma": "sein", "gloss": "be"},
+            {"text": "morgen", "lemma": "morgen", "gloss": "tomorrow"},
+            {"text": "pünktlich!", "lemma": "pünktlich", "gloss": "on time"}
+          ],
+          "target": 3
+        }
+      ]
+    },
+    {
+      "id": "tageszeit",
+      "chapter": 5,
+      "type": "noun",
+      "lemma": "Tageszeit",
+      "en": "time of day",
+      "article": "die",
+      "plural": "Tageszeiten",
+      "sentences": [
+        {
+          "de": "Der Abend ist meine liebste Tageszeit.",
+          "en": "Evening is my favourite time of day.",
+          "tokens": [
+            {"text": "Der", "lemma": "der/die/das", "gloss": "the"},
+            {"text": "Abend", "lemma": "Abend", "gloss": "evening"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "meine", "lemma": "mein", "gloss": "my"},
+            {"text": "liebste", "lemma": "lieb", "gloss": "favourite"},
+            {"text": "Tageszeit.", "lemma": "Tageszeit", "gloss": "time of day"}
+          ],
+          "target": 5
+        },
+        {
+          "de": "Zu dieser Tageszeit ist wenig los.",
+          "en": "There is not much going on at this time of day.",
+          "tokens": [
+            {"text": "Zu", "lemma": "zu", "gloss": "at"},
+            {"text": "dieser", "lemma": "dieser", "gloss": "this"},
+            {"text": "Tageszeit", "lemma": "Tageszeit", "gloss": "time of day"},
+            {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "wenig", "lemma": "wenig", "gloss": "little"},
+            {"text": "los.", "lemma": "los", "gloss": "going on"}
+          ],
+          "target": 2
+        }
+      ]
+    }
+  ]
+}

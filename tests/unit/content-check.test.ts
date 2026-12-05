@@ -54,6 +54,10 @@ describe('content check', () => {
     expect(checkBank([{ book: 'A1', chapter: 1 } as ChapterFile], spelling).join()).toMatch(/words/);
   });
 
+  it('takes two articles for a noun said with either', () => {
+    for (const article of ['der/die', 'der/das', 'die/das'] as const) expect(errors({ ...noun(), article } as Word), article).toEqual([]);
+  });
+
   it('catches a token without a lemma or a gloss', () => {
     expect(broken(noun, (w) => { w.sentences[0]!.tokens[2]!.lemma = ''; })).toMatch(/lemma/);
     expect(broken(noun, (w) => { w.sentences[0]!.tokens[2]!.gloss = ' '; })).toMatch(/gloss/);
@@ -126,6 +130,53 @@ describe('content check', () => {
     }
     // A longer word that only begins like one of them is fine.
     expect(broken(noun, (w) => { w.sentences[0] = sentence('Nein, wir=wir suchen=suchen den=der *Koffer.'); })).toBe('');
+  });
+
+  /** A sentence of "text=lemma" pairs put into the noun, checked with the verbs given beside it in the bank. */
+  const asked = (spec: string, name = '') => {
+    const word = noun();
+    word.sentences[0] = sentence(spec);
+    for (const token of word.sentences[0].tokens) if (token.lemma === name) token.gloss = `${name} (name)`;
+    return errors(word, verb(), wohnen()).join('\n');
+  };
+  const wohnen = (): Word => ({
+    id: 'wohnen', chapter: 1, type: 'verb', lemma: 'wohnen', en: 'to live', infinitive: 'wohnen', prefix: null, auxiliary: 'hat', participle: 'gewohnt', erForm: 'wohnt',
+    sentences: [sentence('Ich=ich *wohne=wohnen hier.'), sentence('Du=du *wohnst=wohnen dort.')],
+  });
+
+  it('allows a direct question after a short opener', () => {
+    expect(asked('Entschuldigung,=Entschuldigung wo ist=sein der=der *Koffer?')).toBe('');
+    expect(asked('Ja,=ja wo ist=sein der=der *Koffer?')).toBe('');
+    for (const opener of ['Hallo', 'Nein', 'Bitte', 'Okay', 'Tschüs', 'Danke']) {
+      expect(asked(`${opener}, was ist=sein im=in *Koffer?`), opener).toBe('');
+    }
+    // A name opens a question too, alone or after a greeting.
+    expect(asked('Anna,=Anna wo ist=sein der=der *Koffer?', 'Anna')).toBe('');
+    expect(asked('Hallo Anna,=Anna wie ist=sein dein=dein *Koffer?', 'Anna')).toBe('');
+    // The finite verb may be one of any verb of the bank.
+    expect(asked('Anna,=Anna wo wohnst=wohnen du=du ohne=ohne *Koffer?', 'Anna')).toBe('');
+  });
+
+  it('still catches a subordinate clause after a comma', () => {
+    const caught = /subordinate/;
+    expect(asked('Ich=ich weiß,=wissen wo der=der *Koffer ist.=sein')).toMatch(caught);
+    // Not a short opener before the comma, whatever follows.
+    expect(asked('Anna=Anna fragt,=fragen wo ist=sein der=der *Koffer.', 'Anna')).toMatch(caught);
+    expect(asked('Nein,=nein ich=ich weiß,=wissen wo der=der *Koffer ist.=sein')).toMatch(caught);
+    // A word that only looks like a name does not open a question.
+    expect(asked('Koffer,=Koffer wo ist=sein der=der *Koffer?')).toMatch(caught);
+    // No finite verb right after the W-word.
+    expect(asked('Ja,=ja wo der=der *Koffer ist.=sein')).toMatch(caught);
+    expect(asked('Danke,=danke wie immer=immer für=für den=der *Koffer.')).toMatch(caught);
+    expect(asked('Ja,=ja wo wohnen=Wohnen für=für den=der *Koffer.')).toMatch(caught);
+    // These four always open a subordinate clause.
+    for (const word of ['dass', 'weil', 'wenn', 'ob']) expect(asked(`Ja, ${word} ist=sein der=der *Koffer.`), word).toMatch(caught);
+    // A second comma: the W-clause was a subordinate one after all.
+    expect(asked('Nein,=nein was ist=sein im=in *Koffer,=Koffer weiß=wissen ich=ich.')).toMatch(caught);
+  });
+
+  it('allows é, which a beginner may type as e', () => {
+    expect(errors({ ...noun(), sentences: [sentence('Das=das Café=Café hat=haben keinen=kein *Koffer.'), noun().sentences[1]!] })).toEqual([]);
   });
 
   it('catches a repeated lemma, a repeated id and a one-sided partner', () => {

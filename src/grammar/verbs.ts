@@ -27,6 +27,10 @@ const IRREGULAR: Readonly<Record<string, Forms>> = {
   möchten: ['möchte', 'möchtest', 'möchte', 'möchten', 'möchtet', 'möchten'],
 };
 
+/** The present forms of a verb that follows no rule (sein, haben, the modals…), else undefined. */
+export const irregularForms = (infinitive: string): readonly string[] | undefined =>
+  Object.hasOwn(IRREGULAR, infinitive) ? IRREGULAR[infinitive] : undefined;
+
 /** The stem changes German verbs make in du and er: a→ä, au→äu, o→ö, e→i or ie, and two with new consonants. */
 function changedStems(stem: string): string[] {
   const special: Record<string, string> = { nehm: 'nimm', tret: 'tritt' };
