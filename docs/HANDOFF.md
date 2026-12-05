@@ -7,7 +7,8 @@
 - **Live judge built:** `api/judge.ts` (Vercel function) → `server/ai/site.ts`; browser side `src/judge/client.ts`, the Write card, the privacy page `#/privacy`. Judge text version 1, hash `a3f3cbffb8bd`, pinned by a test.
 - **Fresh sentences:** instructions version 2, hash `664f74fdd951`, stricter code checks, a new sample. Nothing of them is on the site.
 - `README.md` is new and a DRAFT. New screen words are DRAFT in `docs/WORDING.md`.
-- **Not deployed.** The function was built with `vercel build` and called on this computer with no key and a stand-in for Groq. It has never run on Vercel and has never called Groq from the site's code. On 2026-12-05 the live link answered, and `/api/judge` there did not exist yet.
+- **Not live.** The function was built with `vercel build` and called on this computer with no key and a stand-in for Groq. Pushing the branch made a Vercel preview that reports success; it is behind Vercel's login, so nothing on it has been tried. The function has never called Groq. On 2026-12-05 the live link answered, and `/api/judge` there did not exist yet.
+- CI passed on 2d0a757.
 
 ## Next, for the owner
 
@@ -15,7 +16,7 @@
 2. Retry of fresh sentences, in his own terminal: the command that `npm run eval:ai -- --fresh-only` prints (60 calls, about 11 minutes by the script's estimate). Best on a day when the Groq account has not been used much (see below). Then the reviewer reads every usable sentence. A fail: record in PRD.md and DECISIONS that fresh sentences are dropped.
 3. In Groq (console.groq.com/keys): create a new key used only by Wortfluss. In Data Controls (console.groq.com/settings/data-controls) he may switch on Zero Data Retention.
 4. In Vercel: the project → Environment Variables → add `GROQ_API_KEY` with that key, for Production (and Preview, to try a preview), marked sensitive → Save.
-5. Merge when content, then redeploy (Deployments → the ⋯ of the latest production deployment → Redeploy). A new variable reaches only new deployments.
+5. A new variable reaches only new deployments. To try the preview: Deployments → the ⋯ of the branch's deployment → Redeploy, then open it while logged in to Vercel. For the live site: merge; Vercel is connected to GitHub (it reports on `main` and on this branch), so the merge builds a new deployment. If the key is added after the merge, redeploy the production deployment the same way.
 6. Check on the live site: on a Write card, type another correct sentence (expect "Correct. That is another right way to say it."), then a wrong one (expect an explanation and "Suggested by AI:"). If the card says the check is not available, the function's log in Vercel has one line naming the reason.
 
 ## Open points
