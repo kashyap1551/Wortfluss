@@ -156,6 +156,7 @@ function schema(word: Loose, fail: (message: string) => void): boolean {
   need(isText(word.lemma), 'lemma is missing');
   need(isText(word.en), 'English is missing');
   need(word.partner === undefined || isText(word.partner), 'partner must be an id');
+  need(word.reflexive === undefined || (word.type === 'verb' && word.reflexive === true), 'reflexive is true on a verb with sich, and left out otherwise');
   if (word.type === 'noun') {
     need(ARTICLES.includes(word.article as string | null), 'article must be der, die, das, two of them (der/die, der/das, die/das) or null');
     need(word.plural === null || isText(word.plural), 'plural must be the plural form or null');

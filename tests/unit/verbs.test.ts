@@ -187,7 +187,7 @@ const PERFECTS = [
   'riechen hat gerochen',
   'bekommen hat bekommen',
   'bewegen hat bewegt',
-  'hinlegen hat hingelegt',
+  'hinlegen hat sich hingelegt',
   'kontrollieren hat kontrolliert',
   'wehtun hat wehgetan',
   'sollen hat gesollt',
@@ -214,7 +214,7 @@ const PERFECTS = [
   'umziehen ist umgezogen',
   'unterschreiben hat unterschrieben',
   'zumachen hat zugemacht',
-  'freuen hat gefreut',
+  'freuen hat sich gefreut',
   'scheinen hat geschienen',
   'aussehen hat ausgesehen',
 ];

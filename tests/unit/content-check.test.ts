@@ -222,6 +222,12 @@ describe('content check', () => {
     expect(errors({ ...without, pastInstead: { form: 'Kofer', verb: 'wollen' } }).join()).toMatch(/spelling/);
   });
 
+  it('takes a verb with sich, marked as true and only on a verb', () => {
+    expect(errors({ ...verb(), reflexive: true } as Verb)).toEqual([]);
+    expect(broken(verb, (w) => { w.reflexive = 'ja'; })).toMatch(/reflexive/);
+    expect(broken(noun, (w) => { w.reflexive = true; })).toMatch(/reflexive/);
+  });
+
   it('asks for the sentence with the other article where a Write card has the learner type one', () => {
     const either = (also?: string[], article: 'der/das' | 'der/die' = 'der/das'): Word => {
       const first = sentence('Der=der/die/das *Koffer ist=sein schwer.');
