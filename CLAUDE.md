@@ -100,5 +100,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-9 (branch `w-9-after-a1`) applied the reviewer's calls on W-8: *die Arten, die Kulturen*, *k. o.* counted beside *k.o.*, and the simple past on the cards of *sein* and *haben*. The A1 bank is complete (1692 words, 3384 sentences); pull request #6 (W-8) is merged.
+Round W-10 (branch `w-10-finish`) made the *Written:* line keep the answer's own ending. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #7 (W-9) are merged.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.

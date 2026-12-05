@@ -216,3 +216,7 @@ Newest at the bottom. "W-1" marks choices made while building round W-1 that PRD
 - 2026-12-05 — The typing page was not named and is unchanged: there the sentence shown is copied, *k.o.* without a space.
 - 2026-12-05 — The summary cards of *sein* and *haben* show the simple past, under the new heading *Simple past* (DRAFT in `docs/WORDING.md`). The data gives one form (`simplePast`: *war*, *hatte*) and code builds the table (`pastTable`), as for the present: verb tables are never typed out by hand. `content:check` allows the field on a verb with no prefix and no *sich*; `pastTable` refuses a form that would need another ending (such as *stand*). Only these two verbs carry it.
 
+## W-10: two small finishes
+
+- 2026-12-05 — Pull request #7 (W-9) was merged by the reviewer after all 6 checks passed (merge `acbb855`). The reviewer approved the heading *Simple past* (the owner leaves Wortfluss wording to the reviewer). The *Written:* line now shows what is meant exactly as it is written, with its own last mark (*?*, *!*, the point of *k.o.*) and nothing added; so in Fill, where it shows the word of the gap, no full stop follows it either (*Written: Café*). The typing page has no such line.
+

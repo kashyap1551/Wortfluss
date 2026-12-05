@@ -1,6 +1,6 @@
 # Wording
 
-Every English word the site shows. **APPROVED** means approved by the owner (in chat, 2026-12-05). New or changed words start as **DRAFT** until he approves them; the words of the live judge and its privacy page (W-3) were approved in W-4. The rows starting with `groq` are Groq's own words, quoted from its page "Your Data in GroqCloud" (`console.groq.com/docs/your-data`, read 2026-12-05): they are shown or dropped, never reworded. The text lives in `src/ui/text.ts`; a unit test fails if this table and that file differ.
+Every English word the site shows. **APPROVED** means approved by the owner (in chat, 2026-12-05). New or changed words start as **DRAFT** until he approves them; the words of the live judge and its privacy page (W-3) were approved in W-4. The owner leaves Wortfluss wording to the reviewer, who approved *Simple past* (W-10). The rows starting with `groq` are Groq's own words, quoted from its page "Your Data in GroqCloud" (`console.groq.com/docs/your-data`, read 2026-12-05): they are shown or dropped, never reworded. The text lives in `src/ui/text.ts`; a unit test fails if this table and that file differ.
 
 | Key | Words | Status |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Every English word the site shows. **APPROVED** means approved by the owner (in 
 | infinitive | Infinitive: | APPROVED |
 | separable | Separable verb: | APPROVED |
 | presentTense | Present tense | APPROVED |
-| simplePast | Simple past | DRAFT |
+| simplePast | Simple past | APPROVED |
 | perfect | Perfect: | APPROVED |
 | noPerfect | No perfect of its own. For the past, use | DRAFT |
 | pastFrom | from | DRAFT |
