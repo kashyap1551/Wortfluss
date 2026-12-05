@@ -101,5 +101,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-13 (branch `w-13-portfolio`) added the README's pictures and `docs/CASE-STUDY.md`, a draft that waits for the owner's own look. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #10 (W-12) are merged.
+Rounds W-13 and W-14 (branch `w-13-portfolio`) added the README's pictures and `docs/CASE-STUDY.md`, which the owner has approved. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #10 (W-12) are merged.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.

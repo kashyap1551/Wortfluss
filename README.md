@@ -4,7 +4,7 @@ German words in real sentences, for complete beginners, with no account. **Live:
 
 The word list follows the A1 textbook *Netzwerk neu* (Klett) chapter by chapter; every sentence and all English are our own. Not affiliated with Klett. The A1 word list is complete: all 12 chapters, 1692 words, 3384 sentences.
 
-How it was built, what went wrong and what is left: [a short case study](docs/CASE-STUDY.md) (draft).
+How it was built, what went wrong and what is left: [a short case study](docs/CASE-STUDY.md).
 
 ![The home page, with a sample German sentence](docs/img/home.png)
 

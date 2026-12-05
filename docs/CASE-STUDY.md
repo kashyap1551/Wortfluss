@@ -1,6 +1,6 @@
 # Wortfluss: a short case study
 
-**DRAFT.** The owner has not yet approved these words. Sources are in brackets. Live: <https://wortfluss-roan.vercel.app>
+Sources are in brackets. Live: <https://wortfluss-roan.vercel.app>
 
 ## 1. What it is
 
@@ -10,7 +10,9 @@ The word list follows the A1 textbook *Netzwerk neu* chapter by chapter. The sen
 
 ## 2. Why
 
-> **[The owner's own two sentences go here.]**
+In the owner's own words:
+
+> I'm learning German myself and remember words best in sentences, not lists. I wanted a place to learn ten words that way, with no account, no ads and nothing to pay.
 
 ## 3. How it was built
 
