@@ -48,6 +48,25 @@ const TABLE: [string, string | null, string, string, string, string, string, str
   ['mitlesen', 'mit', 'liest mit', 'lese mit', 'liest mit', 'liest mit', 'lesen mit', 'lest mit', 'lesen mit'],
   ['vorstellen', 'vor', 'stellt vor', 'stelle vor', 'stellst vor', 'stellt vor', 'stellen vor', 'stellt vor', 'stellen vor'],
   ['mitsprechen', 'mit', 'spricht mit', 'spreche mit', 'sprichst mit', 'spricht mit', 'sprechen mit', 'sprecht mit', 'sprechen mit'],
+  // Kapitel 2 and 3: every new irregular verb.
+  ['singen', null, 'singt', 'singe', 'singst', 'singt', 'singen', 'singt', 'singen'],
+  ['schwimmen', null, 'schwimmt', 'schwimme', 'schwimmst', 'schwimmt', 'schwimmen', 'schwimmt', 'schwimmen'],
+  ['nennen', null, 'nennt', 'nenne', 'nennst', 'nennt', 'nennen', 'nennt', 'nennen'],
+  ['nachsprechen', 'nach', 'spricht nach', 'spreche nach', 'sprichst nach', 'spricht nach', 'sprechen nach', 'sprecht nach', 'sprechen nach'],
+  ['vergleichen', null, 'vergleicht', 'vergleiche', 'vergleichst', 'vergleicht', 'vergleichen', 'vergleicht', 'vergleichen'],
+  ['freihaben', 'frei', 'hat frei', 'habe frei', 'hast frei', 'hat frei', 'haben frei', 'habt frei', 'haben frei'],
+  ['unterstreichen', null, 'unterstreicht', 'unterstreiche', 'unterstreichst', 'unterstreicht', 'unterstreichen', 'unterstreicht', 'unterstreichen'],
+  ['ansehen', 'an', 'sieht an', 'sehe an', 'siehst an', 'sieht an', 'sehen an', 'seht an', 'sehen an'],
+  ['stehen', null, 'steht', 'stehe', 'stehst', 'steht', 'stehen', 'steht', 'stehen'],
+  // And the regular ones with a spelling of their own.
+  ['antworten', null, 'antwortet', 'antworte', 'antwortest', 'antwortet', 'antworten', 'antwortet', 'antworten'],
+  ['zeichnen', null, 'zeichnet', 'zeichne', 'zeichnest', 'zeichnet', 'zeichnen', 'zeichnet', 'zeichnen'],
+  ['reisen', null, 'reist', 'reise', 'reist', 'reist', 'reisen', 'reist', 'reisen'],
+  ['kreisen', null, 'kreist', 'kreise', 'kreist', 'kreist', 'kreisen', 'kreist', 'kreisen'],
+  ['würfeln', null, 'würfelt', 'würfle', 'würfelst', 'würfelt', 'würfeln', 'würfelt', 'würfeln'],
+  ['zusammenpassen', 'zusammen', 'passt zusammen', 'passe zusammen', 'passt zusammen', 'passt zusammen', 'passen zusammen', 'passt zusammen', 'passen zusammen'],
+  ['ankreuzen', 'an', 'kreuzt an', 'kreuze an', 'kreuzt an', 'kreuzt an', 'kreuzen an', 'kreuzt an', 'kreuzen an'],
+  ['verabreden', null, 'verabredet', 'verabrede', 'verabredest', 'verabredet', 'verabreden', 'verabredet', 'verabreden'],
 ];
 
 describe('verb tables', () => {

@@ -1,9 +1,20 @@
 {
   "names": ["Ali", "Ana", "Dewi", "Diego", "Elif", "Irina", "Jonas", "Karim", "Kasia", "Lena", "Marco", "Mehmet", "Mia", "Oksana", "Samira", "Sara", "Yuki"],
   "words": [
-    "Abendessen", "Autobahn", "Autobahnen", "Bahnhof", "Butterbrot", "Butterbrote", "Ciao", "ciao", "Fußball", "Fußweg",
-    "Handtuch", "Handtücher", "Handynummer", "Handynummern", "Hauptstadt", "Hausnummer", "Kindergarten", "Kindergärten",
-    "Nachbarland", "Rätoromanisch", "Reiseführer", "Reiseführerin", "Reiseführerinnen", "Sitzplatz", "Speisekarte",
-    "Supermarkt", "Telefonnummer", "Telefonnummern", "Unterstriche", "Vorname", "Vornamen"
+    "Abendessen", "Autobahn", "Autobahnen", "Bahnhof", "Bahnhöfe", "Bauzeit", "Butterbrot", "Butterbrote", "Ciao",
+    "ciao", "Event", "Events", "Fahrkarte", "Fahrkarten", "Familienname", "Familiennamen", "Filmfan", "Filmfans",
+    "Flughafen", "Flugzeuge", "Fußball", "Fußweg", "Geburtsdaten", "Geburtsdatum", "Geburtsort", "Geburtsorte",
+    "Geburtstag", "gekreist", "Grüezi", "Handtuch", "Handtücher", "Handynummer", "Handynummern", "Hauptstadt",
+    "Hausnummer", "Hausnummern", "Jahreszeit", "Jahreszeiten", "Kindergarten", "Kindergärten", "Konzerthaus",
+    "Konzerthäuser", "Konzertkarte", "Konzertkarten", "Krankenhaus", "Krankenhäuser", "Krankenpfleger",
+    "Krankenpflegerin", "Krankenpflegerinnen", "Kunsthalle", "Kunsthallen", "Kursraum", "Kursräume",
+    "Lieblingsmonat", "Lieblingssport", "Mitglied", "Moin", "Nachbarland", "Parkplatz", "Postleitzahl",
+    "Postleitzahlen", "Quadratmeter", "Rätoromanisch", "Reiseführer", "Reiseführerin", "Reiseführerinnen",
+    "Schauspieler", "Schauspielerin", "Schauspielerinnen", "Schwimmbad", "Schwimmbäder", "Sitzplatz",
+    "Speisekarte", "Sportclub", "Sportclubs", "Stadttour", "Stadttouren", "Straßenbahn", "Straßenbahnen",
+    "Supermarkt", "Taxifahrer", "Taxifahrerin", "Taxifahrerinnen", "Taxifahrt", "Taxifahrten", "Telefonnummer",
+    "Telefonnummern", "Unterstriche", "Uroma", "Uropa", "Vorname", "Vornamen", "Wegbeschreibung",
+    "Wegbeschreibungen", "Wochenende", "Wochenenden", "Wochentag", "Wochentage", "Wohnort", "Wohnorte",
+    "Wörterbuch", "Wörterbücher"
   ]
 }

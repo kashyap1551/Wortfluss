@@ -45,3 +45,14 @@ The run counted 75,338 tokens on `openai/gpt-oss-120b`; Groq, stopping it, said 
 
 - The judge goes live on `openai/gpt-oss-120b`, with the judge text unchanged (W-3).
 - Fresh sentences get one more test with stricter rules (instructions version 2, hash `664f74fdd951`; 20 other words of Kapitel 1, seed 20261206; the same bar). If they fail again, they are dropped.
+
+## Live
+
+- Pull request #2 (W-2 to W-4) was merged by the reviewer on the owner's go on 2026-12-05 at about 05:29 Berlin time (merge `6583968`). The owner had created a Groq key just for Wortfluss and set it himself as `GROQ_API_KEY` in the Vercel project (Production and Preview).
+- **Live check of the judge** by the reviewer, about 05:31 Berlin time, on <https://wortfluss-roan.vercel.app>, three requests to `/api/judge`. **Passed.**
+
+| Sentence pair (English / bank German) | Answer sent | Result |
+| --- | --- | --- |
+| We are learning German together. / Wir lernen zusammen Deutsch. | Zusammen lernen wir Deutsch. | 200, `correct` |
+| the same | Wir lernt zusammen Deutsch. | 200, `wrong`; explanation "The verb form is wrong; with "wir" it must be "lernen"."; better "Wir lernen zusammen Deutsch." |
+| I love you. / Ich liebe dich. (not in the bank) | – | 400, no call to the model |

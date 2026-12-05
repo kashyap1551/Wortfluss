@@ -3,8 +3,10 @@
  * The files are imported, so Vercel's build puts them into the function. One import for each chapter (a test checks that none is missing).
  */
 import k01 from '../../content/a1/k01.json' with { type: 'json' };
+import k02 from '../../content/a1/k02.json' with { type: 'json' };
+import k03 from '../../content/a1/k03.json' with { type: 'json' };
 
-const CHAPTERS = [k01];
+const CHAPTERS = [k01, k02, k03];
 
 const key = (en: string, de: string) => JSON.stringify([en, de]);
 

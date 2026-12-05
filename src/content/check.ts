@@ -18,7 +18,7 @@ const TYPES = ['noun', 'verb', 'adjective-adverb', 'phrase'];
 const ARTICLES = ['der', 'die', 'das', 'der/die', null];
 const SENTENCE_CHARACTERS = /^[A-Za-zÄÖÜäöüß ,.!?-]+$/;
 const FEMALE_NOTE = /\(female\b/i;
-/** A comma before one of these opens a subordinate clause (or looks as if it did). */
+/** A comma before one of these opens a subordinate clause (or looks as if it did). A1 sentences are main clauses only. */
 const SUBORDINATE = /,\s*(dass|weil|wenn|ob|welche[mnrs]?|wie|was|wo)(?!\p{L})/iu;
 
 const isObject = (v: unknown): v is Loose => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -95,6 +95,9 @@ function sentenceRules(word: Word, sentence: Sentence, spelling: Spelling, fail:
   if (sentence.tokens.map((t) => t.text).join(' ') !== sentence.de) at('the joined tokens do not give the sentence');
   if (sentence.de.trim().split(/\s+/).length > MAX_WORDS) at(`more than ${MAX_WORDS} words`);
   if (!SENTENCE_CHARACTERS.test(sentence.de)) at('a character a beginner cannot type back');
+  const english = [sentence.en, ...sentence.tokens.map((t) => t.gloss)];
+  if (!FEMALE_NOTE.test(word.en) && english.some((text) => FEMALE_NOTE.test(text))) at('"(female)" in the English, though the word\'s own English has none');
+  if (SUBORDINATE.test(sentence.de)) at('a subordinate clause: a comma before a subordinating word');
   if (sentence.tokens[sentence.target]!.lemma !== word.lemma) at(`the target token's lemma is not "${word.lemma}"`);
   if (sentence.targetPrefix !== undefined) {
     const token = sentence.tokens[sentence.targetPrefix]!;
@@ -117,14 +120,6 @@ function spell(text: string, spelling: Spelling, fail: (message: string) => void
   }
 }
 
-/** Rules for sentences made by the live AI alone, from what it got wrong in the first test. The bank is reviewed by people. */
-function liveRules(word: Word, sentence: Sentence, fail: (message: string) => void): void {
-  const at = (message: string) => fail(`"${sentence.de}": ${message}`);
-  const english = [sentence.en, ...sentence.tokens.map((t) => t.gloss)];
-  if (!FEMALE_NOTE.test(word.en) && english.some((text) => FEMALE_NOTE.test(text))) at('"(female)" in the English, though the word\'s own English has none');
-  if (SUBORDINATE.test(sentence.de)) at('a subordinate clause: a comma before a subordinating word');
-}
-
 /** The same checks for one sentence made after the build, by the live AI: `taken` holds the keys it must not repeat. */
 export function checkFreshSentence(word: Word, sentence: unknown, spelling: Spelling, taken: ReadonlySet<string>): string[] {
   const errors: string[] = [];
@@ -133,7 +128,6 @@ export function checkFreshSentence(word: Word, sentence: unknown, spelling: Spel
   if (!state.sound) return errors;
   const sound = sentence as Sentence;
   sentenceRules(word, sound, spelling, (message) => errors.push(message));
-  liveRules(word, sound, (message) => errors.push(message));
   if (taken.has(sentenceKey(sound))) errors.push(`"${sound.de}": identical to another sentence`);
   return errors;
 }
@@ -156,6 +150,8 @@ export function checkBank(files: readonly ChapterFile[], spelling: Spelling): st
       if (word.chapter !== file.chapter) fail('chapter does not match the file');
       if (!schema(word as unknown as Loose, fail)) continue;
       words.push(word);
+      // Only a female person noun (Partnerin) says "(female)". Code can hold it to die nouns; that it is a person is for the review.
+      if (FEMALE_NOTE.test(word.en) && !(word.type === 'noun' && word.article === 'die')) fail('"(female)" in the word\'s English, though it is no die noun');
       if (ids.has(word.id)) fail('id is used twice');
       ids.add(word.id);
       if (lemmas.has(word.lemma)) fail(`lemma "${word.lemma}" is already in the bank`);

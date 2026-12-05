@@ -107,6 +107,27 @@ describe('content check', () => {
     expect(broken(noun, (w) => { w.sentences[0] = sentence('Der=der *Koffer ist=sein „schwer“.'); })).toMatch(/character/);
   });
 
+  it('allows "(female)" only in the sentences of a female person noun', () => {
+    const female = (): Word => ({
+      id: 'partnerin', chapter: 1, type: 'noun', lemma: 'Partnerin', en: 'partner (female)', article: 'die', plural: 'Partnerinnen',
+      sentences: [sentence('Die=der *Partnerin ist=sein nett.', 'The partner (female) is nice.'), sentence('Wo ist=sein meine=mein *Partnerin?')],
+    });
+    expect(errors(female())).toEqual([]);
+    expect(broken(noun, (w) => { w.sentences[0]!.en = 'The suitcase (female) is heavy.'; })).toMatch(/\(female\)/);
+    expect(broken(noun, (w) => { w.sentences[0]!.tokens[1]!.gloss = 'suitcase (female)'; })).toMatch(/\(female\)/);
+    // The note cannot be bought by writing it into the English of a thing.
+    expect(broken(noun, (w) => { w.en = 'suitcase (female)'; })).toMatch(/\(female\).*die noun/);
+    expect(broken(verb, (w) => { w.en = 'to introduce (female)'; })).toMatch(/\(female\).*die noun/);
+  });
+
+  it('catches a subordinate clause: a comma before a subordinating word', () => {
+    for (const word of ['dass', 'weil', 'wenn', 'ob', 'welche', 'welcher', 'welches', 'wie', 'was', 'wo']) {
+      expect(broken(noun, (w) => { w.sentences[0] = sentence(`Der=der *Koffer fehlt,=fehlen ${word} er=er geht.=gehen`); }), word).toMatch(/subordinate/);
+    }
+    // A longer word that only begins like one of them is fine.
+    expect(broken(noun, (w) => { w.sentences[0] = sentence('Nein, wir=wir suchen=suchen den=der *Koffer.'); })).toBe('');
+  });
+
   it('catches a repeated lemma, a repeated id and a one-sided partner', () => {
     expect(errors(noun(), { ...noun(), id: 'koffer-2' }).join()).toMatch(/lemma/);
     expect(errors(noun(), noun()).join()).toMatch(/id/);

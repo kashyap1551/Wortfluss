@@ -2,7 +2,7 @@
 
 German words in real sentences, for complete beginners, with no account. **Live: <https://wortfluss-roan.vercel.app>**
 
-The word list follows the A1 textbook *Netzwerk neu* (Klett) chapter by chapter; every sentence and all English are our own. Not affiliated with Klett. Today it holds Kapitel 1: 153 words, 306 sentences.
+The word list follows the A1 textbook *Netzwerk neu* (Klett) chapter by chapter; every sentence and all English are our own. Not affiliated with Klett. Today it holds Kapitel 1 to 3: 491 words, 982 sentences.
 
 ## How a session works
 

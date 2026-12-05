@@ -64,10 +64,18 @@ natural German a native speaker would say, invented people with common names, no
 Prefer words of the chapter; keep each sentence simple. Natural, faithful English. Every token glossed in its context.
 
 **The English must lead to the German.** The learner writes the sentence from it. Say "(formal)" where Sie is meant, "(female)" where
-the noun is feminine and English hides it, and do not write "this" for *der/die/das*.
+the noun is a female person and English hides it, and do not write "this" for *der/die/das*.
+
+**Learned from the fresh-sentence test (W-5), for every sentence, bank sentences too:**
+1. The English gets "(female)" only when the word itself is a female person noun (*Partnerin*, *Lehrerin*), never for things, places or languages. (Code.)
+2. A person's name agrees with the nouns about them: *Anna ist meine Partnerin*, never *mein Partner*. (Review.)
+3. Negation says exactly what the English says: *kein Brot mehr* for "no longer … bread". (Review.)
+4. Main clauses only in A1, no exception. (Code: no comma followed by dass, weil, wenn, ob, welche, welcher, welches, wie, was or wo.
+   This also refuses a main question after a comma, such as *Hallo, wie geht es dir?*: write it another way.)
+5. The tokens join to the sentence. (Code.)
 
 **`content:check` enforces:** the schema; a lemma and gloss on every token; the target token's lemma is the word's; joined tokens give `de`;
-at most 8 words; a separated verb prefix is marked; only letters, space, `, . ! ? -`; no two identical sentences; no sentence frame (sentence minus the target) used by more than 2 words;
+at most 8 words; a separated verb prefix is marked; only letters, space, `, . ! ? -`; "(female)" in a sentence's English or glosses only if the word's English has it, and only a *die* noun's English may have it; no comma before a subordinating word (rule 4 above); no two identical sentences; no sentence frame (sentence minus the target) used by more than 2 words;
 every token, plural and participle spelled as in `dictionary-de` or listed in `spelling-allow.json` (check each addition by hand); English not empty;
 unique ids and lemmas; partners that name each other.
 
@@ -89,5 +97,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-3 (branch `w-3-live-judge`, carries W-2) put the judge on the Write card after it passed the Day-0 test (`docs/ai-eval/day0-results.md`), prepared one retry of the fresh sentences (`npm run eval:ai -- --fresh-only`, run by the owner) and added the README. W-4, on the same branch, limits the judge to the bank's own sentences and records the owner's approval of the words.
-**No screen or deploy work for fresh sentences before that retry has passed; if it fails, they are dropped.** The owner's deploy steps and the open points: `docs/HANDOFF.md`.
+Round W-5 (branch `w-5-k02-k03`) added Kapitel 2 and 3 (the bank: 491 words, 982 sentences) and made the lessons of the fresh-sentence test rules for the bank. Pull request #2 (W-2 to W-4) is merged and the live judge passed its first check (`docs/ai-eval/day0-results.md`, "Live"). The reviewer's read of the new sentences: `docs/content/K02-K03-for-review.md`.
+**No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.
