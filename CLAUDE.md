@@ -33,7 +33,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 - `src/content/` types, loader, content rules (`check.ts`). `src/ui/` screens; all visible English is in `src/ui/text.ts`.
 - `content/a1/kNN.json` one file per chapter (the source of truth; one token per line). `content/spelling-allow.json` names and words the dictionary lacks.
 - `tests/unit/`, `e2e/`. `legacy/` is v1, kept as history, not built or tested. `docs/history/` v1's documents.
-- `server/ai/` Groq client, judge, the site's rules for it (`site.ts`, served by `api/judge.ts`), fresh sentences, pacing; never imported by `src/`. `src/judge/client.ts` asks `/api/judge`. `scripts/eval/` the test run; its output goes to `eval-runs/` (ignored).
+- `server/ai/` Groq client, judge, the site's rules for it (`site.ts`, served by `api/judge.ts`), the bank sentences it may be asked about (`bank.ts`: one import for each chapter file), fresh sentences, pacing; never imported by `src/`. `src/judge/client.ts` asks `/api/judge`. `scripts/eval/` the test run; its output goes to `eval-runs/` (ignored).
 - `local/` (ignored by git) the Klett glossary extract. `scripts/glossary/` the extractor that makes it.
 
 ## Never break
@@ -89,5 +89,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-3 (branch `w-3-live-judge`, carries W-2) put the judge on the Write card after it passed the Day-0 test (`docs/ai-eval/day0-results.md`), prepared one retry of the fresh sentences (`npm run eval:ai -- --fresh-only`, run by the owner) and added the README.
+Round W-3 (branch `w-3-live-judge`, carries W-2) put the judge on the Write card after it passed the Day-0 test (`docs/ai-eval/day0-results.md`), prepared one retry of the fresh sentences (`npm run eval:ai -- --fresh-only`, run by the owner) and added the README. W-4, on the same branch, limits the judge to the bank's own sentences and records the owner's approval of the words.
 **No screen or deploy work for fresh sentences before that retry has passed; if it fails, they are dropped.** The owner's deploy steps and the open points: `docs/HANDOFF.md`.

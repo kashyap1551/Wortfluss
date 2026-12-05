@@ -1,7 +1,5 @@
 # Wortfluss
 
-*Draft, awaiting the owner's approval.*
-
 German words in real sentences, for complete beginners, with no account. **Live: <https://wortfluss-roan.vercel.app>**
 
 The word list follows the A1 textbook *Netzwerk neu* (Klett) chapter by chapter; every sentence and all English are our own. Not affiliated with Klett. Today it holds Kapitel 1: 153 words, 306 sentences.
@@ -13,7 +11,7 @@ Pick 5, 10 or 20 new words. You meet each word in a sentence, later fill it into
 ## Where AI comes in
 
 - **The sentence bank** is written by AI (Claude Code) while the site is built. Code checks every sentence, a separate review pass reads each chapter, and the reviewer (Claude, in chat) reads it before it ships. Verb tables come from code.
-- **A live judge** on the "Write the sentence" card. If your answer is not the course's sentence, a model on Groq says whether it is another right way to say it; if not, it explains the mistake in one sentence and suggests a correction. It passed a [test](docs/ai-eval/day0-results.md) first.
+- **A live judge** on the "Write the sentence" card, for the course's own sentences only: the server refuses any other. If your answer is not the course's sentence, a model on Groq says whether it is another right way to say it; if not, it explains the mistake in one sentence and suggests a correction. It passed a [test](docs/ai-eval/day0-results.md) first.
 - **Its limits:** 30 checks a day and 6 a minute per visitor, 200 a day per running instance of the server function, and Groq's own limits. At a limit, after 8 seconds or on any failure, the card says so and only the course's sentence counts.
 - AI sentences made live are **not** on the site: they failed their test once.
 

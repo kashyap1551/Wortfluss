@@ -71,7 +71,7 @@ Newest at the bottom. "W-1" marks choices made while building round W-1 that PRD
 ## W-3: the live judge
 
 - Choices the round did not state: `en` and `ref` are held to 200 characters like the answer, an empty text is refused, and the request must be `application/json` (so another site's page cannot send it without being asked first). Every refusal is 400.
-- The function does not check that `en` and `ref` come from the bank. Anyone can therefore ask it to judge their own sentences, inside the limits.
+- The function does not check that `en` and `ref` come from the bank. Anyone can therefore ask it to judge their own sentences, inside the limits. (Changed in W-4.)
 - A visitor is the SHA-256 of a random daily salt and the address in `x-forwarded-for`, which Vercel writes itself (vercel.com/docs/headers/request-headers, read 2026-12-05). The day is the UTC day. A judgement counts when the model is asked, also if it then fails.
 - The model's answer is shown only if the explanation is one sentence of at most 25 words on one line, and the better sentence is one line of at most 200 characters.
 - Groq is asked once: no waiting out a 429. A failure writes one line to the function's log with the status only, never the key, the address or the answer.
@@ -88,3 +88,13 @@ Newest at the bottom. "W-1" marks choices made while building round W-1 that PRD
 - Name agreement and negation are left to the instructions of writer and checker; the writer is now told which names are women's and which men's.
 - The new sample: seed 20261206, from the words of Kapitel 1 that the first test did not use, spread as before.
 - `npm run eval:ai -- --fresh-only` runs the retry alone. Without it the run has both parts, now with the new sample.
+
+## W-4: the judge only judges the bank's own sentences (reviewer, 2026-12-05)
+
+- Before the key goes in: `/api/judge` takes a request only if `en` and `ref` are exactly the English and German of one sentence of the content bank. Anything else gets 400, Groq is not called and no limit is used up. So nobody can use the owner's Groq allowance as a free German checker for their own sentences. The answer stays limited to 200 characters.
+- `server/ai/bank.ts` imports the chapter files themselves, so they are part of the function when it is built; nothing is read from the request or fetched. It names each file: a unit test fails if a chapter is missing. (Reading the folder at start was not chosen: Vercel would have to be told to ship the files.)
+- A page opened before a sentence was changed gets 400 for it, and the card falls back to the course's sentence.
+
+## W-4: words approved (owner, in chat)
+
+- 2026-12-05: the owner approved the W-3 words as written: the five Write-card lines, the privacy page and README.md (with the clause on the guard).

@@ -32,6 +32,15 @@ Instructions: judge version 1, hash `a3f3cbffb8bd`; fresh sentences version 1, h
 - "Anna rät, welches Buch ich nehme." breaks the main-clause rule.
 - 4 sentences failed the check "the joined tokens do not give the sentence".
 
+## The daily token limit (explained in W-4)
+
+The run counted 75,338 tokens on `openai/gpt-oss-120b`; Groq, stopping it, said 198,851 of the day's 200,000 were used.
+
+- **Likely explanation (not proven):** the allowance counts per Groq organisation and model, and the owner's other projects used the same one that day. The Pipefinch demo-drafts run (48 calls, 92,253 tokens counted, about 03:20 to 03:45 Berlin time) and the Career Co-pilot demo-bullets run (9 calls, about 03:00 to 03:10) both ran before the test. 75,338 + 92,253 = 167,591; the bullets run and differences in counting would make up the remaining 31,260.
+- **Second possibility:** the daily limit counts each request's prompt plus the most tokens it may answer with (1,000 for the judge), not what it really used. One thing speaks against it: the refused call was, by the order of the run, a fresh-sentence writer that may answer with 3,000 tokens, yet Groq's message counted it as 1,637 requested.
+- **Capacity:** about 200,000 tokens a day for that model, shared with the owner's other projects. At about 800 tokens a judgement, that is roughly 250 judgements a day when nothing else uses it.
+- Run the retry of the fresh sentences on a day with little other use.
+
 ## What follows (owner's decision in chat, 2026-12-05)
 
 - The judge goes live on `openai/gpt-oss-120b`, with the judge text unchanged (W-3).
