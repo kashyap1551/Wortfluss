@@ -200,3 +200,19 @@ Newest at the bottom. "W-1" marks choices made while building round W-1 that PRD
 - 2026-12-05 — Three deviations from the course word list, after the review: *die Kosmetik* has no plural (*Kosmetika* belongs to *das Kosmetikum*); *Skiurlaub* and *Snowboardurlaub* are written as one word, as people write them (as for *Wohnsituation*). The reviewer may overturn any of them.
 - 2026-12-05 — Kept as the course word list has them, against the review: no plural for *Art, Kultur, Weise*; *k.o.* without a space (a learner who types *k. o.* is not counted right).
 - 2026-12-05 — The token audit after the review passes now also looks for a lemma written as an inflected form; it found one (*komme*), which went back to the reviewer.
+
+## W-9: records (2026-12-05)
+
+- 2026-12-05 — Pull request #6 (W-8) was merged by the reviewer after all 6 checks passed (merge `c3432c4`).
+- 2026-12-05 — The reviewer read all 752 new sentences of Kapitel 10 to 12 and the 5 changed ones: no German error found. Two English changes: *I do not understand the statistics.* and *Can you find your way back on your own?*
+- 2026-12-05 — Live check by the reviewer (about 09:00 Berlin time, the owner’s Chrome, <https://wortfluss-roan.vercel.app>, no Groq call): `POST /api/judge` with a bank sentence of Kapitel 12 (*Ab ins Bett!*) and of Kapitel 10 (*Mein Studium dauert vier Jahre.*), each with the exact answer: 200, verdict correct (settled by code); a sentence not in the bank (*Ich bin Pilot.*): 400. The live guard knows the new chapters.
+
+## W-9: the reviewer’s calls on W-8 (2026-12-05)
+
+- 2026-12-05 — Accepted: *die Kosmetik* without a plural; *Skiurlaub* and *Snowboardurlaub* as one word; *Parfüms* and *Saisons*; *Weise* without a plural.
+- 2026-12-05 — *die Art* and *die Kultur* get their plurals, *Arten* and *Kulturen*, against the course word list.
+- 2026-12-05 — The card keeps the course’s spelling *k.o.*; *k. o.*, with the dictionary’s space, counts too in Fill and Write, and the card then shows *Written: k.o.* It is a rule of the answer check, not of one word: after the point of a single letter, a space before another single letter may be typed. One direction only. The judge’s text, shape and settings are unchanged; its code check already read both alike.
+- 2026-12-05 — A gap whose word is an abbreviation now shows the answer with its last point (*k.o.*, not *k.o*). It is known by the token’s lemma ending in that point.
+- 2026-12-05 — The typing page was not named and is unchanged: there the sentence shown is copied, *k.o.* without a space.
+- 2026-12-05 — The summary cards of *sein* and *haben* show the simple past, under the new heading *Simple past* (DRAFT in `docs/WORDING.md`). The data gives one form (`simplePast`: *war*, *hatte*) and code builds the table (`pastTable`), as for the present: verb tables are never typed out by hand. `content:check` allows the field on a verb with no prefix and no *sich*; `pastTable` refuses a form that would need another ending (such as *stand*). Only these two verbs carry it.
+
