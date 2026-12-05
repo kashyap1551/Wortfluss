@@ -1,11 +1,11 @@
 # Handoff
 
-## State (2026-12-05, round W-11, branch `w-11-new-look`, not merged)
+## State (2026-12-05, round W-12, branch `w-12-polish`, not merged)
 
-- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank, the live judge, W-9 and W-10. Pull request #8 (W-10) was merged by the reviewer (merge `83aed4c`).
+- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank, the live judge and the new look of W-11. Pull request #9 (W-11) was merged by the reviewer (merge `4e2dce0`).
 - **The A1 bank is complete:** 12 chapters, 1692 words, 3384 sentences.
-- **This branch:** a new look (`docs/rounds/W-11.md`): light and dark, new fonts served by the site, the highlighter, the river as the session's progress, the answer's panel, article chips, a sentence on the home page. Behaviour, words, data and the session engine are unchanged. Colours live in `src/tokens.css` only.
-- **For the reviewer:** look at the screenshots before merging; they were printed in the round's report and are not committed.
+- **This branch:** polish of the new look (`docs/rounds/W-12.md`): the gap is a tint of the river, the dark panels are clearer, and after Check the sentence stays in the card while the panel only says how it went.
+- **For the reviewer:** look at the screenshots before merging; they are named in the round's report and are not committed.
 - **The owner's standing go:** the reviewer merges each Wortfluss round after reading every new sentence, once all checks are green. Claude Code does not merge.
 - **Loading:** the first page's script is 30 kB (12 kB compressed) and holds no sentence; the home page then fetches Kapitel 1 (118 kB, 23 kB compressed) for its sentence. Four font files, 79 kB in all. Starting a session or the typing fetches the other chapter files.
 - **Judge text** unchanged: version 1, hash `a3f3cbffb8bd`. **Fresh sentences:** version 2, hash `664f74fdd951`; nothing of them is on the site.
