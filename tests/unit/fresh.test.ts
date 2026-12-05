@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHECKER, freshFor, freshHash, NAMES, parseCheck, parseWritten, usable, WRITER, writerRequest } from '../../server/ai/fresh.ts';
+import { CHECKER, FRESH, freshFor, freshHash, MEN, NAMES, WOMEN, parseCheck, parseWritten, usable, WRITER, writerRequest } from '../../server/ai/fresh.ts';
 import type { ChatRequest } from '../../server/ai/groq.ts';
 import { checkFreshSentence, sentenceKey } from '../../src/content/check.ts';
 import type { Sentence, Verb, Word } from '../../src/content/types.ts';
@@ -108,7 +108,28 @@ describe('fresh sentences: the code checks', () => {
     expect(problems(aufstehen, { ...sentence, targetPrefix: undefined })).toMatch(/prefix/);
   });
 
+  const withEnglish = (en: string, gloss = 'gloss') => ({ ...good, en, tokens: good.tokens.map((t) => ({ ...t, gloss })) });
+
+  it('allows "(female)" only where the word’s own English has it', () => {
+    expect(problems(koffer, withEnglish('My suitcase (female) is new.'))).toMatch(/\(female\)/);
+    expect(problems(koffer, withEnglish('My suitcase is new.', 'suitcase (Female)'))).toMatch(/\(female\)/);
+    expect(problems({ ...koffer, en: 'suitcase (female)' }, withEnglish('My suitcase (female) is new.'))).toBe('');
+  });
+
+  it('refuses a comma before a subordinating word', () => {
+    for (const word of ['dass', 'weil', 'wenn', 'ob', 'welche', 'welcher', 'welches', 'welchen', 'welchem', 'wie', 'was', 'wo', 'Wo']) {
+      const sentence = written(`Anna fragt, ${word} er kommt.`, ['Anna', 'fragen', 'x', 'er', 'Koffer'], 4);
+      expect(problems(koffer, { ...sentence, targetPrefix: undefined }), word).toMatch(/subordinate/);
+    }
+    // A comma before another word, and a question that starts with one of them, are main clauses.
+    for (const de of ['Nein, wir kommen.', 'Ja, woher kommst du?', 'Wo ist der Koffer?']) {
+      const sentence = written(de, de.split(' ').map(() => 'Koffer'), 0);
+      expect(problems(koffer, { ...sentence, targetPrefix: undefined }), de).not.toMatch(/subordinate/);
+    }
+  });
+
   it('knows every name the writer is offered', () => {
+    expect(NAMES).toEqual([...WOMEN, ...MEN]);
     for (const name of NAMES) for (const part of name.split(' ')) expect(spelling.allow.has(part) || spelling.correct(part), part).toBe(true);
   });
 });
@@ -166,6 +187,21 @@ describe('fresh sentences: what the writer is told', () => {
     expect(noun.doNotRepeat).toEqual([bankSentence.de, bankSentence.de]);
     const verb = JSON.parse(writerRequest('m', aufstehen).user).word;
     expect(verb).toMatchObject({ separablePrefix: 'auf', perfect: 'ist aufgestanden', presentTense: { du: 'stehst auf' } });
+  });
+
+  it('is at version 2 with the stricter rules of the retry', () => {
+    expect(FRESH.version).toBe('2');
+    for (const text of [WRITER.instructions, CHECKER.instructions]) {
+      for (const part of [/\(female\)/, /never for things, places or languages|a thing, a place or a language/i, /Anna ist meine Partnerin/, /kein Brot mehr/, /main clause/i]) {
+        expect(text).toMatch(part);
+      }
+      for (const name of NAMES) expect(text).toContain(name);
+    }
+    expect(CHECKER.instructions).toMatch(/word by word/i);
+    expect(CHECKER.instructions).toMatch(/whenever you are not sure/i);
+    expect(WRITER.instructions).toMatch(/"Ja,", "wir", "kaufen", "heute", "Brot\."/);
+    // The hash of the failed first test: version 2 must not be it.
+    expect(freshHash).not.toBe('beb71d5b930d');
   });
 
   it('states the rules and has one hash over both texts', () => {

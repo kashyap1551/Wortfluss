@@ -17,6 +17,9 @@ type Loose = Record<string, unknown>;
 const TYPES = ['noun', 'verb', 'adjective-adverb', 'phrase'];
 const ARTICLES = ['der', 'die', 'das', 'der/die', null];
 const SENTENCE_CHARACTERS = /^[A-Za-zÄÖÜäöüß ,.!?-]+$/;
+const FEMALE_NOTE = /\(female\b/i;
+/** A comma before one of these opens a subordinate clause (or looks as if it did). */
+const SUBORDINATE = /,\s*(dass|weil|wenn|ob|welche[mnrs]?|wie|was|wo)(?!\p{L})/iu;
 
 const isObject = (v: unknown): v is Loose => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
@@ -114,6 +117,14 @@ function spell(text: string, spelling: Spelling, fail: (message: string) => void
   }
 }
 
+/** Rules for sentences made by the live AI alone, from what it got wrong in the first test. The bank is reviewed by people. */
+function liveRules(word: Word, sentence: Sentence, fail: (message: string) => void): void {
+  const at = (message: string) => fail(`"${sentence.de}": ${message}`);
+  const english = [sentence.en, ...sentence.tokens.map((t) => t.gloss)];
+  if (!FEMALE_NOTE.test(word.en) && english.some((text) => FEMALE_NOTE.test(text))) at('"(female)" in the English, though the word\'s own English has none');
+  if (SUBORDINATE.test(sentence.de)) at('a subordinate clause: a comma before a subordinating word');
+}
+
 /** The same checks for one sentence made after the build, by the live AI: `taken` holds the keys it must not repeat. */
 export function checkFreshSentence(word: Word, sentence: unknown, spelling: Spelling, taken: ReadonlySet<string>): string[] {
   const errors: string[] = [];
@@ -122,6 +133,7 @@ export function checkFreshSentence(word: Word, sentence: unknown, spelling: Spel
   if (!state.sound) return errors;
   const sound = sentence as Sentence;
   sentenceRules(word, sound, spelling, (message) => errors.push(message));
+  liveRules(word, sound, (message) => errors.push(message));
   if (taken.has(sentenceKey(sound))) errors.push(`"${sound.de}": identical to another sentence`);
   return errors;
 }

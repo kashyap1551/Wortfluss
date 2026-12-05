@@ -1,5 +1,6 @@
 // npm run eval:ai: the Day-0 test of the live AI. It calls Groq only with both switches set in the terminal
-// (see COMMAND below) and GROQ_API_KEY in .env.local. Without both it says what it would do and calls nothing.
+// (see `command` below) and GROQ_API_KEY in .env.local. Without both it says what it would do and calls nothing.
+// With "-- --fresh-only" it runs the retry of the fresh sentences alone.
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseEnv } from 'node:util';
@@ -8,7 +9,13 @@ import { describePlan, evaluate, mayRun, type Saved, type Store } from './eval/e
 import { loadBank, loadCases } from './eval/inputs.ts';
 import { loadSpelling } from './spelling.ts';
 
-const COMMAND = 'AI_ENABLED=true AI_EVAL_GO=yes npm run eval:ai';
+const args = process.argv.slice(2);
+if (args.some((arg) => arg !== '--fresh-only')) {
+  console.error('The only option is --fresh-only. Nothing was called.');
+  process.exit(1);
+}
+const freshOnly = args.length > 0;
+const command = `AI_ENABLED=true AI_EVAL_GO=yes npm run eval:ai${freshOnly ? ' -- --fresh-only' : ''}`;
 const path = (name: string) => fileURLToPath(new URL(`../${name}`, import.meta.url));
 const runs = path('eval-runs');
 const answers = path('eval-runs/answers.jsonl');
@@ -32,13 +39,13 @@ function fileStore(): Store {
   };
 }
 
-const inputs = { cases: loadCases(), words: loadBank(), store: fileStore() };
+const inputs = { freshOnly, cases: loadCases(), words: loadBank(), store: fileStore() };
 
 if (!mayRun(process.env)) {
   describePlan({ ...inputs, print: console.log });
   console.log('');
   console.log('Nothing was called. To run it, with GROQ_API_KEY=... in .env.local, type in your own terminal:');
-  console.log(`  ${COMMAND}`);
+  console.log(`  ${command}`);
 } else {
   const file = path('.env.local');
   const key = existsSync(file) ? parseEnv(readFileSync(file, 'utf8')).GROQ_API_KEY : undefined;

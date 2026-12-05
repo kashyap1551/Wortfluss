@@ -35,6 +35,8 @@ export interface Store {
 }
 
 export interface Inputs {
+  /** The retry of part 2 on its own (W-3). */
+  freshOnly?: boolean;
   cases: readonly JudgeCase[];
   words: readonly Word[];
   store: Store;
@@ -61,10 +63,12 @@ const OUTPUT_TOKENS: Record<string, number> = { [JUDGE.schema.name]: 300, [WRITE
 const estimate = (request: ChatRequest) =>
   Math.ceil((request.system.length + request.user.length + JSON.stringify(request.schema).length) / 4) + OUTPUT_TOKENS[request.schema.name]!;
 
+const judgeModels = (inputs: Inputs): string[] => (inputs.freshOnly ? [] : JUDGE_MODELS);
+
 /** The calls still to be made. A sentence not yet written is counted with a stand-in for its check. */
 function pending(inputs: Inputs): ChatRequest[] {
   const saved = new Map(inputs.store.records.map((r) => [r.key, r]));
-  const judging = JUDGE_MODELS.flatMap((model) => inputs.cases.filter((c) => !decideByCode(c)).map((c) => judgeRequest(model, c)));
+  const judging = judgeModels(inputs).flatMap((model) => inputs.cases.filter((c) => !decideByCode(c)).map((c) => judgeRequest(model, c)));
   const fresh = pickWords(inputs.words).flatMap((word) => {
     const write = writerRequest(MODELS.main, word);
     const guess = checkerRequest(MODELS.main, word.sentences[0]!.de, word.sentences[0]!.en);
@@ -87,12 +91,12 @@ export function describePlan(inputs: Inputs): void {
   let minutes = 0;
   let tokens = 0;
   print('Wortfluss Day-0 test of the live AI (PRD §4)');
-  print(`Judge instructions: version ${JUDGE.version}, hash ${judgeHash}`);
+  if (!inputs.freshOnly) print(`Judge instructions: version ${JUDGE.version}, hash ${judgeHash}`);
   print(`Fresh sentence and grammar check instructions: version ${FRESH.version}, hash ${freshHash}`);
-  print(`Part 1: ${cases.length} judge cases on ${JUDGE_MODELS.join(' and ')}; code decides ${byCode} of them without a call.`);
+  if (!inputs.freshOnly) print(`Part 1: ${cases.length} judge cases on ${JUDGE_MODELS.join(' and ')}; code decides ${byCode} of them without a call.`);
   print(`Part 2: ${pickWords(inputs.words).length} Kapitel 1 words (seed ${SEED}), 2 new sentences each, written and checked on ${MODELS.main}.`);
   print(`Already finished and not asked again: ${store.records.length} calls.`);
-  for (const model of JUDGE_MODELS) {
+  for (const model of inputs.freshOnly ? [MODELS.main] : JUDGE_MODELS) {
     const own = requests.filter((r) => r.model === model);
     const size = own.reduce((sum, r) => sum + estimate(r), 0);
     const limits = LIMITS[model]!;
@@ -245,6 +249,7 @@ async function freshPart(deps: Deps, ask: Ask): Promise<Result['fresh']> {
   print('');
   print(`Usable sentences: ${good}/${total} (bar: at least ${LEAST_USABLE})`);
   if (outcome === 'COUNT MET') print('Part 2 passes only if the reviewer, reading every usable sentence, finds no real German error.');
+  if (outcome === 'FAIL') print('This was the retry: fresh sentences are dropped (record it in PRD.md and docs/DECISIONS.md).');
   return { outcome, usable: good, total };
 }
 
@@ -253,7 +258,7 @@ export async function evaluate(deps: Deps): Promise<Result> {
   describePlan(deps);
   const { ask, stopped } = caller(deps);
   const judged: Result['judge'] = [];
-  for (const model of JUDGE_MODELS) judged.push(await judgePart(deps, model, ask));
+  for (const model of judgeModels(deps)) judged.push(await judgePart(deps, model, ask));
   const fresh = await freshPart(deps, ask);
   const finished = !stopped() && fresh.outcome !== 'NOT FINISHED' && judged.every((j) => j.outcome !== 'NOT FINISHED');
 
@@ -262,11 +267,11 @@ export async function evaluate(deps: Deps): Promise<Result> {
   print(`${'part'.padEnd(7)}${'model'.padEnd(22)}${'result'.padEnd(14)}detail`);
   for (const j of judged) print(`${'judge'.padEnd(7)}${j.model.padEnd(22)}${j.outcome.padEnd(14)}${j.detail}`);
   print(`${'fresh'.padEnd(7)}${MODELS.main.padEnd(22)}${fresh.outcome.padEnd(14)}usable ${fresh.usable}/${fresh.total}, then the reviewer's read`);
-  for (const model of JUDGE_MODELS) {
+  for (const model of deps.freshOnly ? [MODELS.main] : JUDGE_MODELS) {
     const own = deps.store.records.filter((r) => r.model === model);
     print(`${model}: ${own.length} calls and ${count(own.reduce((sum, r) => sum + r.tokens, 0))} tokens in all saved runs`);
   }
-  print(`Instruction hashes: judge ${judgeHash}, fresh ${freshHash}`);
+  print(`Instruction hashes: ${deps.freshOnly ? '' : `judge ${judgeHash}, `}fresh ${freshHash}`);
   if (!finished) print('NOT FINISHED: run the same command again; finished calls are not asked again.');
   return { finished, judge: judged, fresh };
 }

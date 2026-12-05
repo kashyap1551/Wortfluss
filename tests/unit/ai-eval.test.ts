@@ -6,7 +6,7 @@ import { WRITER } from '../../server/ai/fresh.ts';
 import { RateLimitError, GroqError, type ChatRequest } from '../../server/ai/groq.ts';
 import { JUDGE } from '../../server/ai/judge.ts';
 import { evaluate, mayRun, MODELS, type Saved } from '../../scripts/eval/evaluate.ts';
-import { pickWords } from '../../scripts/eval/sample.ts';
+import { firstSample, pickWords, SEED } from '../../scripts/eval/sample.ts';
 import { loadBank, loadCases } from '../../scripts/eval/inputs.ts';
 import { loadSpelling } from '../../scripts/spelling.ts';
 
@@ -26,12 +26,12 @@ describe('the eval switches', () => {
   });
 
   /** Runs the real script, with any network call turned into a crash. */
-  const run = (extra: Record<string, string>) => {
+  const run = (extra: Record<string, string>, ...args: string[]) => {
     const env = { ...process.env, ...extra };
     delete env.AI_EVAL_GO;
     if (!('AI_ENABLED' in extra)) delete env.AI_ENABLED;
     const block = 'data:text/javascript,globalThis.fetch=()=>{console.log("NETWORK CALL");process.exit(99)}';
-    return spawnSync(process.execPath, ['--import', block, 'scripts/ai-eval.ts'], { cwd: root, env, encoding: 'utf8' });
+    return spawnSync(process.execPath, ['--import', block, 'scripts/ai-eval.ts', ...args], { cwd: root, env, encoding: 'utf8' });
   };
 
   it('the script only says what it would do without both', () => {
@@ -45,6 +45,18 @@ describe('the eval switches', () => {
       expect(result.stdout).toMatch(/minutes/);
       expect(result.stdout).not.toMatch(/NETWORK CALL/);
     }
+  });
+
+  it('can plan the fresh retry alone, and refuses an unknown word', () => {
+    const only = run({}, '--fresh-only');
+    expect(only.status, only.stderr).toBe(0);
+    expect(only.stdout).toMatch(/Nothing was called/);
+    expect(only.stdout).toMatch(/npm run eval:ai -- --fresh-only/);
+    expect(only.stdout).toMatch(/version 2/);
+    expect(only.stdout).not.toMatch(/Part 1|openai\/gpt-oss-20b|NETWORK CALL/);
+    const typo = run({}, '--fresh');
+    expect(typo.status).toBe(1);
+    expect(typo.stderr).toMatch(/--fresh-only/);
   });
 
   it('is never started by a test, a check or the workflow', () => {
@@ -61,6 +73,15 @@ describe('the sample of part 2', () => {
   it('is 20 different words, the same every time', () => {
     expect(new Set(picked.map((w) => w.id)).size).toBe(20);
     expect(pickWords(words).map((w) => w.id)).toEqual(picked.map((w) => w.id));
+  });
+
+  it('has a new seed and none of the words of the first test', () => {
+    expect(SEED).not.toBe(20261205);
+    const first = firstSample(words);
+    expect(first.map((w) => w.lemma)).toEqual(expect.arrayContaining(['Spanisch', 'mitsprechen', 'nicht', 'guten Tag', 'ciao', 'guten Morgen']));
+    expect(first).toHaveLength(20);
+    expect(picked.filter((w) => first.includes(w))).toEqual([]);
+    expect(picked.every((w) => w.chapter === 1)).toBe(true);
   });
 
   it('is spread over the types, with a separable verb', () => {
@@ -95,11 +116,11 @@ function standIn(mistake: (id: string, model: string) => boolean = () => false) 
   });
 }
 
-function setup(send: ReturnType<typeof standIn>, records: Saved[] = []) {
+function setup(send: ReturnType<typeof standIn>, records: Saved[] = [], freshOnly = false) {
   const lines: string[] = [];
   let time = Date.UTC(2026, 11, 5);
   const store = { records, add: (record: Saved) => { records.push(record); } };
-  const go = () => evaluate({ cases, words, spelling, send, store, now: () => time, sleep: async (ms) => { time += ms; }, print: (line) => lines.push(line) });
+  const go = () => evaluate({ freshOnly, cases, words, spelling, send, store, now: () => time, sleep: async (ms) => { time += ms; }, print: (line) => lines.push(line) });
   return { go, lines, records, text: () => lines.join('\n') };
 }
 
@@ -153,6 +174,18 @@ describe('the eval run', () => {
     expect(s.text()).toMatch(/shown: no/);
     expect(s.text()).toMatch(/Haus\./);
     expect(s.text()).toMatch(/= gloss/);
+  });
+
+  it('runs the fresh retry alone: no judge call, 60 calls, and says what a failure means', async () => {
+    const send = standIn();
+    const s = setup(send, [], true);
+    const result = await s.go();
+    expect(send).toHaveBeenCalledTimes(60);
+    expect(send.mock.calls.some(([request]) => request.system === JUDGE.instructions)).toBe(false);
+    expect(result).toMatchObject({ finished: true, judge: [], fresh: { outcome: 'FAIL', total: 40 } });
+    expect(s.text()).toMatch(/Expected: 60 calls/);
+    expect(s.text()).toMatch(/fresh sentences are dropped/);
+    expect(s.text()).not.toMatch(/Part 1|gpt-oss-20b/);
   });
 
   it('does not ask a finished case again', async () => {
