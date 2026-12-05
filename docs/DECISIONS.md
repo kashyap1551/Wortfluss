@@ -121,3 +121,29 @@ Newest at the bottom. "W-1" marks choices made while building round W-1 that PRD
 - 2026-12-05 — The compact format used to write the chapters stayed a temporary script again: the JSON is the only source.
 - 2026-12-05 — Against the review's suggestion, *Theater-Festival* keeps its hyphen and *Bauzeit, Frühling, Herbst* keep no plural: the course word list has it so.
 - 2026-12-05 — The browser tests read every chapter file, in the order the app loads them.
+
+## W-6: records (2026-12-05)
+
+- Pull request #3 (W-5) was merged by the reviewer on the owner's go (merge `b3d6455`). The reviewer read all 676 new Kapitel 2 and 3 sentences and the 8 rewritten Kapitel 1 sentences: no German error found. One note of style (*Die meisten Lehrer hier sind weiblich*; *Lehrkräfte* would be more natural) was left.
+
+## W-6: a fairer comma rule (reviewer)
+
+- 2026-12-05 — A comma before a W-word is allowed in a direct question after a short opener. Chosen while building it: the opener is one or two words before the first such comma, each one of *Entschuldigung, Hallo, Ja, Nein, Bitte, Okay, Tschüs, Danke* or a token glossed "(name)"; the W-words are *wie, was, wo* and *welche…* (*dass, weil, wenn, ob* never pass); the next token is a present-tense form of a verb of the bank, or of one that follows no rule (*sein, haben*, the modals…); no comma follows.
+- 2026-12-05 — It stays strict where it cannot know: other openers (*Hi, Hey, Guten Morgen*), a verb that is neither in the bank nor irregular, and *wie viel …* or *welche Farbe …* (no verb right after the W-word) are still refused.
+- 2026-12-05 — The check is the one fresh sentences go through too, so they are loosened in the same way; their instructions and hash are unchanged. For a fresh sentence only the word itself and the irregular verbs count as known.
+- 2026-12-05 — *Entschuldigung, wo ist der Bahnhof?* is back in Kapitel 1.
+
+## W-6: é typed as e (reviewer)
+
+- 2026-12-05 — "e" where the sentence has é counts as correct, and the exact spelling is shown, in Fill, Write and typing. Not the other way round, and no other accent. The reason is keyboard access, not German knowledge, as for ß and ss. No é key was added. é is allowed in a sentence (the only accented letter beside the umlauts).
+- 2026-12-05 — *Café* is now taught in Kapitel 2. Because the judge's code check is the same one, "Cafe" also settles a Write answer there without a call. The judge's text, shape and settings are unchanged.
+
+## W-6: Kapitel 4, 5 and 6
+
+- 2026-12-05 — Where the course gives a noun two articles (*Cola, Joghurt, Keks, Sandwich*), the noun carries both (`die/das`, `der/das`); a sentence uses one of them.
+- 2026-12-05 — Left out as before: grammar terms, function words and classroom material; here also *Mindmap, Assoziation, thematisch, Wortgruppe, Pantomime, Ratebild*, the particle *denn*, *Co* and *Extra-*. *gerne* and *länger* count as forms of *gern* and *lang*. The reason for every row is in `docs/content/K04-left-out.md` to `K06-left-out.md`.
+- 2026-12-05 — The row *zu Mittag essen* is taught as the phrase *zu Mittag*; *da sein* is a phrase, met with a modal verb; *los sein* is a phrase whose gap is *los*. *Uhr* is a noun (clock; o’clock). *Achtung* is a noun without an article.
+- 2026-12-05 — Only derived pairs are partners (*Chef/Chefin, Techniker/Technikerin, Kunde/Kundin*), not *Mutter/Vater* and the like.
+- 2026-12-05 — *halbe Stunde* has the plural *halben Stunden*, because the card shows it after *die*.
+- 2026-12-05 — Against the review, the perfect of *möchten* stays *hat gemocht* and *Beisl* stays its own plural: the course word list has both. The reviewer may overturn either.
+- 2026-12-05 — Formal *Sie* has the lemma *Sie*, and a city is glossed by its English name, as in Kapitel 1 to 3.

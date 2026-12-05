@@ -41,7 +41,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 1. `local/` is never committed, never quoted in a document, and none of the glossary's English or example sentences goes into the site.
    Use it only for which word belongs to which chapter, and for grammar facts (article, plural, verb forms).
 2. Nothing moves on by itself. Every card waits for the learner.
-3. Answer checking is lenient on case, spaces and final punctuation, and accepts ae/oe/ue/ss for ä/ö/ü/ß (that direction only, then shows the exact spelling). Never lenient on the word itself.
+3. Answer checking is lenient on case, spaces and final punctuation, and accepts ae/oe/ue/ss for ä/ö/ü/ß and e for é (that direction only, then shows the exact spelling), in Fill, Write and typing alike. The reason is keyboard access, not German knowledge: many keyboards lack these letters. Never lenient on the word itself.
 4. Verb tables come from code (`conjugate`), never typed per word and never from AI.
 5. No accounts, tracking, analytics or ads. No paid service. The only run-time call is the Write card's `/api/judge`; no key ever reaches the browser. The judge's text, shape and settings are pinned by hash: change them only on purpose, with a new test.
 6. A word is learned in a sentence. A verb is met in a sentence with its form in use.
@@ -49,7 +49,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 ## Content rules
 
 **Data** (`src/content/types.ts`): id, chapter, type (`noun`, `verb`, `adjective-adverb`, `phrase`), lemma, our own English;
-nouns: article (`null` for names used without one) and plural form (`null` if none, `pluralOnly` for die USA);
+nouns: article (`null` for names used without one; two, such as `der/das`, where both are said) and plural form (`null` if none, `pluralOnly` for die USA);
 verbs: infinitive, separable prefix, auxiliary, participle, er-form; optional gendered `partner`;
 two sentences, each with `de`, `en`, `tokens` (text with punctuation, lemma, English gloss), `target`, and `targetPrefix` for a separated prefix.
 A phrase learned as a unit is one token ("auf Wiedersehen").
@@ -71,11 +71,13 @@ the noun is a female person and English hides it, and do not write "this" for *d
 2. A person's name agrees with the nouns about them: *Anna ist meine Partnerin*, never *mein Partner*. (Review.)
 3. Negation says exactly what the English says: *kein Brot mehr* for "no longer … bread". (Review.)
 4. Main clauses only in A1, no exception. (Code: no comma followed by dass, weil, wenn, ob, welche, welcher, welches, wie, was or wo.
-   This also refuses a main question after a comma, such as *Hallo, wie geht es dir?*: write it another way.)
+   One thing passes, a direct question after a short opener, as in *Ja, wo bist du?*: before the comma only one or two of Entschuldigung, Hallo, Ja, Nein, Bitte, Okay, Tschüs, Danke or a name
+   (a token glossed "(name)"), after it wie, was, wo or welche…, at once a present-tense verb of the bank or one that follows no rule (sein, haben, the modals…), and no further comma.
+   Code cannot see a subordinate clause without these words, such as *Ich glaube, das ist richtig*: the review must.)
 5. The tokens join to the sentence. (Code.)
 
 **`content:check` enforces:** the schema; a lemma and gloss on every token; the target token's lemma is the word's; joined tokens give `de`;
-at most 8 words; a separated verb prefix is marked; only letters, space, `, . ! ? -`; "(female)" in a sentence's English or glosses only if the word's English has it, and only a *die* noun's English may have it; no comma before a subordinating word (rule 4 above); no two identical sentences; no sentence frame (sentence minus the target) used by more than 2 words;
+at most 8 words; a separated verb prefix is marked; only the letters A to Z, ä, ö, ü, ß and é, space, `, . ! ? -`; "(female)" in a sentence's English or glosses only if the word's English has it, and only a *die* noun's English may have it; no comma before a subordinating word, save the opener question (rule 4 above); no two identical sentences; no sentence frame (sentence minus the target) used by more than 2 words;
 every token, plural and participle spelled as in `dictionary-de` or listed in `spelling-allow.json` (check each addition by hand); English not empty;
 unique ids and lemmas; partners that name each other.
 
@@ -97,5 +99,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-5 (branch `w-5-k02-k03`) added Kapitel 2 and 3 (the bank: 491 words, 982 sentences) and made the lessons of the fresh-sentence test rules for the bank. Pull request #2 (W-2 to W-4) is merged and the live judge passed its first check (`docs/ai-eval/day0-results.md`, "Live"). The reviewer's read of the new sentences: `docs/content/K02-K03-for-review.md`.
+Round W-6 (branch `w-6-k04-k06`) added Kapitel 4, 5 and 6 (the bank: 915 words, 1830 sentences), lets e count for é, and lets a direct question follow a short opener in a sentence. Pull request #3 (W-5) is merged. The reviewer's read of the new sentences: `docs/content/K04-K06-for-review.md`.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.

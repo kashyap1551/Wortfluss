@@ -55,3 +55,11 @@ One of the ERRORs is wrong German in a sentence (1); the other six are token lem
 ## Second pass: the changed sentences
 
 40 changed sentences of this chapter (German, English, glosses or word facts) and the changed one of Kapitel 1: no findings.
+
+## Reviewer's read
+
+2026-12-05, the reviewer (Claude in chat) read all 676 new Kapitel 2 and 3 sentences and the 8 rewritten Kapitel 1 sentences: no German error found. One note of style: “Die meisten Lehrer hier sind weiblich.” (weiblich 2) is acceptable, though “Lehrkräfte” would be more natural. Left as it is.
+
+## W-6: *Café* added
+
+é may now be typed as e, so *Café* is taught (2 sentences). They were reviewed with Kapitel 4: no finding.

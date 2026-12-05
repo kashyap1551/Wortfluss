@@ -89,3 +89,7 @@ The two new code checks found 8 sentences: 7 with "(female)" on a word that is n
 | Japan 1 | "(female)" | Meine Kollegin kommt aus Japan. / My colleague (female) comes from Japan. | Meine Tante kommt aus Japan. / My aunt comes from Japan. |
 
 The changed sentences went to the subagent that reviewed Kapitel 2: 1 STYLE finding (fragen 2, the English first written, "The woman asks about the way."), fixed; the second pass had no findings.
+
+## W-6: one sentence put back
+
+The comma rule now lets a direct question follow a short opener, so *Entschuldigung* 1 is again "Entschuldigung, wo ist der Bahnhof?" / "Excuse me, where is the station?". Read again with Kapitel 4: no finding.
