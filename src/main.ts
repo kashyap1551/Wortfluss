@@ -5,6 +5,7 @@ import { Session } from './engine/session.ts';
 import './styles.css';
 import { choose } from './ui/choose.ts';
 import { home } from './ui/home.ts';
+import { privacy } from './ui/privacy.ts';
 import { sessionScreen } from './ui/session.ts';
 import { summary } from './ui/summary.ts';
 import { TEXT } from './ui/text.ts';
@@ -44,6 +45,9 @@ function render(): void {
     if (!session || session.current) return location.replace('#/');
     nodes = summary(session);
     title = TEXT.summaryTitle;
+  } else if (route === 'privacy') {
+    nodes = privacy();
+    title = TEXT.privacyTitle;
   } else if (route === 'typing') {
     const screen = typing(rng(newSeed()));
     nodes = screen.nodes;

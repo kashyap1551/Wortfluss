@@ -17,6 +17,6 @@ export function home(): HTMLElement[] {
         h('a', { class: 'button', href: '#/typing' }, TEXT.startTyping),
       ),
     ),
-    h('footer', {}, h('p', {}, TEXT.footer)),
+    h('footer', {}, h('p', {}, TEXT.footer), h('p', {}, h('a', { href: '#/privacy' }, TEXT.privacyTitle))),
   ];
 }

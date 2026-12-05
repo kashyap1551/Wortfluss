@@ -233,3 +233,128 @@ test('typing for 1 minute ends in the list of sentences typed', async ({ page })
   await expect(page.locator('main')).not.toContainText(/wpm|accuracy|score/i);
   await checkScreen(page, 'time up');
 });
+
+/** Plays a session rightly up to its first Write card. */
+async function toWriteCard(page: Page) {
+  await page.goto(`/?seed=${SEED}#/learn`);
+  await page.getByRole('radio', { name: '5' }).check();
+  await page.getByRole('button', { name: 'Start' }).click();
+  for (let turn = 0; turn < 40; turn++) {
+    const found = await currentCard(page);
+    if (found.kind === 'write') return found;
+    if (found.kind === 'meet') {
+      await page.getByRole('button', { name: 'Got it' }).click();
+      continue;
+    }
+    await fillIn(page, found.answers);
+    await page.getByRole('button', { name: 'Next' }).click();
+  }
+  throw new Error('no Write card came up');
+}
+
+/** Stands in for /api/judge, so no browser test needs the network. Returns what was sent. */
+async function judgeSays(page: Page, status: number, body: object) {
+  const sent: unknown[] = [];
+  await page.route('**/api/judge', (route) => {
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({ status, json: body });
+  });
+  return sent;
+}
+
+const NOT_AVAILABLE = 'The AI check is not available right now, so only the exact sentence counts.';
+const OTHER = 'Das ist ein anderer Satz.';
+
+test('Write: the judge accepts another right way to say it', async ({ page }) => {
+  const sent = await judgeSays(page, 200, { verdict: 'correct' });
+  const { card, sentence, word } = await toWriteCard(page);
+  await expect(card).toContainText('Your answer is sent to Groq, an AI service, to be judged. Wortfluss stores nothing.');
+  await checkScreen(page, 'write card with the privacy line');
+  expect(sent, 'no Meet or Fill card asks the judge').toEqual([]);
+
+  await fillIn(page, [OTHER]);
+  await expect(card.locator('.verdict')).toHaveText('Correct. That is another right way to say it.');
+  await expect(card.locator('.result .sentence')).toHaveText(sentence.de);
+  await expect(card).not.toContainText('comes back');
+  await expect(page.getByRole('button', { name: 'Next' })).toBeFocused();
+  expect(sent).toEqual([{ en: sentence.en, ref: sentence.de, answer: OTHER }]);
+  await checkScreen(page, 'another right way');
+  // Nothing moves on by itself.
+  await expect(card).toHaveAttribute('data-word', word.id);
+});
+
+test('Write: a wrong answer gets the explanation, a suggestion by AI and the course’s sentence', async ({ page }) => {
+  const explanation = 'The verb needs another ending here.';
+  const better = 'Das ist ein besserer Satz.';
+  await judgeSays(page, 200, { verdict: 'wrong', explanation, better });
+  const { card, sentence } = await toWriteCard(page);
+  await fillIn(page, [OTHER]);
+  await expect(card.locator('.verdict')).toHaveText('Not quite.');
+  const text = (await card.locator('.result').innerText()).replace(/\s+/g, ' ');
+  const order = ['Not quite.', `You wrote: ${OTHER}`, explanation, `Suggested by AI: ${better}`, `The answer: ${sentence.de}`].map((part) => text.indexOf(part));
+  expect(order, text).toEqual([...order].sort((a, b) => a - b));
+  expect(order[0], text).toBeGreaterThanOrEqual(0);
+  expect(order, text).not.toContain(-1);
+  await expect(card.locator('.result .sentence')).toHaveText(sentence.de);
+  await expect(card).toContainText('comes back');
+  await expect(card).not.toContainText(NOT_AVAILABLE);
+  await checkScreen(page, 'wrong with an explanation');
+});
+
+for (const [name, status] of [['a limit', 429], ['a failure', 502], ['no function at all', 404]] as const) {
+  test(`Write: at ${name} only the exact sentence counts, and the card says so`, async ({ page }) => {
+    await judgeSays(page, status, { error: 'x' });
+    const { card, sentence } = await toWriteCard(page);
+    await fillIn(page, [OTHER]);
+    await expect(card.locator('.verdict')).toContainText(`Not quite. The answer: ${sentence.de}`);
+    await expect(card).toContainText(NOT_AVAILABLE);
+    await expect(card).toContainText('comes back');
+    await expect(card).not.toContainText('Suggested by AI');
+    await checkScreen(page, `fallback at ${name}`);
+  });
+}
+
+test('Write: while the judge is thinking the card waits; the exact sentence never asks', async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((done) => (release = done));
+  let calls = 0;
+  await page.route('**/api/judge', async (route) => {
+    calls += 1;
+    await held;
+    await route.fulfill({ json: { verdict: 'correct' } });
+  });
+  const { card } = await toWriteCard(page);
+  await fillIn(page, [OTHER]);
+  await expect(card).toContainText('Checking your answer…');
+  await expect(page.getByRole('button', { name: 'Check' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Show answer' })).toBeDisabled();
+  await card.locator('input').press('Enter');
+  await checkScreen(page, 'checking');
+  release();
+  await expect(card.locator('.verdict')).toContainText('Correct.');
+  await expect(card).not.toContainText('Checking your answer');
+  expect(calls).toBe(1);
+
+  await page.getByRole('button', { name: 'Next' }).click();
+  const next = await toWriteCard(page);
+  await fillIn(page, next.answers);
+  await expect(next.card.locator('.verdict')).toHaveText('Correct.');
+  expect(calls).toBe(1);
+});
+
+test('the privacy line leads to the privacy page in a new tab, and the session stays', async ({ page }) => {
+  const { card } = await toWriteCard(page);
+  await card.locator('input').fill('Das ist');
+  const [tab] = await Promise.all([page.waitForEvent('popup'), card.getByRole('link', { name: 'Privacy' }).click()]);
+  await expect(tab.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
+  await expect(tab.locator('main')).toContainText('the English sentence, the course’s German sentence and your answer');
+  await expect(tab.locator('main')).toContainText('“Your Data in GroqCloud”, read on 5 December 2026');
+  await expect(tab.locator('main')).toContainText('By default, Groq does not retain customer data for inference requests.');
+  await checkScreen(tab, 'privacy');
+  await tab.close();
+  await expect(card.locator('input')).toHaveValue('Das ist');
+
+  await page.goto('/');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeFocused();
+});

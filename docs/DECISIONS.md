@@ -8,6 +8,7 @@ Newest at the bottom. "W-1" marks choices made while building round W-1 that PRD
 - 2026-12-05 — **Stack.** Vite + TypeScript, no UI framework, static output; Vitest, Playwright with axe, ESLint; exact versions.
 - 2026-12-05 — **Licensing** (PRD §6). The glossary file stays on the owner's computer. Only the syllabus and grammar facts are used; sentences and English are our own; the site says it is not affiliated with Klett. The owner decided to follow the book. Not legal advice.
 - 2026-12-05 — **A1 first, A2 later**, because the A2 glossary's layout breaks the extractor.
+- 2026-12-05 — **Live AI** (owner's decision in chat). A model on Groq judges what the learner types and writes fresh sentences for later tests; checked bank sentences for every first meeting, code checks plus an AI grammar check, a label, daily limits and a fallback. PRD §2–§4, §6. W-2 builds only the test.
 
 ## W-1: session
 
@@ -38,3 +39,62 @@ Newest at the bottom. "W-1" marks choices made while building round W-1 that PRD
 
 - v1's `package.json` and lock file were removed, not moved to `legacy/`, so jsdom and its `ws` warning are gone. v1's tests are not runnable; git history has the setup.
 - "No edits outside this folder" cannot be one deny rule (a deny would cover this folder too). The committed rules name home folders; `.claude/settings.local.json` (not committed, so no private folder names are published) names the owner's other Desktop folders. Claude Code also asks before any other edit outside the project.
+
+## W-2: Groq limits and models (read 2026-12-05)
+
+- Pages: `console.groq.com/docs/rate-limits`, `/docs/models`, `/docs/deprecations`, `/docs/reasoning`, `/docs/structured-outputs`.
+- Rate-limits page, per model, as requests a minute / requests a day / tokens a minute / tokens a day: `openai/gpt-oss-120b` 30 / 1,000 / 8,000 / 200,000; `openai/gpt-oss-20b` the same; `qwen/qwen3.8-27b` the same; `openai/gpt-oss-safeguard-20b` 3 / 1,000 / 2,000 / 200,000. Limits count per organisation; cached tokens do not count; a 429 carries `retry-after` in seconds.
+- **Not certain:** the page's text calls this table the base limits of the Developer plan, and shows no readable Free table. The models page shows 250,000 tokens and 1,000 requests a minute (Developer) for the gpt-oss models. We pace by the lower numbers (`server/ai/pace.ts`). The owner's real limits are on `console.groq.com/settings/limits`.
+- Models page, text models: production `openai/gpt-oss-120b`, `openai/gpt-oss-20b` (also still lists `llama-3.1-8b-instant` and `llama-3.3-70b-versatile`, "contact sales"); preview `qwen/qwen3.8-27b`, `openai/gpt-oss-safeguard-20b`, `minimaxai/minimax-m2.7`, `meta-models/muse-spark-open`. The deprecations page: the two Llama models were shut down for free and developer use on 2026-08-16.
+- **Second judge model: `openai/gpt-oss-20b`.** The round asked for one with a larger daily limit; the rate-limits page lists no chat model with a larger one than `gpt-oss-120b` (the Llama 8B that had one is gone). `gpt-oss-20b` is a production model (Qwen is a preview), has its own daily allowance beside the 120b's, costs about half per token on a paid plan, and takes the same strict JSON answers.
+
+## W-2: the AI layer and the test
+
+- Answers are asked for with a strict JSON schema, reasoning left out of the reply. Reasoning effort: judge low (a learner waits for it), writer and checker medium.
+- A 429 is waited out as told, at most twice. A wait over 120 s, or a message naming the daily limit, stops that model for the run.
+- Code decides an empty answer (wrong) and the bank sentence itself, ignoring case, spaces and all punctuation, umlauts spelled out included (correct). This settles 5 of the 20 correct cases; the test runs the judge as the site would, so the model is asked 37 cases.
+- A broken answer from the model counts against it in the test, whichever verdict was expected. On the site it would mean the normal check.
+- The sentence count of an explanation is judged by code; a quoted German sentence inside it does not count. Over 25 words is reported but is not part of the bar.
+- Fresh sentences: writer and checker share one version and one hash. The writer gets a fixed list of invented names, the grammar facts (verb forms from `conjugate`) and the two bank sentences not to repeat. The frame rule (a sentence shape for at most 2 words) is not applied to them.
+- New content rule, for the bank too: a separable verb whose prefix stands apart must mark it (`targetPrefix`). The bank already did.
+- Test sample: seed 20261205, 8 nouns, 5 verbs (one at least separable), 4 adjectives/adverbs, 3 phrases.
+- A finished call is saved in `eval-runs/answers.jsonl` under a hash of the whole request, so a change of instructions, model or input asks again. For a completely new run, move `eval-runs/` away.
+- Part 2 is never reported as PASS by the script: at best "COUNT MET", until the reviewer has read the sentences.
+- The switches are read from the terminal only; `.env.local` is read for `GROQ_API_KEY` alone, and only when both switches are set.
+
+
+## W-3: what the Day-0 test decided (owner, in chat, 2026-12-05)
+
+- The judge passed on `openai/gpt-oss-120b` and failed on `openai/gpt-oss-20b`. Fresh sentences failed. Results: `docs/ai-eval/day0-results.md`.
+- **The judge goes live. Fresh sentences get one retry with stricter rules; if they fail again, they are dropped.**
+
+## W-3: the live judge
+
+- Choices the round did not state: `en` and `ref` are held to 200 characters like the answer, an empty text is refused, and the request must be `application/json` (so another site's page cannot send it without being asked first). Every refusal is 400.
+- The function does not check that `en` and `ref` come from the bank. Anyone can therefore ask it to judge their own sentences, inside the limits. (Changed in W-4.)
+- A visitor is the SHA-256 of a random daily salt and the address in `x-forwarded-for`, which Vercel writes itself (vercel.com/docs/headers/request-headers, read 2026-12-05). The day is the UTC day. A judgement counts when the model is asked, also if it then fails.
+- The model's answer is shown only if the explanation is one sentence of at most 25 words on one line, and the better sentence is one line of at most 200 characters.
+- Groq is asked once: no waiting out a 429. A failure writes one line to the function's log with the status only, never the key, the address or the answer.
+- The browser stops at 30 checks a day (UTC), counted in `localStorage`. This one number is the only thing kept; the privacy page says so.
+- While the judge is asked, the card shows "Checking your answer…" and its buttons are off.
+- The privacy page is `#/privacy`. The link on the Write card opens it in a new tab, so the session is not lost. The home footer links to it too.
+- The privacy page names Groq's page by title and date without its address, so that the built site holds no "groq.com" (a test). The address: `console.groq.com/docs/your-data`.
+- `tsconfig.json` has `rewriteRelativeImportExtensions`. Without it Vercel's build succeeds and the function fails to start, because the compiled files still import `.ts` files (seen with `vercel build`, CLI 68.6.0, on 2026-12-05; with it the built function loaded and answered). `tests/unit/function.test.ts` holds this.
+- `package.json` asks for Node `24.x` instead of `>=24`: Vercel reads this field, and an open range would likely give a newer major than the one the project uses.
+
+## W-3: the retry of fresh sentences (instructions version 2, hash `664f74fdd951`)
+
+- Code checks added for fresh sentences only (the bank is reviewed by people): "(female)" in the English or in a gloss only if the word's own English has it; no comma before dass, weil, wenn, ob, welche, welcher, welches, wie, was or wo, also welchen and welchem. The second check also refuses a main clause such as "Hallo, wie geht es dir?".
+- Name agreement and negation are left to the instructions of writer and checker; the writer is now told which names are women's and which men's.
+- The new sample: seed 20261206, from the words of Kapitel 1 that the first test did not use, spread as before.
+- `npm run eval:ai -- --fresh-only` runs the retry alone. Without it the run has both parts, now with the new sample.
+
+## W-4: the judge only judges the bank's own sentences (reviewer, 2026-12-05)
+
+- Before the key goes in: `/api/judge` takes a request only if `en` and `ref` are exactly the English and German of one sentence of the content bank. Anything else gets 400, Groq is not called and no limit is used up. So nobody can use the owner's Groq allowance as a free German checker for their own sentences. The answer stays limited to 200 characters.
+- `server/ai/bank.ts` imports the chapter files themselves, so they are part of the function when it is built; nothing is read from the request or fetched. It names each file: a unit test fails if a chapter is missing. (Reading the folder at start was not chosen: Vercel would have to be told to ship the files.)
+- A page opened before a sentence was changed gets 400 for it, and the card falls back to the course's sentence.
+
+## W-4: words approved (owner, in chat)
+
+- 2026-12-05: the owner approved the W-3 words as written: the five Write-card lines, the privacy page and README.md (with the clause on the guard).

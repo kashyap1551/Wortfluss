@@ -17,6 +17,9 @@ type Loose = Record<string, unknown>;
 const TYPES = ['noun', 'verb', 'adjective-adverb', 'phrase'];
 const ARTICLES = ['der', 'die', 'das', 'der/die', null];
 const SENTENCE_CHARACTERS = /^[A-Za-zÄÖÜäöüß ,.!?-]+$/;
+const FEMALE_NOTE = /\(female\b/i;
+/** A comma before one of these opens a subordinate clause (or looks as if it did). */
+const SUBORDINATE = /,\s*(dass|weil|wenn|ob|welche[mnrs]?|wie|was|wo)(?!\p{L})/iu;
 
 const isObject = (v: unknown): v is Loose => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
@@ -28,14 +31,42 @@ export function frameOf(sentence: Sentence): string {
     .join(' ');
 }
 
-function schema(word: Loose, fail: (message: string) => void): boolean {
-  let sound = true;
-  const need = (ok: boolean, message: string) => {
+/** The text of a sentence as it counts when two are compared: no punctuation, no case. */
+export const sentenceKey = (sentence: Sentence): string =>
+  sentence.tokens.map((t) => bare(t.text).toLocaleLowerCase('de-DE')).join(' ');
+
+type Need = (ok: boolean, message: string) => void;
+
+function needing(fail: (message: string) => void) {
+  const state = { sound: true };
+  const need: Need = (ok, message) => {
     if (!ok) {
-      sound = false;
+      state.sound = false;
       fail(message);
     }
   };
+  return { state, need };
+}
+
+function sentenceShape(s: unknown, need: Need): void {
+  if (!isObject(s) || !Array.isArray(s.tokens) || !s.tokens.every(isObject)) {
+    need(false, 'a sentence needs de, en, tokens and target');
+    return;
+  }
+  need(isText(s.de), 'German sentence is missing');
+  need(isText(s.en), 'English of a sentence is missing');
+  for (const t of s.tokens as Loose[]) {
+    need(isText(t.text), 'a token has no text');
+    need(isText(t.lemma), `token "${String(t.text)}" has no lemma`);
+    need(isText(t.gloss), `token "${String(t.text)}" has no gloss`);
+  }
+  const inside = (i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < (s.tokens as unknown[]).length;
+  need(inside(s.target), 'target index is outside the sentence');
+  need(s.targetPrefix === undefined || (inside(s.targetPrefix) && s.targetPrefix !== s.target), 'prefix index is wrong');
+}
+
+function schema(word: Loose, fail: (message: string) => void): boolean {
+  const { state, need } = needing(fail);
   need(isText(word.id) && /^[a-z0-9-]+$/.test(word.id), 'id must be lower-case letters, digits and hyphens');
   need(TYPES.includes(word.type as string), `type must be one of ${TYPES.join(', ')}`);
   need(isText(word.lemma), 'lemma is missing');
@@ -55,23 +86,8 @@ function schema(word: Loose, fail: (message: string) => void): boolean {
   }
   need(Array.isArray(word.sentences) && word.sentences.length === 2, 'a word needs exactly two sentences');
   if (!Array.isArray(word.sentences)) return false;
-  for (const s of word.sentences as unknown[]) {
-    if (!isObject(s) || !Array.isArray(s.tokens) || !s.tokens.every(isObject)) {
-      need(false, 'a sentence needs de, en, tokens and target');
-      continue;
-    }
-    need(isText(s.de), 'German sentence is missing');
-    need(isText(s.en), 'English of a sentence is missing');
-    for (const t of s.tokens as Loose[]) {
-      need(isText(t.text), 'a token has no text');
-      need(isText(t.lemma), `token "${String(t.text)}" has no lemma`);
-      need(isText(t.gloss), `token "${String(t.text)}" has no gloss`);
-    }
-    const inside = (i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < (s.tokens as unknown[]).length;
-    need(inside(s.target), 'target index is outside the sentence');
-    need(s.targetPrefix === undefined || (inside(s.targetPrefix) && s.targetPrefix !== s.target), 'prefix index is wrong');
-  }
-  return sound;
+  for (const sentence of word.sentences as unknown[]) sentenceShape(sentence, need);
+  return state.sound;
 }
 
 function sentenceRules(word: Word, sentence: Sentence, spelling: Spelling, fail: (message: string) => void): void {
@@ -85,6 +101,11 @@ function sentenceRules(word: Word, sentence: Sentence, spelling: Spelling, fail:
     if (word.type !== 'verb' || token.lemma !== word.lemma || bare(token.text) !== word.prefix) {
       at('the prefix token is not the prefix of this verb');
     }
+  } else if (word.type === 'verb' && word.prefix) {
+    // Without the index the prefix stands apart unmarked, and Fill would give it away.
+    if (!bare(sentence.tokens[sentence.target]!.text).toLocaleLowerCase('de-DE').startsWith(word.prefix)) {
+      at('the separated prefix is not marked');
+    }
   }
   for (const token of sentence.tokens) spell(bare(token.text), spelling, at);
 }
@@ -94,6 +115,27 @@ function spell(text: string, spelling: Spelling, fail: (message: string) => void
   for (const word of text.split(' ')) {
     if (!known(word) && !(word.includes('-') && word.split('-').every(known))) fail(`spelling: "${word}" is not in the dictionary`);
   }
+}
+
+/** Rules for sentences made by the live AI alone, from what it got wrong in the first test. The bank is reviewed by people. */
+function liveRules(word: Word, sentence: Sentence, fail: (message: string) => void): void {
+  const at = (message: string) => fail(`"${sentence.de}": ${message}`);
+  const english = [sentence.en, ...sentence.tokens.map((t) => t.gloss)];
+  if (!FEMALE_NOTE.test(word.en) && english.some((text) => FEMALE_NOTE.test(text))) at('"(female)" in the English, though the word\'s own English has none');
+  if (SUBORDINATE.test(sentence.de)) at('a subordinate clause: a comma before a subordinating word');
+}
+
+/** The same checks for one sentence made after the build, by the live AI: `taken` holds the keys it must not repeat. */
+export function checkFreshSentence(word: Word, sentence: unknown, spelling: Spelling, taken: ReadonlySet<string>): string[] {
+  const errors: string[] = [];
+  const { state, need } = needing((message) => errors.push(message));
+  sentenceShape(sentence, need);
+  if (!state.sound) return errors;
+  const sound = sentence as Sentence;
+  sentenceRules(word, sound, spelling, (message) => errors.push(message));
+  liveRules(word, sound, (message) => errors.push(message));
+  if (taken.has(sentenceKey(sound))) errors.push(`"${sound.de}": identical to another sentence`);
+  return errors;
 }
 
 export function checkBank(files: readonly ChapterFile[], spelling: Spelling): string[] {
@@ -131,7 +173,7 @@ export function checkBank(files: readonly ChapterFile[], spelling: Spelling): st
 
       for (const sentence of word.sentences) {
         sentenceRules(word, sentence, spelling, fail);
-        const key = sentence.tokens.map((t) => bare(t.text).toLocaleLowerCase('de-DE')).join(' ');
+        const key = sentenceKey(sentence);
         if (sentences.has(key)) fail(`"${sentence.de}": identical to another sentence`);
         sentences.add(key);
         const frame = frameOf(sentence);

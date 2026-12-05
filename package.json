@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "vite",
@@ -15,6 +15,7 @@
     "test": "vitest run",
     "content:check": "node scripts/content-check.ts",
     "verify": "node scripts/verify.ts",
+    "eval:ai": "node scripts/ai-eval.ts",
     "e2e": "playwright test"
   },
   "devDependencies": {
