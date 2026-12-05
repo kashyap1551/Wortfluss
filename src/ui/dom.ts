@@ -20,3 +20,11 @@ export function button(label: string, props: Props = {}): HTMLButtonElement {
   });
   return element;
 }
+
+/** Makes a drawing element. All the drawings are decoration: what they say is also said in words or in a value. */
+export function svg(tag: string, props: Record<string, string> = {}, ...children: Node[]): SVGElement {
+  const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(props)) element.setAttribute(key, value);
+  element.append(...children);
+  return element;
+}

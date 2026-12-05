@@ -2,6 +2,7 @@ import { loadBank } from './content/load.ts';
 import { drawWords } from './engine/draw.ts';
 import { rng } from './engine/random.ts';
 import { Session } from './engine/session.ts';
+import './tokens.css';
 import './styles.css';
 import { choose } from './ui/choose.ts';
 import { home } from './ui/home.ts';
@@ -17,6 +18,8 @@ const app = document.querySelector<HTMLElement>('#app')!;
 const given = Number(new URLSearchParams(location.search).get('seed'));
 const seeds = rng(given || Date.now());
 const newSeed = () => Math.floor(seeds() * 2 ** 31);
+/** The home page's sentence has a stream of its own, so that looking at the home page changes no session. */
+const heroes = rng((given || Date.now()) + 1);
 
 let session: Session | null = null;
 let leave: (() => void) | null = null;
@@ -60,9 +63,9 @@ function render(): void {
     leave = screen.leave;
     title = TEXT.typingTitle;
   } else {
-    nodes = home();
+    nodes = home(heroes);
   }
-  document.title = title ? `${title} · ${TEXT.appName}` : TEXT.appName;
+  document.title = title ? `${title} – ${TEXT.appName}` : TEXT.appName;
   app.replaceChildren(...nodes);
   window.scrollTo(0, 0);
   // A new screen starts at its heading; the session focuses its own card.

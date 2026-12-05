@@ -4,9 +4,10 @@ import type { Sentence, Word } from '../content/types.ts';
 import { checkSentence, written, type Verdict } from '../engine/answer.ts';
 import type { Card, Session } from '../engine/session.ts';
 import { judgeClient, type Opinion } from '../judge/client.ts';
-import { button, h } from './dom.ts';
+import { button, h, svg } from './dom.ts';
 import { wordFacts } from './facts.ts';
 import { header } from './header.ts';
+import { river, type River } from './river.ts';
 import { nextId, sentenceView } from './sentence.ts';
 import { TEXT } from './text.ts';
 import { PLAIN_TYPING, umlautKeys } from './umlauts.ts';
@@ -15,8 +16,8 @@ import { PLAIN_TYPING, umlautKeys } from './umlauts.ts';
 const askJudge = judgeClient();
 
 export function sessionScreen(session: Session, finished: () => void): HTMLElement[] {
-  const progress = h('progress', { 'aria-label': TEXT.progressLabel });
-  const stage = h('main', {});
+  const stream = river(TEXT.progressLabel);
+  const stage = h('main', { class: 'session' });
 
   const show = () => {
     const card = session.current;
@@ -25,22 +26,21 @@ export function sessionScreen(session: Session, finished: () => void): HTMLEleme
       stage.replaceChildren();
       return finished();
     }
-    progress.max = session.progress.total;
-    progress.value = session.progress.passed;
+    stream.set(session.progress.passed, session.progress.total);
     const word = wordById(card.wordId);
     const sentence = word.sentences[card.sentence]!;
     const advance = (passed: boolean) => {
       session.answer(passed);
       show();
     };
-    const view = card.kind === 'meet' ? meetCard(word, sentence, () => advance(true)) : testCard(card, sentence, advance);
+    const view = card.kind === 'meet' ? meetCard(word, sentence, () => advance(true)) : testCard(card, sentence, advance, stream);
     stage.replaceChildren(view.element);
     window.scrollTo(0, 0);
     view.focus.focus({ preventScroll: true });
   };
 
   queueMicrotask(show);
-  return [header(progress), stage];
+  return [header(stream.element), stage];
 }
 
 interface View {
@@ -48,15 +48,18 @@ interface View {
   focus: HTMLElement;
 }
 
-function cardShell(card: Pick<Card, 'kind' | 'wordId' | 'sentence'>, title: string, ...children: Node[]): HTMLElement {
+/** The card: a sheet with the task on it, and under it what follows (the button of a Meet card, the answer's panel). */
+function cardShell(card: Pick<Card, 'kind' | 'wordId' | 'sentence'>, title: string, task: Node[], ...after: Node[]): HTMLElement {
   const id = nextId('card');
   return h(
     'article',
     { class: 'card', 'aria-labelledby': id, 'data-kind': card.kind, 'data-word': card.wordId, 'data-sentence': String(card.sentence) },
-    h('h1', { id, class: 'card-title' }, title),
-    ...children,
+    h('div', { class: 'sheet' }, h('h1', { id, class: 'card-title' }, title), ...task),
+    ...after,
   );
 }
+
+const tick = () => svg('svg', { class: 'tick', viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, svg('path', { d: 'M4.5 12.5l5 5 10-11' }));
 
 function meetCard(word: Word, sentence: Sentence, done: () => void): View {
   const english = h('p', { class: 'english', id: nextId('english') }, sentence.en);
@@ -64,10 +67,10 @@ function meetCard(word: Word, sentence: Sentence, done: () => void): View {
   german.id = nextId('german');
   const facts = h('div', { class: 'facts' }, ...wordFacts(word));
   const go = button(TEXT.gotIt, { class: 'primary big', 'aria-describedby': `${german.id} ${english.id}`, onclick: done });
-  return { element: cardShell({ kind: 'meet', wordId: word.id, sentence: 0 }, TEXT.meetTitle, german, english, facts, go), focus: go };
+  return { element: cardShell({ kind: 'meet', wordId: word.id, sentence: 0 }, TEXT.meetTitle, [german, english, facts], go), focus: go };
 }
 
-function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => void): View {
+function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => void, stream: River): View {
   const fill = card.kind === 'fill';
   const title = card.review ? TEXT.reviewTitle : fill ? TEXT.fillTitle : TEXT.writeTitle;
   const english = h('p', { class: fill ? 'english' : 'english large', id: nextId('english') }, sentence.en);
@@ -137,6 +140,11 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
       : [];
     const describes = [message, ...judged].map((node) => node.id).join(' ');
     const next = button(TEXT.next, { class: 'primary big', 'aria-describedby': describes, onclick: () => advance(passed) });
+    if (passed) {
+      message.prepend(tick());
+      stream.ripple();
+    }
+    result.className = `result ${passed ? 'is-right' : 'is-wrong'}`;
     result.replaceChildren(
       message,
       ...(!passed && typed ? [h('p', { class: 'typed' }, `${TEXT.youWrote} `, h('span', { lang: 'de' }, typed))] : []),
@@ -179,10 +187,10 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
         else void consult(verdict);
       },
     },
-    ...(fill ? [english, ...german] : [english, ...fields]),
+    ...(fill ? [...german, english] : [english, ...fields]),
     ...(notice ? [notice] : []),
     keys,
     actions,
   );
-  return { element: cardShell(card, title, form, result), focus: fields[0]! };
+  return { element: cardShell(card, title, [form], result), focus: fields[0]! };
 }

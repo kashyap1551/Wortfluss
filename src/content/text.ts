@@ -8,3 +8,10 @@ export const answerOf = (token: Token): string => {
   const word = bare(token.text);
   return token.lemma === `${word}.` ? token.lemma : word;
 };
+
+/** A token's text in three: what stands before the word, the word (which the highlighter marks), and what stands after. */
+export const around = (token: Token): [before: string, word: string, after: string] => {
+  const word = answerOf(token);
+  const at = token.text.indexOf(word);
+  return [token.text.slice(0, at), word, token.text.slice(at + word.length)];
+};

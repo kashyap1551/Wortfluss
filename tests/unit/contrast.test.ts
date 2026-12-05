@@ -1,42 +1,36 @@
+/** The colours of the look (round W-11): every pair the page uses, in both themes, against WCAG AA. */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { PAIRS, ratio, themes } from '../colours.ts';
 
-const css = readFileSync(new URL('../../src/styles.css', import.meta.url), 'utf8');
-
-function token(name: string): string {
-  const hex = css.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
-  if (!hex) throw new Error(`no colour --${name}`);
-  return hex;
-}
-
-function luminance(hex: string): number {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-}
-
-function ratio(a: string, b: string): number {
-  const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (high! + 0.05) / (low! + 0.05);
-}
+const source = (name: string) => readFileSync(new URL(`../../src/${name}`, import.meta.url), 'utf8');
+const both = themes(source('tokens.css'));
 
 describe('colours', () => {
-  it('keeps the chalkboard look', () => {
-    expect([token('board'), token('chalk'), token('accent')].map((c) => c.toUpperCase())).toEqual(['#2B2E2E', '#F0EDE4', '#E8C468']);
+  it('has the colours of the design, light and dark', () => {
+    const named = ['paper', 'surface', 'ink', 'ink-soft', 'line', 'river', 'yolk', 'moss', 'ember'];
+    expect(named.map((n) => both.light[n])).toEqual(['#F6F8FD', '#FFFFFF', '#14213D', '#4A5675', '#DCE2F0', '#2F5BEA', '#FFD23F', '#1F9D6B', '#E8772E']);
+    expect([...named, 'der', 'die', 'das'].map((n) => both.dark[n])).toEqual(['#0E1530', '#16204A', '#EEF2FF', '#AAB4D4', '#26335F', '#7C9CFF', '#FFD23F', '#4CCB94', '#FF9F5A', '#7C9CFF', '#FF7AA5', '#4CCB94']);
+    expect([both.light.der, both.light.die]).toEqual(['#2F5BEA', '#D6336C']);
   });
 
-  it.each(['chalk', 'accent', 'dim', 'right', 'wrong'])('--%s text reads on the board (at least 4.5:1)', (name) => {
-    expect(ratio(token(name), token('board'))).toBeGreaterThanOrEqual(4.5);
-    expect(ratio(token(name), token('panel'))).toBeGreaterThanOrEqual(4.5);
+  it('names every colour in both themes', () => {
+    expect(Object.keys(both.dark).sort()).toEqual(Object.keys(both.light).sort());
   });
 
-  it('control borders stand out from the board (at least 3:1)', () => {
-    expect(ratio(token('edge'), token('board'))).toBeGreaterThanOrEqual(3);
+  describe.each(['light', 'dark'] as const)('%s', (theme) => {
+    it.each(PAIRS)('%s on %s, at least %s:1 (%s)', (front, back, least) => {
+      expect(ratio(both[theme][front]!, both[theme][back]!)).toBeGreaterThanOrEqual(least);
+    });
   });
 
-  it('dark text reads on the accent button', () => {
-    expect(ratio(token('board'), token('accent'))).toBeGreaterThanOrEqual(4.5);
+  it('is written down in one file only', () => {
+    const styles = source('styles.css');
+    expect(styles.match(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/g) ?? []).toEqual([]);
+    expect(styles).not.toMatch(/(?:color|background)\s*:\s*(?:white|black|red|green|blue|yellow|orange|grey|gray)\b/);
+  });
+
+  it('writes no label in capitals', () => {
+    expect(source('styles.css')).not.toMatch(/text-transform\s*:\s*uppercase/);
   });
 });

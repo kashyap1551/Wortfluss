@@ -1,0 +1,69 @@
+/*
+ * The colours, type and shapes of the look (round W-11), light and dark. No colour is written anywhere else.
+ * tests/unit/contrast.test.ts holds every pair the page puts together against WCAG AA.
+ */
+:root {
+  color-scheme: light dark;
+
+  --paper: #F6F8FD;       /* the page: a cool white */
+  --surface: #FFFFFF;     /* cards */
+  --ink: #14213D;         /* text: a deep navy */
+  --ink-soft: #4A5675;    /* secondary text */
+  --line: #DCE2F0;        /* borders of cards */
+  --river: #2F5BEA;       /* primary: buttons, progress, links */
+  --yolk: #FFD23F;        /* the highlighter and the focus ring */
+  --moss: #1F9D6B;        /* correct */
+  --ember: #E8772E;       /* not quite */
+
+  /* The articles, on the article chip only. das is darker than moss, so that white reads on it. */
+  --der: #2F5BEA;
+  --die: #D6336C;
+  --das: #157A52;
+
+  --on-river: #FFFFFF;
+  --on-yolk: #14213D;
+  --on-article: #FFFFFF;
+  --edge: #737E9F;        /* borders that must be seen: fields and gaps */
+  --river-edge: #1D3FA8;  /* the lower edge of a primary button */
+  --moss-tint: #E3F5ED;
+  --moss-ink: #11654A;
+  --ember-tint: #FDF0E5;
+  --ember-ink: #9C480B;
+  --slot: #FFF2BF;        /* the empty gap */
+  --focus-halo: #14213D;  /* a dark line around the yellow focus ring, which alone is too pale on white */
+
+  --display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --sentence-size: clamp(1.75rem, 6vw, 2.75rem);
+
+  --round-card: 24px;
+  --round-button: 14px;
+  --round-input: 12px;
+  --round-pill: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0E1530;
+    --surface: #16204A;
+    --ink: #EEF2FF;
+    --ink-soft: #AAB4D4;
+    --line: #26335F;
+    --river: #7C9CFF;
+    --moss: #4CCB94;
+    --ember: #FF9F5A;
+    --der: #7C9CFF;
+    --die: #FF7AA5;
+    --das: #4CCB94;
+    --on-river: #0E1530;
+    --on-article: #0E1530;
+    --edge: #7886BA;
+    --river-edge: #4663C2;
+    --moss-tint: #12353F;
+    --moss-ink: #4CCB94;
+    --ember-tint: #33283C;
+    --ember-ink: #FF9F5A;
+    --slot: #38373F;
+    --focus-halo: #FFD23F;
+  }
+}

@@ -33,5 +33,5 @@ export function choose(start: (count: number) => Promise<void>): HTMLElement[] {
     submit,
     failed,
   );
-  return [header(), h('main', {}, form)];
+  return [header(), h('main', { class: 'choose' }, form)];
 }
