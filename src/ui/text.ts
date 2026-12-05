@@ -4,7 +4,7 @@ export const TEXT = {
   tagline: 'Learn German words in real sentences. No account.',
   startLearning: 'Start learning',
   typingTitle: 'Learn German by typing',
-  typingLine: 'A minute or two of calm typing: simple German sentences with their English.',
+  typingLine: 'A minute or two of calm typing: simple German sentences with their English, and a few single words at the end.',
   startTyping: 'Start typing',
   footer: 'The word list follows the textbook Netzwerk neu A1 (Klett). Wortfluss is not affiliated with Klett.',
 
@@ -63,10 +63,11 @@ export const TEXT = {
   timeLeft: 'Time left',
   typeLabel: 'Type the German sentence',
   nextSentence: 'Next sentence:',
-  sentenceDone: 'Press Space or Enter for the next sentence.',
+  wordsStart: 'Last seconds: single words.',
   timesUp: 'Time’s up',
   typedTitle: 'Sentences you typed',
   typedNone: 'No full sentence this time.',
+  typedWordsTitle: 'Words you typed',
   typeAgain: 'Type again',
 
   privacyTitle: 'Privacy',

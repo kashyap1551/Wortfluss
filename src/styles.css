@@ -209,6 +209,8 @@ input[type='text'].typing-field { position: absolute; inset: 0; width: 100%; hei
 .word { display: inline-block; white-space: nowrap; }
 .letter { white-space: pre-wrap; border-bottom: 3px solid transparent; }
 .letter.pending, .letter.partial { color: var(--ink-soft); }
+/* A mark that is not typed: quieter than the letters still to come. The sentence is large type. */
+.letter.skipped { color: var(--edge); }
 .letter.right { color: var(--ink); }
 .letter.wrong { color: var(--ember-ink); border-bottom-color: var(--ember-ink); }
 .letter.partial { border-bottom: 3px dotted var(--river); }
@@ -217,6 +219,8 @@ input[type='text'].typing-field { position: absolute; inset: 0; width: 100%; hei
 .typed-list .tile { margin-bottom: 1rem; }
 .typed-list .sentence { font-size: 1.5rem; }
 .typed-list .english { margin: 0; }
+.typing .words { margin-top: 0.5rem; }
+.typing h2 ~ h2 { margin-top: 2rem; }
 
 /* Privacy: a comfortable measure. */
 #app:has(> .privacy) > header, .privacy { max-width: 36rem; }

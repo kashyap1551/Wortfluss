@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { bare } from '../src/content/text.ts';
+import { bare, headword } from '../src/content/text.ts';
 import type { ChapterFile, Word } from '../src/content/types.ts';
 import { drawWords } from '../src/engine/draw.ts';
-import { rng } from '../src/engine/random.ts';
+import { rng, shuffle } from '../src/engine/random.ts';
 
 /** Every chapter file, in the order the app loads them (src/content/load.ts). */
 const chapters = new URL('../content/a1/', import.meta.url);
@@ -197,7 +197,25 @@ test('an umlaut key puts its letter at the cursor, and ae is accepted with the e
   throw new Error('no Fill card with an umlaut came up');
 });
 
-test('typing for 1 minute ends in the list of sentences typed', async ({ page }) => {
+/** What the typing page draws for ?seed=, computed the same way as src/main.ts and src/typing/run.ts. */
+function typingDraw(seed: number) {
+  const random = rng(Math.floor(rng(seed)() * 2 ** 31));
+  return { sentences: shuffle(bank.flatMap((w) => w.sentences), random), words: shuffle(bank, random) };
+}
+
+/** What a learner types: no punctuation, and the keys of an English keyboard. */
+const keysFor = (de: string) => de.replace(/[.,!?:;…]/g, '').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/é/g, 'e');
+
+async function startTyping(page: Page, seed: number) {
+  await page.clock.install();
+  await page.goto(`/?seed=${seed}#/typing`);
+  await page.getByRole('button', { name: '1 minute' }).click();
+  const target = page.locator('#typing-target');
+  await expect(target).not.toHaveText(''); // the sentences are fetched when the typing starts
+  return { target, field: page.getByRole('textbox', { name: 'Type the German sentence' }) };
+}
+
+test('typing for 1 minute: each next sentence comes by itself, and the end lists those finished', async ({ page }) => {
   await page.clock.install();
   await page.goto('/?seed=5#/typing');
   await checkScreen(page, 'typing choice');
@@ -209,23 +227,32 @@ test('typing for 1 minute ends in the list of sentences typed', async ({ page })
   await expect(timer).toHaveText('1:00'); // not started before the first key
 
   const target = page.locator('#typing-target');
-  await expect(target).not.toHaveText(''); // the sentences are fetched when the typing starts
-  const first = (await target.textContent())!;
+  const [one, two, three] = typingDraw(5).sentences as [Word['sentences'][number], Word['sentences'][number], Word['sentences'][number]];
+  await expect(target).toHaveText(one.de);
   await page.keyboard.type('#');
   await expect(page.locator('.letter.wrong')).toHaveCount(1);
   await page.keyboard.press('Backspace');
   await expect(page.locator('.letter.wrong')).toHaveCount(0);
-  await page.keyboard.type(first.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss'));
-  await expect(page.locator('.letter.right')).toHaveCount([...first].length);
-  await checkScreen(page, 'typing');
-  await page.keyboard.press('Space');
-  await expect(target).not.toHaveText(first);
-  await expect(field).toHaveValue('');
 
-  const second = (await target.textContent())!;
-  await page.keyboard.type(second);
+  await page.keyboard.type(keysFor(one.de).slice(0, -1));
+  await expect(page.locator('.letter.wrong')).toHaveCount(0);
+  await expect(target).toHaveText(one.de);
+  await checkScreen(page, 'typing');
+  // The last letter: no space, no Enter.
+  await page.keyboard.type(keysFor(one.de).slice(-1));
+  await expect(target).toHaveText(two.de);
+  await expect(field).toHaveValue('');
+  // What a learner used to ending a line may still type: nothing of the new one goes wrong.
+  await page.keyboard.type('. ');
   await page.keyboard.press('Enter');
-  await expect(target).not.toHaveText(second);
+  await expect(field).toHaveValue('');
+  await expect(page.locator('.letter.wrong')).toHaveCount(0);
+  await expect(page.locator('.note')).toHaveText('');
+
+  // Typed with its punctuation, a sentence is right as well.
+  await page.keyboard.type(two.de);
+  await expect(target).toHaveText(three.de);
+  await expect(field).toHaveValue('');
   await page.keyboard.type('x');
 
   await page.clock.runFor(30_000);
@@ -234,10 +261,78 @@ test('typing for 1 minute ends in the list of sentences typed', async ({ page })
   await expect(page.getByRole('heading', { level: 1, name: 'Time’s up' })).toBeVisible();
   const list = page.locator('ol.typed-list > li');
   await expect(list).toHaveCount(2);
-  await expect(list.nth(0).locator('.sentence')).toHaveText(first);
-  await expect(list.nth(1).locator('.sentence')).toHaveText(second);
+  await expect(list.nth(0).locator('.sentence')).toHaveText(one.de);
+  await expect(list.nth(1).locator('.sentence')).toHaveText(two.de);
+  await expect(page.getByRole('heading', { name: 'Words you typed' })).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText(/wpm|accuracy|score/i);
   await checkScreen(page, 'time up');
+});
+
+test('punctuation is shown, jumped over, and right if typed all the same', async ({ page }) => {
+  const seed = Array.from({ length: 5000 }, (_, i) => i + 1).find((s) => /^[A-Za-z ]+, [A-Za-z ]+\?$/.test(typingDraw(s).sentences[0]!.de))!;
+  const { target } = await startTyping(page, seed);
+  const sentence = typingDraw(seed).sentences[0]!.de;
+  await expect(target).toHaveText(sentence);
+  const skipped = page.locator('.letter.skipped');
+  await expect(skipped).toHaveText([',', '?']);
+
+  const before = sentence.slice(0, sentence.indexOf(','));
+  await page.keyboard.type(before);
+  expect(await page.locator('.letter.caret').textContent()).toBe(' ');
+  await page.keyboard.type(',');
+  await expect(skipped).toHaveText(['?']);
+  await expect(page.locator('.letter.right')).toHaveCount(before.length + 1);
+  await expect(page.locator('.letter.wrong')).toHaveCount(0);
+});
+
+test('in the last 15% of the time, the sentence is finished and then single words come', async ({ page }) => {
+  const seed = Array.from({ length: 500 }, (_, i) => i + 1).find((s) => {
+    const word = typingDraw(s).words[0]!;
+    return word.type === 'noun' && word.article !== null;
+  })!;
+  const { sentences, words } = typingDraw(seed);
+  const { target, field } = await startTyping(page, seed);
+  const note = page.locator('.note');
+  const upcoming = page.locator('.upcoming');
+
+  // 11 seconds left: still a sentence after this one.
+  await page.keyboard.type(keysFor(sentences[0]!.de).slice(0, 1));
+  await page.clock.runFor(49_000);
+  await page.keyboard.type(keysFor(sentences[0]!.de).slice(1));
+  await expect(target).toHaveText(sentences[1]!.de);
+  await expect(upcoming).toContainText(sentences[2]!.de);
+
+  // 8 seconds left: the sentence on screen stays, and no further one is announced.
+  await page.clock.runFor(3000);
+  await expect(upcoming).toHaveText('');
+  await expect(target).toHaveText(sentences[1]!.de);
+  await expect(note).toHaveText('');
+  await page.keyboard.type(keysFor(sentences[1]!.de));
+
+  const typed = words.slice(0, 3);
+  for (const [i, word] of typed.entries()) {
+    await expect(target).toHaveText(headword(word));
+    await expect(page.locator('#typing-english')).toHaveText(word.en);
+    await expect(note).toHaveText('Last seconds: single words.');
+    await expect(upcoming).toHaveText('');
+    if (i === 0) await checkScreen(page, 'typing words');
+    await page.keyboard.type(keysFor(headword(word)).toUpperCase());
+  }
+  await expect(target).toHaveText(headword(words[3]!));
+  await expect(field).toHaveValue('');
+  await page.keyboard.type(keysFor(headword(words[3]!)).slice(0, 1));
+
+  await page.clock.runFor(10_000);
+  await expect(page.getByRole('heading', { level: 1, name: 'Time’s up' })).toBeVisible();
+  await expect(page.locator('ol.typed-list > li .sentence')).toHaveText([sentences[0]!.de, sentences[1]!.de]);
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Sentences you typed', 'Words you typed']);
+  const tiles = page.locator('ul.words > li.tile');
+  await expect(tiles).toHaveCount(3);
+  expect(await tiles.evaluateAll((all) => all.map((li) => li.getAttribute('data-word')))).toEqual(typed.map((w) => w.id));
+  const noun = typed[0] as Extract<Word, { type: 'noun' }>;
+  await expect(tiles.first().locator('.headword .chip')).toHaveText(noun.article!);
+  await expect(tiles.first().locator('.meaning')).toHaveText(noun.en);
+  await checkScreen(page, 'time up with words');
 });
 
 test('e typed for é counts, and the card shows how it is written', async ({ page }) => {
