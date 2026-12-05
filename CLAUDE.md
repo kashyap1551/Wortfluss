@@ -30,7 +30,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 ## Where things are
 
 - `src/engine/` session engine, word draw, answer check, seeded random. No DOM. `src/grammar/verbs.ts` verb tables. `src/typing/match.ts`.
-- `src/content/` types, loader, content rules (`check.ts`). `src/ui/` screens; all visible English is in `src/ui/text.ts`.
+- `src/content/` types, loader (each chapter is its own file, fetched when a session or the typing needs the words), content rules (`check.ts`). `src/ui/` screens; all visible English is in `src/ui/text.ts`.
 - `content/a1/kNN.json` one file per chapter (the source of truth; one token per line). `content/spelling-allow.json` names and words the dictionary lacks.
 - `tests/unit/`, `e2e/`. `legacy/` is v1, kept as history, not built or tested. `docs/history/` v1's documents.
 - `server/ai/` Groq client, judge, the site's rules for it (`site.ts`, served by `api/judge.ts`), the bank sentences it may be asked about (`bank.ts`: one import for each chapter file), fresh sentences, pacing; never imported by `src/`. `src/judge/client.ts` asks `/api/judge`. `scripts/eval/` the test run; its output goes to `eval-runs/` (ignored).
@@ -50,8 +50,9 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 
 **Data** (`src/content/types.ts`): id, chapter, type (`noun`, `verb`, `adjective-adverb`, `phrase`), lemma, our own English;
 nouns: article (`null` for names used without one; two, such as `der/das`, where both are said) and plural form (`null` if none, `pluralOnly` for die USA);
-verbs: infinitive, separable prefix, auxiliary, participle, er-form; optional gendered `partner`;
-two sentences, each with `de`, `en`, `tokens` (text with punctuation, lemma, English gloss), `target`, and `targetPrefix` for a separated prefix.
+verbs: infinitive, separable prefix, auxiliary, participle, er-form (a verb with no perfect of its own, *möchten*, has `null` for both and `pastInstead`, the form said instead); optional gendered `partner`;
+two sentences, each with `de`, `en`, `tokens` (text with punctuation, lemma, English gloss), `target`, `targetPrefix` for a separated prefix, and `also`:
+the same sentence with the other article of a noun said with either (*der/das*, *die/das*), which Write accepts too.
 A phrase learned as a unit is one token ("auf Wiedersehen").
 
 **Which glossary rows become words:** nouns, verbs, adjectives, adverbs, useful phrases. Left out: article drills, grammar and classroom terms,
@@ -71,13 +72,13 @@ the noun is a female person and English hides it, and do not write "this" for *d
 2. A person's name agrees with the nouns about them: *Anna ist meine Partnerin*, never *mein Partner*. (Review.)
 3. Negation says exactly what the English says: *kein Brot mehr* for "no longer … bread". (Review.)
 4. Main clauses only in A1, no exception. (Code: no comma followed by dass, weil, wenn, ob, welche, welcher, welches, wie, was or wo.
-   One thing passes, a direct question after a short opener, as in *Ja, wo bist du?*: before the comma only one or two of Entschuldigung, Hallo, Ja, Nein, Bitte, Okay, Tschüs, Danke or a name
-   (a token glossed "(name)"), after it wie, was, wo or welche…, at once a present-tense verb of the bank or one that follows no rule (sein, haben, the modals…), and no further comma.
+   One thing passes, a direct question after a short opener, as in *Ja, wo bist du?*: before the comma only one or two of Entschuldigung, Hallo, Hi, Hey, Guten Morgen, Guten Tag, Guten Abend, Ja, Nein, Bitte, Okay, Tschüs, Danke or a name
+   (a token glossed "(name)"), after it wie, was, wo or welche… (also *wie viel*/*wie viele*, and *welche…* or *wie viel…* with one noun), at once a present-tense verb (any form the verb tables or the rule make), and no further comma.
    Code cannot see a subordinate clause without these words, such as *Ich glaube, das ist richtig*: the review must.)
 5. The tokens join to the sentence. (Code.)
 
 **`content:check` enforces:** the schema; a lemma and gloss on every token; the target token's lemma is the word's; joined tokens give `de`;
-at most 8 words; a separated verb prefix is marked; only the letters A to Z, ä, ö, ü, ß and é, space, `, . ! ? -`; "(female)" in a sentence's English or glosses only if the word's English has it, and only a *die* noun's English may have it; no comma before a subordinating word, save the opener question (rule 4 above); no two identical sentences; no sentence frame (sentence minus the target) used by more than 2 words;
+at most 8 words; a separated verb prefix is marked; only the letters A to Z, ä, ö, ü, ß and é, space, `, . ! ? -`; "(female)" in a sentence's English or glosses only if the word's English has it, and only a *die* noun's English may have it; no comma before a subordinating word, save the opener question (rule 4 above); `also` on a word's first sentence where it gives an article to a noun said with either (`[]` if both read alike), each entry spelled, as long as `de` and not `de` itself; no two identical sentences; no sentence frame (sentence minus the target) used by more than 2 words;
 every token, plural and participle spelled as in `dictionary-de` or listed in `spelling-allow.json` (check each addition by hand); English not empty;
 unique ids and lemmas; partners that name each other.
 
@@ -99,5 +100,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-6 (branch `w-6-k04-k06`) added Kapitel 4, 5 and 6 (the bank: 915 words, 1830 sentences), lets e count for é, and lets a direct question follow a short opener in a sentence. Pull request #3 (W-5) is merged. The reviewer's read of the new sentences: `docs/content/K04-K06-for-review.md`.
+Round W-7 (branch `w-7-k07-k09`) added Kapitel 7, 8 and 9 (the bank: 1316 words, 2632 sentences), gave *möchten* its own past line, lets Write take either article of a noun said with either, loosened the main-clause check for more greetings, and made each chapter its own file. Pull request #4 (W-6) is merged. The reviewer's read of the new sentences: `docs/content/K07-K09-for-review.md`.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.
