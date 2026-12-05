@@ -16,6 +16,7 @@
     "content:check": "node scripts/content-check.ts",
     "verify": "node scripts/verify.ts",
     "eval:ai": "node scripts/ai-eval.ts",
+    "readme:shots": "node scripts/readme-shots.ts",
     "e2e": "playwright test"
   },
   "devDependencies": {
