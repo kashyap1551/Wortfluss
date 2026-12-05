@@ -8,7 +8,7 @@ Every English word the site shows. **APPROVED** means approved by the owner (in 
 | tagline | Learn German words in real sentences. No account. | APPROVED |
 | startLearning | Start learning | APPROVED |
 | typingTitle | Learn German by typing | APPROVED |
-| typingLine | A minute or two of calm typing: simple German sentences with their English. | APPROVED |
+| typingLine | A minute or two of calm typing: simple German sentences with their English, and a few single words at the end. | DRAFT |
 | startTyping | Start typing | APPROVED |
 | footer | The word list follows the textbook Netzwerk neu A1 (Klett). Wortfluss is not affiliated with Klett. | APPROVED |
 | chooseTitle | How many new words? | APPROVED |
@@ -58,10 +58,11 @@ Every English word the site shows. **APPROVED** means approved by the owner (in 
 | timeLeft | Time left | APPROVED |
 | typeLabel | Type the German sentence | APPROVED |
 | nextSentence | Next sentence: | APPROVED |
-| sentenceDone | Press Space or Enter for the next sentence. | APPROVED |
+| wordsStart | Last seconds: single words. | DRAFT |
 | timesUp | Time’s up | APPROVED |
 | typedTitle | Sentences you typed | APPROVED |
 | typedNone | No full sentence this time. | APPROVED |
+| typedWordsTitle | Words you typed | DRAFT |
 | typeAgain | Type again | APPROVED |
 | checking | Checking your answer… | APPROVED |
 | anotherWay | Correct. That is another right way to say it. | APPROVED |

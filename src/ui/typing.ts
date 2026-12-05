@@ -1,8 +1,9 @@
 import { loadBank } from '../content/load.ts';
-import type { Sentence } from '../content/types.ts';
-import { shuffle, type Random } from '../engine/random.ts';
+import type { Random } from '../engine/random.ts';
 import { matchTyping } from '../typing/match.ts';
+import { TypingRun, type Line } from '../typing/run.ts';
 import { button, h, svg } from './dom.ts';
+import { wordFacts } from './facts.ts';
 import { header } from './header.ts';
 import { sentenceView } from './sentence.ts';
 import { TEXT } from './text.ts';
@@ -30,18 +31,15 @@ export function typing(random: Random): Screen {
     stage.replaceChildren(
       h('h1', { tabindex: '-1' }, TEXT.typingTitle),
       h('p', { class: 'lead' }, TEXT.typingLine),
-      h('div', { class: 'actions' }, button(TEXT.oneMinute, { class: 'primary', onclick: () => run(1) }), button(TEXT.twoMinutes, { class: 'primary', onclick: () => run(2) })),
+      h('div', { class: 'actions' }, button(TEXT.oneMinute, { class: 'primary', onclick: () => start(1) }), button(TEXT.twoMinutes, { class: 'primary', onclick: () => start(2) })),
     );
   };
 
-  const run = (minutes: number) => {
-    // Empty until the sentences arrive; the field takes the focus at once, so a phone opens its keyboard on the tap.
-    let queue: readonly Sentence[] = [];
-    const typed: Sentence[] = [];
-    let position = 0;
-    let deadline: number | undefined;
-    const current = () => queue[position % queue.length]!;
-    const upcoming = () => queue[(position + 1) % queue.length]!;
+  const start = (minutes: number) => {
+    // Undefined until the words arrive; the field takes the focus at once, so a phone opens its keyboard on the tap.
+    let run: TypingRun | undefined;
+    let shown: Line | undefined;
+    let announced: Line | null | undefined;
 
     const time = h('p', { class: 'timer', role: 'timer', 'aria-label': TEXT.timeLeft }, clock(minutes * 60_000));
     // The ring empties as the time runs; the time itself is written inside it.
@@ -52,17 +50,17 @@ export function typing(random: Random): Screen {
     const english = h('p', { class: 'english', id: 'typing-english' });
     const next = h('p', { class: 'upcoming' });
     const note = h('p', { class: 'note', role: 'status' }, TEXT.clockHint);
-    const field = h('input', { ...PLAIN_TYPING, class: 'typing-field', 'aria-label': TEXT.typeLabel, 'aria-describedby': 'typing-target typing-english', enterkeyhint: 'next' });
+    const field = h('input', { ...PLAIN_TYPING, class: 'typing-field', 'aria-label': TEXT.typeLabel, 'aria-describedby': 'typing-target typing-english', enterkeyhint: 'enter' });
 
-    const paint = () => {
-      const state = matchTyping(current().de, field.value);
+    const paint = (line: Line) => {
+      const state = matchTyping(line.de, field.value);
       const words: HTMLElement[] = [];
       let word = h('span', { class: 'word' });
       const flush = () => {
         if (word.childNodes.length) words.push(word);
         word = h('span', { class: 'word' });
       };
-      [...current().de].forEach((letter, i) => {
+      [...line.de].forEach((letter, i) => {
         const span = h('span', { class: `letter ${state.states[i]}${i === state.caret ? ' caret' : ''}` }, letter);
         if (letter === ' ') {
           flush();
@@ -70,59 +68,55 @@ export function typing(random: Random): Screen {
         } else word.append(span);
       });
       flush();
-      letters.replaceChildren(...words, ...(state.done ? [h('span', { class: 'letter caret' }, ' ')] : []));
-      if (deadline !== undefined) note.textContent = state.done ? TEXT.sentenceDone : '';
+      letters.replaceChildren(...words);
     };
 
-    const load = () => {
-      spoken.textContent = current().de;
-      english.textContent = current().en;
-      next.replaceChildren(h('span', { class: 'visually-hidden' }, `${TEXT.nextSentence} `), h('span', { lang: 'de' }, upcoming().de));
-      paint();
+    /** The next sentence in small, until single words are due. */
+    const preview = () => {
+      const upcoming = run!.upcoming;
+      if (upcoming === announced) return;
+      announced = upcoming;
+      next.replaceChildren(...(upcoming ? [h('span', { class: 'visually-hidden' }, `${TEXT.nextSentence} `), h('span', { lang: 'de' }, upcoming.de)] : []));
     };
 
-    const advance = (carried = '') => {
-      typed.push(current());
-      position += 1;
-      field.value = carried;
-      load();
+    /** Brings the screen up to the run. A line or a note that has not changed is left alone, so that it is not announced twice. */
+    const show = () => {
+      if (!run) return;
+      const line = run.current;
+      if (line !== shown) {
+        shown = line;
+        spoken.textContent = line.de;
+        english.textContent = line.en;
+      }
+      preview();
+      const says = run.inWords ? TEXT.wordsStart : run.started ? '' : TEXT.clockHint;
+      if (note.textContent !== says) note.textContent = says;
+      paint(line);
     };
 
     const end = () => {
       stop();
-      if (matchTyping(current().de, field.value).done) typed.push(current());
-      finish(typed);
+      finish(run!);
     };
-    const over = () => deadline !== undefined && Date.now() >= deadline;
 
     const tick = () => {
-      if (over()) return end();
-      const left = deadline! - Date.now();
+      if (run!.over) return end();
+      const left = run!.left;
       time.textContent = clock(left);
       ring.style.setProperty('--gone', String(100 * (1 - left / (minutes * 60_000))));
+      preview();
     };
 
     field.addEventListener('input', () => {
-      if (!queue.length) return;
-      if (over()) return end();
-      if (deadline === undefined) {
-        if (!field.value) return;
-        deadline = Date.now() + minutes * 60_000;
-        timer = window.setInterval(tick, 200);
-      }
-      const state = matchTyping(current().de, field.value);
-      if (state.done && field.value.length > state.used) {
-        const rest = field.value.slice(state.used);
-        if (rest.startsWith(' ')) return advance(rest.slice(1));
-        field.value = field.value.slice(0, state.used);
-      }
-      paint();
+      if (!run) return;
+      if (run.over) return end();
+      const kept = run.type(field.value);
+      // Written only when a line was left behind, so a phone keyboard is not disturbed inside a line.
+      if (kept !== field.value) field.value = kept;
+      if (run.started) timer ??= window.setInterval(tick, 200);
+      show();
     });
     field.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        if (!event.repeat && queue.length && matchTyping(current().de, field.value).done) advance();
-      }
       // The letters are coloured from the start of the line, so the cursor stays at the end.
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home'].includes(event.key)) event.preventDefault();
     });
@@ -140,25 +134,28 @@ export function typing(random: Random): Screen {
     );
     field.focus();
     loadBank().then(
-      ({ sentences }) => {
+      (bank) => {
         // The learner may have left meanwhile.
         if (!field.isConnected) return;
-        queue = shuffle(sentences, random);
-        load();
+        run = new TypingRun(bank, random, minutes);
+        show();
         if (field.value) field.dispatchEvent(new Event('input'));
       },
       () => (note.textContent = TEXT.loadFailed),
     );
   };
 
-  const finish = (typed: Sentence[]) => {
+  const finish = ({ typedSentences, typedWords }: TypingRun) => {
     const title = h('h1', { tabindex: '-1' }, TEXT.timesUp);
     stage.replaceChildren(
       title,
       h('h2', {}, TEXT.typedTitle),
-      typed.length
-        ? h('ol', { class: 'typed-list' }, ...typed.map((s) => h('li', { class: 'tile' }, sentenceView(s), h('p', { class: 'english' }, s.en))))
+      typedSentences.length
+        ? h('ol', { class: 'typed-list' }, ...typedSentences.map((s) => h('li', { class: 'tile' }, sentenceView(s), h('p', { class: 'english' }, s.en))))
         : h('p', {}, TEXT.typedNone),
+      ...(typedWords.length
+        ? [h('h2', {}, TEXT.typedWordsTitle), h('ul', { class: 'words' }, ...typedWords.map((word) => h('li', { class: 'tile', 'data-word': word.id }, ...wordFacts(word))))]
+        : []),
       h('div', { class: 'actions' }, button(TEXT.typeAgain, { class: 'primary', onclick: () => { setup(); focusTitle(); } }), h('a', { class: 'button', href: '#/' }, TEXT.home)),
     );
     window.scrollTo(0, 0);

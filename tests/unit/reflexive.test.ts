@@ -3,7 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { ChapterFile, Verb, Word } from '../../src/content/types.ts';
 import { conjugate, perfect, PERSONS } from '../../src/grammar/verbs.ts';
-import { headword, perfectLine } from '../../src/ui/facts.ts';
+import { headword } from '../../src/content/text.ts';
+import { perfectLine } from '../../src/ui/facts.ts';
 
 const folder = new URL('../../content/a1/', import.meta.url);
 const bank: Word[] = readdirSync(folder)

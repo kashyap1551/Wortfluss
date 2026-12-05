@@ -53,7 +53,7 @@ export const PAIRS: readonly [string, string, number, string][] = [
   ['on-article', 'das', 4.5, 'the das chip'],
   ['on-article', 'ink-soft', 4.5, 'the plural chip'],
   ['edge', 'paper', 3, 'the border of a control on the page'],
-  ['edge', 'surface', 3, 'the border of a field, and the line under a gap'],
+  ['edge', 'surface', 3, 'the border of a field, the line under a gap, and a mark that is not typed (large type)'],
   ['edge', 'slot', 3, 'the line under a gap, on the slot'],
   ['river', 'line', 3, 'the filled river on the empty one'],
   ['ember-ink', 'paper', 3, 'the line under a wrong letter'],

@@ -1,4 +1,4 @@
-import type { Token } from './types.ts';
+import type { Token, Word } from './types.ts';
 
 /** A token's text without the punctuation around it. */
 export const bare = (text: string): string => text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
@@ -15,3 +15,9 @@ export const around = (token: Token): [before: string, word: string, after: stri
   const at = token.text.indexOf(word);
   return [token.text.slice(0, at), word, token.text.slice(at + word.length)];
 };
+
+/** The word with its article or its sich, as a dictionary would head it. */
+export function headword(word: Word): string {
+  if (word.type === 'noun' && word.article) return `${word.article} ${word.lemma}`;
+  return word.type === 'verb' && word.reflexive ? `sich ${word.lemma}` : word.lemma;
+}

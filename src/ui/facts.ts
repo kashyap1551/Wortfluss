@@ -1,15 +1,10 @@
 import { chipsOf, pluralChip } from '../content/article.ts';
+import { headword } from '../content/text.ts';
 import type { Verb, Word } from '../content/types.ts';
 import { perfect } from '../grammar/verbs.ts';
 import { articleChip } from './chip.ts';
 import { h } from './dom.ts';
 import { TEXT } from './text.ts';
-
-/** The word with its article or its sich, as a dictionary would head it. */
-export function headword(word: Word): string {
-  if (word.type === 'noun' && word.article) return `${word.article} ${word.lemma}`;
-  return word.type === 'verb' && word.reflexive ? `sich ${word.lemma}` : word.lemma;
-}
 
 /** Article and plural for nouns, the infinitive for verbs, and the English. */
 export function wordFacts(word: Word): HTMLElement[] {
