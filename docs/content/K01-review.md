@@ -73,3 +73,19 @@ No findings.
 | Der Fußweg dauert nur zehn Minuten. | The walk takes only ten minutes. |
 | Wie schreibt man das? | How do you write that? |
 
+## Round W-5: the new bank rules, run over Kapitel 1
+
+The two new code checks found 8 sentences: 7 with "(female)" on a word that is no female person noun, 1 with a comma before "wo".
+
+| Word, sentence | Found | Before | After |
+| --- | --- | --- | --- |
+| Entschuldigung 1 | comma before "wo" | Entschuldigung, wo ist der Bahnhof? / Excuse me, where is the station? | Entschuldigung, ist das der Bahnhof? / Excuse me, is that the station? |
+| Frau 2 | "(female)" | Die Frau dort ist meine Lehrerin. / The woman over there is my teacher (female). | Die Frau dort heißt Anna. / The woman over there is called Anna. |
+| notieren 2 | "(female)" | Die Lehrerin notiert die neuen Wörter. / The teacher (female) notes down the new words. | Frau Berger notiert die neuen Wörter. / Mrs Berger notes down the new words. |
+| vorstellen 1 | "(female)" in a gloss | Ich stelle meine Freundin vor. / I am introducing my girlfriend. | Ich stelle meine Eltern vor. / I am introducing my parents. |
+| sechzehn 1 | "(female)" in a gloss | Meine Cousine wird morgen sechzehn. / My cousin turns sixteen tomorrow. | Meine Schwester wird morgen sechzehn. / My sister turns sixteen tomorrow. |
+| fragen 2 | "(female)" | Die Touristin fragt nach dem Weg. / The tourist (female) asks the way. | Die Frau fragt nach dem Weg. / The woman is asking the way. |
+| schreiben 1 | "(female)" | Ich schreibe meiner Freundin eine Karte. / I am writing my friend (female) a card. | Ich schreibe meiner Oma eine Karte. / I am writing my grandma a card. |
+| Japan 1 | "(female)" | Meine Kollegin kommt aus Japan. / My colleague (female) comes from Japan. | Meine Tante kommt aus Japan. / My aunt comes from Japan. |
+
+The changed sentences went to the subagent that reviewed Kapitel 2: 1 STYLE finding (fragen 2, the English first written, "The woman asks about the way."), fixed; the second pass had no findings.

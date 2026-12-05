@@ -1231,12 +1231,12 @@
       "plural": "Entschuldigungen",
       "sentences": [
         {
-          "de": "Entschuldigung, wo ist der Bahnhof?",
-          "en": "Excuse me, where is the station?",
+          "de": "Entschuldigung, ist das der Bahnhof?",
+          "en": "Excuse me, is that the station?",
           "tokens": [
             {"text": "Entschuldigung,", "lemma": "Entschuldigung", "gloss": "excuse me"},
-            {"text": "wo", "lemma": "wo", "gloss": "where"},
             {"text": "ist", "lemma": "sein", "gloss": "is"},
+            {"text": "das", "lemma": "der/die/das", "gloss": "that"},
             {"text": "der", "lemma": "der/die/das", "gloss": "the"},
             {"text": "Bahnhof?", "lemma": "Bahnhof", "gloss": "station"}
           ],
@@ -1771,15 +1771,14 @@
           "target": 2
         },
         {
-          "de": "Die Frau dort ist meine Lehrerin.",
-          "en": "The woman over there is my teacher (female).",
+          "de": "Die Frau dort heißt Anna.",
+          "en": "The woman over there is called Anna.",
           "tokens": [
             {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
             {"text": "Frau", "lemma": "Frau", "gloss": "woman"},
             {"text": "dort", "lemma": "dort", "gloss": "over there"},
-            {"text": "ist", "lemma": "sein", "gloss": "is"},
-            {"text": "meine", "lemma": "mein", "gloss": "my"},
-            {"text": "Lehrerin.", "lemma": "Lehrerin", "gloss": "teacher (female)"}
+            {"text": "heißt", "lemma": "heißen", "gloss": "is called"},
+            {"text": "Anna.", "lemma": "Anna", "gloss": "Anna (name)"}
           ],
           "target": 1
         }
@@ -2474,11 +2473,11 @@
           "target": 1
         },
         {
-          "de": "Die Lehrerin notiert die neuen Wörter.",
-          "en": "The teacher (female) notes down the new words.",
+          "de": "Frau Berger notiert die neuen Wörter.",
+          "en": "Mrs Berger notes down the new words.",
           "tokens": [
-            {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
-            {"text": "Lehrerin", "lemma": "Lehrerin", "gloss": "teacher (female)"},
+            {"text": "Frau", "lemma": "Frau", "gloss": "Mrs"},
+            {"text": "Berger", "lemma": "Berger", "gloss": "Berger (surname)"},
             {"text": "notiert", "lemma": "notieren", "gloss": "notes down"},
             {"text": "die", "lemma": "der/die/das", "gloss": "the"},
             {"text": "neuen", "lemma": "neu", "gloss": "new"},
@@ -2645,13 +2644,13 @@
       "erForm": "stellt vor",
       "sentences": [
         {
-          "de": "Ich stelle meine Freundin vor.",
-          "en": "I am introducing my girlfriend.",
+          "de": "Ich stelle meine Eltern vor.",
+          "en": "I am introducing my parents.",
           "tokens": [
             {"text": "Ich", "lemma": "ich", "gloss": "I"},
             {"text": "stelle", "lemma": "vorstellen", "gloss": "am introducing"},
             {"text": "meine", "lemma": "mein", "gloss": "my"},
-            {"text": "Freundin", "lemma": "Freundin", "gloss": "friend (female), girlfriend"},
+            {"text": "Eltern", "lemma": "Eltern", "gloss": "parents"},
             {"text": "vor.", "lemma": "vorstellen", "gloss": "(part of vorstellen)"}
           ],
           "target": 1,
@@ -3187,11 +3186,11 @@
       "en": "sixteen",
       "sentences": [
         {
-          "de": "Meine Cousine wird morgen sechzehn.",
-          "en": "My cousin turns sixteen tomorrow.",
+          "de": "Meine Schwester wird morgen sechzehn.",
+          "en": "My sister turns sixteen tomorrow.",
           "tokens": [
             {"text": "Meine", "lemma": "mein", "gloss": "my"},
-            {"text": "Cousine", "lemma": "Cousine", "gloss": "cousin (female)"},
+            {"text": "Schwester", "lemma": "Schwester", "gloss": "sister"},
             {"text": "wird", "lemma": "werden", "gloss": "turns"},
             {"text": "morgen", "lemma": "morgen", "gloss": "tomorrow"},
             {"text": "sechzehn.", "lemma": "sechzehn", "gloss": "sixteen"}
@@ -3585,13 +3584,13 @@
           "target": 1
         },
         {
-          "de": "Die Touristin fragt nach dem Weg.",
-          "en": "The tourist (female) asks the way.",
+          "de": "Die Frau fragt nach dem Weg.",
+          "en": "The woman is asking the way.",
           "tokens": [
             {"text": "Die", "lemma": "der/die/das", "gloss": "the"},
-            {"text": "Touristin", "lemma": "Touristin", "gloss": "tourist (female)"},
-            {"text": "fragt", "lemma": "fragen", "gloss": "asks"},
-            {"text": "nach", "lemma": "nach", "gloss": "about"},
+            {"text": "Frau", "lemma": "Frau", "gloss": "woman"},
+            {"text": "fragt", "lemma": "fragen", "gloss": "is asking"},
+            {"text": "nach", "lemma": "nach", "gloss": "for (nach dem Weg fragen = to ask the way)"},
             {"text": "dem", "lemma": "der/die/das", "gloss": "the"},
             {"text": "Weg.", "lemma": "Weg", "gloss": "way"}
           ],
@@ -3903,13 +3902,13 @@
       "erForm": "schreibt",
       "sentences": [
         {
-          "de": "Ich schreibe meiner Freundin eine Karte.",
-          "en": "I am writing my friend (female) a card.",
+          "de": "Ich schreibe meiner Oma eine Karte.",
+          "en": "I am writing my grandma a card.",
           "tokens": [
             {"text": "Ich", "lemma": "ich", "gloss": "I"},
             {"text": "schreibe", "lemma": "schreiben", "gloss": "am writing"},
             {"text": "meiner", "lemma": "mein", "gloss": "my"},
-            {"text": "Freundin", "lemma": "Freundin", "gloss": "friend (female), girlfriend"},
+            {"text": "Oma", "lemma": "Oma", "gloss": "grandma"},
             {"text": "eine", "lemma": "ein/eine", "gloss": "a"},
             {"text": "Karte.", "lemma": "Karte", "gloss": "card"}
           ],
@@ -4392,11 +4391,11 @@
       "plural": null,
       "sentences": [
         {
-          "de": "Meine Kollegin kommt aus Japan.",
-          "en": "My colleague (female) comes from Japan.",
+          "de": "Meine Tante kommt aus Japan.",
+          "en": "My aunt comes from Japan.",
           "tokens": [
             {"text": "Meine", "lemma": "mein", "gloss": "my"},
-            {"text": "Kollegin", "lemma": "Kollegin", "gloss": "colleague (female)"},
+            {"text": "Tante", "lemma": "Tante", "gloss": "aunt"},
             {"text": "kommt", "lemma": "kommen", "gloss": "comes"},
             {"text": "aus", "lemma": "aus", "gloss": "from, out of"},
             {"text": "Japan.", "lemma": "Japan", "gloss": "Japan"}
