@@ -47,6 +47,7 @@ export const TEXT = {
   infinitive: 'Infinitive:',
   separable: 'Separable verb:',
   presentTense: 'Present tense',
+  simplePast: 'Simple past',
   perfect: 'Perfect:',
   noPerfect: 'No perfect of its own. For the past, use',
   pastFrom: 'from',

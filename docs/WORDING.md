@@ -44,6 +44,7 @@ Every English word the site shows. **APPROVED** means approved by the owner (in 
 | infinitive | Infinitive: | APPROVED |
 | separable | Separable verb: | APPROVED |
 | presentTense | Present tense | APPROVED |
+| simplePast | Simple past | DRAFT |
 | perfect | Perfect: | APPROVED |
 | noPerfect | No perfect of its own. For the past, use | DRAFT |
 | pastFrom | from | DRAFT |

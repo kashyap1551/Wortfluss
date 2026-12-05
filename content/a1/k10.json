@@ -990,12 +990,12 @@
         },
         {
           "de": "Ich verstehe die Statistik nicht.",
-          "en": "I do not understand the set of figures.",
+          "en": "I do not understand the statistics.",
           "tokens": [
             {"text": "Ich", "lemma": "ich", "gloss": "I"},
             {"text": "verstehe", "lemma": "verstehen", "gloss": "understand"},
             {"text": "die", "lemma": "der/die/das", "gloss": "the"},
-            {"text": "Statistik", "lemma": "Statistik", "gloss": "set of figures"},
+            {"text": "Statistik", "lemma": "Statistik", "gloss": "statistics"},
             {"text": "nicht.", "lemma": "nicht", "gloss": "not"}
           ],
           "target": 3

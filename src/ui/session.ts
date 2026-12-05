@@ -1,5 +1,5 @@
 import { wordById } from '../content/load.ts';
-import { bare } from '../content/text.ts';
+import { answerOf, bare } from '../content/text.ts';
 import type { Sentence, Word } from '../content/types.ts';
 import { checkSentence, type Verdict } from '../engine/answer.ts';
 import type { Card, Session } from '../engine/session.ts';
@@ -73,7 +73,7 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
   const english = h('p', { class: fill ? 'english' : 'english large', id: nextId('english') }, sentence.en);
 
   const gapIndexes = fill ? [sentence.target, ...(sentence.targetPrefix === undefined ? [] : [sentence.targetPrefix])] : [];
-  const expected = fill ? gapIndexes.map((i) => bare(sentence.tokens[i]!.text)) : [sentence.de];
+  const expected = fill ? gapIndexes.map((i) => answerOf(sentence.tokens[i]!)) : [sentence.de];
   const spokenId = nextId('spoken');
   const describedBy = fill ? `${english.id} ${spokenId}` : english.id;
 

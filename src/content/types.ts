@@ -55,6 +55,8 @@ export interface Verb extends BaseWord {
   participle: string | null;
   /** Only for a verb with no perfect of its own (möchten): the past form used instead, and the verb it comes from. */
   pastInstead?: { form: string; verb: string };
+  /** The ich and er form of the simple past ("war"), given for the verbs whose summary card shows it. */
+  simplePast?: string;
   /** Third person singular, with a separated prefix at the end ("stellt vor"). */
   erForm: string;
 }

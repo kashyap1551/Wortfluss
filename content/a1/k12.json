@@ -3054,11 +3054,11 @@
       "sentences": [
         {
           "de": "Findest du allein zurück?",
-          "en": "Do you find your way back alone?",
+          "en": "Can you find your way back on your own?",
           "tokens": [
-            {"text": "Findest", "lemma": "zurückfinden", "gloss": "do find"},
+            {"text": "Findest", "lemma": "zurückfinden", "gloss": "can find"},
             {"text": "du", "lemma": "du", "gloss": "you"},
-            {"text": "allein", "lemma": "allein", "gloss": "alone"},
+            {"text": "allein", "lemma": "allein", "gloss": "on your own"},
             {"text": "zurück?", "lemma": "zurückfinden", "gloss": "back (part of zurückfinden)"}
           ],
           "target": 0,
@@ -3085,7 +3085,7 @@
       "lemma": "Art",
       "en": "kind, type; manner",
       "article": "die",
-      "plural": null,
+      "plural": "Arten",
       "sentences": [
         {
           "de": "Welche Art Musik hörst du?",
@@ -4584,7 +4584,7 @@
       "lemma": "Kultur",
       "en": "culture",
       "article": "die",
-      "plural": null,
+      "plural": "Kulturen",
       "sentences": [
         {
           "de": "Ich interessiere mich für die Kultur.",

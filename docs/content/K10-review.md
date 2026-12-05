@@ -23,3 +23,7 @@ Before the review: grammar facts and chapter membership were compared by script 
 ## Second pass: everything that changed
 
 All 8 changed entries: no finding.
+
+## Reviewer’s read
+
+2026-12-05: the reviewer read all 752 new sentences of Kapitel 10 to 12 (the 192 of this chapter among them) and the 5 changed ones: no German error found. One English change in this chapter: *Statistik* 2, “I do not understand the statistics.”

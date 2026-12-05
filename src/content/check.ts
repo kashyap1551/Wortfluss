@@ -175,6 +175,10 @@ function schema(word: Loose, fail: (message: string) => void): boolean {
     }
     need(isText(word.erForm), 'er-form is missing');
   }
+  need(
+    word.simplePast === undefined || (word.type === 'verb' && isText(word.simplePast) && word.prefix === null && word.reflexive === undefined),
+    'simplePast is the ich and er form of the simple past, on a verb with no prefix and no sich',
+  );
   need(Array.isArray(word.sentences) && word.sentences.length === 2, 'a word needs exactly two sentences');
   if (!Array.isArray(word.sentences)) return false;
   for (const sentence of word.sentences as unknown[]) sentenceShape(sentence, need);
@@ -277,6 +281,7 @@ export function checkBank(files: readonly ChapterFile[], spelling: Spelling): st
       }
       otherArticle(word, either, fail);
       if (word.type === 'noun' && word.plural) spell(word.plural, spelling, fail);
+      if (word.type === 'verb' && word.simplePast) spell(word.simplePast, spelling, fail);
 
       for (const sentence of word.sentences) {
         sentenceRules(word, sentence, spelling, finite, fail);

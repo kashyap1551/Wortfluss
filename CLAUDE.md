@@ -41,7 +41,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 1. `local/` is never committed, never quoted in a document, and none of the glossary's English or example sentences goes into the site.
    Use it only for which word belongs to which chapter, and for grammar facts (article, plural, verb forms).
 2. Nothing moves on by itself. Every card waits for the learner.
-3. Answer checking is lenient on case, spaces and final punctuation, and accepts ae/oe/ue/ss for ä/ö/ü/ß and e for é (that direction only, then shows the exact spelling), in Fill, Write and typing alike. The reason is keyboard access, not German knowledge: many keyboards lack these letters. Never lenient on the word itself.
+3. Answer checking is lenient on case, spaces and final punctuation, and accepts ae/oe/ue/ss for ä/ö/ü/ß and e for é (that direction only, then shows the exact spelling), in Fill, Write and typing alike. Fill and Write also take *k. o.* for *k.o.* The reason is keyboard access, not German knowledge: many keyboards lack these letters. Never lenient on the word itself.
 4. Verb tables come from code (`conjugate`), never typed per word and never from AI.
 5. No accounts, tracking, analytics or ads. No paid service. The only run-time call is the Write card's `/api/judge`; no key ever reaches the browser. The judge's text, shape and settings are pinned by hash: change them only on purpose, with a new test.
 6. A word is learned in a sentence. A verb is met in a sentence with its form in use.
@@ -50,7 +50,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 
 **Data** (`src/content/types.ts`): id, chapter, type (`noun`, `verb`, `adjective-adverb`, `phrase`), lemma, our own English;
 nouns: article (`null` for names used without one; two, such as `der/das`, where both are said) and plural form (`null` if none, `pluralOnly` for die USA);
-verbs: infinitive, separable prefix, auxiliary, participle, er-form (a verb with no perfect of its own, *möchten*, has `null` for both and `pastInstead`, the form said instead); `reflexive: true` for a verb the course lists with *sich*, whose forms then carry the pronoun; optional gendered `partner`;
+verbs: infinitive, separable prefix, auxiliary, participle, er-form (a verb with no perfect of its own, *möchten*, has `null` for both and `pastInstead`, the form said instead); `reflexive: true` for a verb the course lists with *sich*, whose forms then carry the pronoun; `simplePast` (*war*, *hatte*: *sein* and *haben* only), from which code builds the past table; optional gendered `partner`;
 two sentences, each with `de`, `en`, `tokens` (text with punctuation, lemma, English gloss), `target`, `targetPrefix` for a separated prefix, and `also`:
 the same sentence with the other article of a noun said with either (*der/das*, *die/das*), which Write accepts too.
 A phrase learned as a unit is one token ("auf Wiedersehen").
@@ -100,5 +100,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-8 (branch `w-8-k10-k12`) added Kapitel 10, 11 and 12, which completes A1 (the bank: 1692 words, 3384 sentences), and marked the verbs the course lists with *sich* (`reflexive`). Pull request #5 (W-7) is merged. The reviewer's read of the new sentences: `docs/content/K10-K12-for-review.md`.
+Round W-9 (branch `w-9-after-a1`) applied the reviewer's calls on W-8: *die Arten, die Kulturen*, *k. o.* counted beside *k.o.*, and the simple past on the cards of *sein* and *haben*. The A1 bank is complete (1692 words, 3384 sentences); pull request #6 (W-8) is merged.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.

@@ -34,3 +34,7 @@ All 14 changed entries: no finding.
 ## Third pass: the token audit’s change
 
 The audit of every token’s lemma, run after the passes, found one more: *auf jeden Fall* 1, “Ja, ich komme auf jeden Fall.”, had the lemma *komme*. Lemma kommen. The entry went back to the reviewer: no finding.
+
+## Reviewer’s read
+
+2026-12-05: the reviewer read all 752 new sentences of Kapitel 10 to 12 (the 288 of this chapter among them) and the 5 changed ones: no German error found. No change in this chapter. Accepted: *die Kosmetik* without a plural, *Parfüms* and *Saisons*.

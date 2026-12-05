@@ -3,7 +3,7 @@ export const SPELLED_OUT: Readonly<Record<string, string>> = { ä: 'ae', ö: 'oe
 
 export interface Verdict {
   correct: boolean;
-  /** false when accepted only through ae, oe, ue, ss or e for é; the screen then shows the exact spelling. */
+  /** false when accepted only through ae, oe, ue, ss or e for é, or k. o. for k.o.; the screen then shows the exact spelling. */
   exact: boolean;
 }
 
@@ -25,11 +25,17 @@ function matchesSpelledOut(expected: string, typed: string): boolean {
   return at === typed.length;
 }
 
+/**
+ * The dictionary writes k. o. with a space, the course k.o. without: after the point of a single letter,
+ * a space before another single letter may be typed. The card then shows the course's spelling.
+ */
+const closeUp = (text: string) => text.replace(/(?<=(?<!\p{L})\p{L}\.)\s+(?=\p{L}(?!\p{L}))/gu, '');
+
 export function checkAnswer(expected: string, typed: string, options: { ignoreCommas?: boolean } = {}): Verdict {
   const want = normalise(expected, options.ignoreCommas ?? false);
   const got = normalise(typed, options.ignoreCommas ?? false);
   if (want === got) return { correct: true, exact: true };
-  return { correct: matchesSpelledOut(want, got), exact: false };
+  return { correct: [got, closeUp(got)].some((as) => matchesSpelledOut(want, as)), exact: false };
 }
 
 /** A sentence and the others that are just as right (`also`). `as` is the one the answer counts as; the bank's own if none. */

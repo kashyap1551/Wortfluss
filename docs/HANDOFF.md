@@ -1,28 +1,28 @@
 # Handoff
 
-## State (2026-12-05, round W-8, branch `w-8-k10-k12`, not merged)
+## State (2026-12-05, round W-9, branch `w-9-after-a1`, not merged)
 
-- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2, Kapitel 1 to 9 and the live judge. Pull request #5 (W-7) was merged by the reviewer on the owner's go on 2026-12-05 (merge `0994085`).
-- **The reviewer's read of W-7:** all 802 new sentences of Kapitel 7 to 9 and the 3 changed ones: no German error found. Three English changes (five sentences), applied on this branch.
+- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank and the live judge. Pull request #6 (W-8) was merged by the reviewer after all 6 checks passed (merge `c3432c4`).
+- **The A1 bank is complete:** 12 chapters, 1692 words, 3384 sentences.
+- **The reviewer's read of W-8:** all 752 new sentences of Kapitel 10 to 12 and the 5 changed ones: no German error found. Two English changes, applied on this branch.
+- **Live check by the reviewer** (2026-12-05, about 09:00 Berlin time, no Groq call): `/api/judge` settled a Kapitel 10 and a Kapitel 12 bank sentence by code (200, correct) and refused a sentence that is not in the bank (400). The live guard knows the new chapters.
+- **This branch:** *die Arten* and *die Kulturen*; *k. o.* counts beside *k.o.* in Fill and Write; the summary cards of *sein* and *haben* show the simple past.
 - **The owner's standing go:** the reviewer merges each Wortfluss round after reading every new sentence, once all checks are green. Claude Code does not merge.
-- **This branch:** Kapitel 10 (96 words), Kapitel 11 (144), Kapitel 12 (136). **The A1 bank is complete:** 12 chapters, 1692 words, 3384 sentences. `server/ai/bank.ts` imports all twelve.
-- **Verbs with *sich*** are marked in the data (`reflexive: true`) and carry the pronoun in their forms and perfect: *sich verabreden, sich hinlegen, sich freuen, sich melden, sich orientieren*.
-- **Loading:** the first page's script is 26.9 kB (10.7 kB compressed) and carries no sentence data. Starting a session or the typing fetches the twelve chapter files together (about 1,316 kB, 252 kB compressed); the largest is 156 kB (Kapitel 2).
-- **Reviews:** `docs/content/K10-review.md`, `K11-review.md`, `K12-review.md`. One wrong German sentence was found in the first passes (*Am Schluss singen der Chor*, Kapitel 12) and fixed. Every chapter had passes until one changed nothing.
+- **Loading:** the first page carries no sentence data. Starting a session or the typing fetches the twelve chapter files together (about 1,316 kB, 252 kB compressed); the largest is 156 kB (Kapitel 2).
 - **Judge text** unchanged: version 1, hash `a3f3cbffb8bd`. **Fresh sentences:** version 2, hash `664f74fdd951`; nothing of them is on the site.
 
 ## Next
 
-1. The reviewer reads `docs/content/K10-K12-for-review.md` (every new sentence), and merges if all checks are green (the standing go).
-2. A check after the merge: on a Write card with a Kapitel 10, 11 or 12 sentence, type another right answer; "not available" would mean the function does not know the new chapters.
-3. The retry of fresh sentences, by the owner in his own terminal: the command that `npm run eval:ai -- --fresh-only` prints (60 calls, about 11 minutes by the script's estimate), on a day with little other use of the Groq account. Then the reviewer reads every usable sentence. A fail: record in PRD.md and DECISIONS that fresh sentences are dropped. Its sample is drawn from Kapitel 1 as before.
+Possible steps, for the reviewer to choose; nothing of them is to be built yet.
+
+1. The retry of fresh sentences, by the owner in his own terminal, on a day with Groq allowance: the command that `npm run eval:ai -- --fresh-only` prints (60 calls, about 11 minutes by the script's estimate). Then the reviewer reads every usable sentence. A fail: record in PRD.md and DECISIONS that fresh sentences are dropped. Its sample is drawn from Kapitel 1 as before.
+2. A2: it needs its own glossary extraction first. The extractor does not support the A2 layout yet.
 
 ## Open points
 
 - **For the reviewer to decide:**
-  - *die Kosmetik* has no plural, and *Skiurlaub, Snowboardurlaub* are one word, unlike the course word list.
-  - No plural for *Art, Kultur, Weise*, and *k.o.* without a space, as the course word list has them. A typed *k. o.* is not counted right.
-  - Past tense: the course list of Kapitel 10 to 12 has no past-tense forms as entries, so the summary card shows none. If the book teaches *war* and *hatte* in its grammar pages, that is a small round of its own.
+  - On a Write card, an answer accepted through *ae*, *e* for *é* or *k. o.* shows *Written:* with a full stop, also where the sentence ends in *?* or *!*. This is older than this round.
+  - The new heading *Simple past* is DRAFT until the owner approves it.
   - The English cannot lead only to the course's sentence for *Doktorin* (also *Ärztin*), *das Deutsche* (also *die deutsche Sprache*) and *Wir haben noch Kontakt*. Such answers go to the judge.
 - The main-clause check still refuses a main question after another greeting (*Gute Nacht, Also*), after *wie* plus another word (*wie alt, wie lange*), and with a second comma (*Hallo, wie geht es dir, Anna?*). A verb that is neither a bank verb nor irregular is known only in the forms the rule makes. The check cannot see a subordinate clause without one of its words (*Ich glaube, das ist richtig*).
 - The course's list gives close words that the English can only partly keep apart: *Lokal, Restaurant, Kneipe, Beisl, Beiz*; *Morgen, Vormittag*; *gern, mögen*; *Apfelschorle, Apfelsaftschorle*; *billig, günstig*; *leise, ruhig*; *öffnen, aufmachen*; *schließen, zumachen*; *zu, zu sein, zuhaben, geschlossen*.

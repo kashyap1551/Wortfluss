@@ -52,6 +52,21 @@ describe('answer check', () => {
     expect(checkAnswer(de, 'Zuerst essen wir dann gehen wir').correct).toBe(false);
   });
 
+  it('takes k. o., as the dictionary writes it, for the course’s k.o., and says it was not written the course’s way', () => {
+    expect(checkAnswer('k.o.', 'k. o.')).toEqual({ correct: true, exact: false });
+    expect(checkAnswer('k.o.', 'K. O')).toEqual({ correct: true, exact: false });
+    expect(checkAnswer('k.o.', 'k.o')).toEqual({ correct: true, exact: true });
+    expect(checkAnswer('Heute bin ich müde und k.o.', 'heute bin ich muede und k. o.')).toEqual({ correct: true, exact: false });
+    expect(checkAnswer('Nach der Tour bin ich total k.o.', 'Nach der Tour, bin ich total k.  o.', { ignoreCommas: true })).toEqual({ correct: true, exact: false });
+  });
+
+  it('takes no other spelling of k.o.', () => {
+    for (const typed of ['ko', 'k o', 'k .o.', 'k. oh', 'k. a.', 'o. k.']) expect(checkAnswer('k.o.', typed).correct, typed).toBe(false);
+    expect(checkAnswer('Ich bin k.o. und müde', 'Ich bin k. o. und müde').correct).toBe(true);
+    expect(checkAnswer('Ich bin k.o. und müde', 'Ich bin k. o und müde').correct).toBe(false);
+    expect(checkAnswer('Ich bin k.o. und müde', 'Ich bin k. ound müde').correct).toBe(false);
+  });
+
   it('treats composed and decomposed umlauts alike', () => {
     expect(checkAnswer('Tür', 'Tür')).toEqual({ correct: true, exact: true });
   });
