@@ -1,8 +1,35 @@
 {
   "name": "wortfluss",
   "private": true,
-  "description": "Dev-only dependency declaration for tests/ - the app itself is a single static HTML file with no build step.",
+  "version": "2.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "content:check": "node scripts/content-check.ts",
+    "verify": "node scripts/verify.ts",
+    "e2e": "playwright test"
+  },
   "devDependencies": {
-    "jsdom": "^24.0.0"
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "@types/nspell": "2.1.6",
+    "dictionary-de": "3.0.0",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "nspell": "2.1.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
   }
 }
