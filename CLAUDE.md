@@ -7,6 +7,7 @@ Read this first, then `PRD.md` (the product), `docs/HANDOFF.md` (state) and `doc
 A static site for complete beginners learning German words inside short sentences, with no account, plus a calm typing page.
 Chalkboard look. The word list follows the A1 textbook *Netzwerk neu* chapter by chapter; every sentence and all English are our own.
 Nothing is saved, nothing is sent, and the live site calls no AI and no other host.
+That changes only when the live AI of PRD §3 goes on the site (owner's decision, 2026-12-05); today `server/ai/` is used by the test alone.
 
 ## Stack
 
@@ -21,6 +22,7 @@ Node 24 (it runs the `.ts` scripts directly, so use only erasable TypeScript and
 | `npm run dev` | local server |
 | `npm run verify` | tsc, lint, unit tests, content:check, build; one OK line each |
 | `npm run content:check` | the content rules over every chapter file |
+| `npm run eval:ai` | the Day-0 test of the live AI (PRD §4). Without the owner's two switches it only prints its plan. The owner runs it; Claude Code is denied the switch |
 | `npm run e2e` | browser tests, desktop and 375 px phone (once: `npx playwright install chromium`) |
 
 GitHub Actions runs `verify` and `e2e` on every push and pull request.
@@ -31,6 +33,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 - `src/content/` types, loader, content rules (`check.ts`). `src/ui/` screens; all visible English is in `src/ui/text.ts`.
 - `content/a1/kNN.json` one file per chapter (the source of truth; one token per line). `content/spelling-allow.json` names and words the dictionary lacks.
 - `tests/unit/`, `e2e/`. `legacy/` is v1, kept as history, not built or tested. `docs/history/` v1's documents.
+- `server/ai/` Groq client, judge, fresh sentences, pacing; never imported by `src/`. `scripts/eval/` the test run; its output goes to `eval-runs/` (ignored).
 - `local/` (ignored by git) the Klett glossary extract. `scripts/glossary/` the extractor that makes it.
 
 ## Never break
@@ -64,7 +67,7 @@ Prefer words of the chapter; keep each sentence simple. Natural, faithful Englis
 the noun is feminine and English hides it, and do not write "this" for *der/die/das*.
 
 **`content:check` enforces:** the schema; a lemma and gloss on every token; the target token's lemma is the word's; joined tokens give `de`;
-at most 8 words; only letters, space, `, . ! ? -`; no two identical sentences; no sentence frame (sentence minus the target) used by more than 2 words;
+at most 8 words; a separated verb prefix is marked; only letters, space, `, . ! ? -`; no two identical sentences; no sentence frame (sentence minus the target) used by more than 2 words;
 every token, plural and participle spelled as in `dictionary-de` or listed in `spelling-allow.json` (check each addition by hand); English not empty;
 unique ids and lemmas; partners that name each other.
 
@@ -86,5 +89,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-1 (branch `w-1-v2`) built v2 and Kapitel 1: the Day-0 test of PRD §4. It waits for the reviewer's read of every sentence.
-**Do not write further chapters before that test has passed.** Details and open points: `docs/HANDOFF.md`.
+Round W-2 (branch `w-2-ai-test`) built the AI layer and its Day-0 test. The owner runs `npm run eval:ai`, then the reviewer reads the fresh sentences.
+**No screen or deploy work for the live AI before that test has passed.** Kapitel 1 passed its own test (W-1: no German error in 306 sentences). Details and open points: `docs/HANDOFF.md`.

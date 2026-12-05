@@ -65,6 +65,11 @@ describe('content check', () => {
     expect(broken(verb, (w) => { w.sentences[0]!.targetPrefix = 2; })).toMatch(/prefix/);
   });
 
+  it('catches a separated prefix that is not marked', () => {
+    expect(broken(verb, (w) => { delete w.sentences[0]!.targetPrefix; })).toMatch(/prefix is not marked/);
+    expect(errors({ ...verb(), sentences: [sentence('Ich=ich möchte=möchten Anna *vorstellen.'), verb().sentences[1]!] })).toEqual([]);
+  });
+
   it('catches tokens that do not give the sentence', () => {
     expect(broken(noun, (w) => { w.sentences[0]!.de = 'Der Koffer ist sehr schwer.'; })).toMatch(/joined/);
   });

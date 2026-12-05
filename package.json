@@ -15,6 +15,7 @@
     "test": "vitest run",
     "content:check": "node scripts/content-check.ts",
     "verify": "node scripts/verify.ts",
+    "eval:ai": "node scripts/ai-eval.ts",
     "e2e": "playwright test"
   },
   "devDependencies": {

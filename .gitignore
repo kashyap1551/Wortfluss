@@ -6,6 +6,7 @@ playwright-report/
 coverage/
 *.tsbuildinfo
 .env*
+eval-runs/
 .DS_Store
 __pycache__/
 .claude/settings.local.json

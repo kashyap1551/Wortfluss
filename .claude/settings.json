@@ -11,6 +11,7 @@
       "Bash(tail *.env*)",
       "Bash(less *.env*)",
       "Bash(source *.env*)",
+      "Bash(*AI_EVAL_GO*)",
 
       "Bash(git push --force*)",
       "Bash(git push * --force*)",
