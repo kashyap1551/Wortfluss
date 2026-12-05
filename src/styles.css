@@ -99,6 +99,12 @@ input.is-wrong { border-bottom-color: var(--wrong); border-bottom-style: dashed;
 .verdict.is-wrong { color: var(--wrong); }
 .verdict strong { color: var(--chalk); font-family: var(--serif); }
 .typed, .note { color: var(--dim); }
+.ai-notice { color: var(--dim); font-size: 0.95rem; }
+.suggested span { font-family: var(--serif); }
+.answer strong { font-family: var(--serif); }
+.privacy section { margin-top: 1.75rem; }
+blockquote { margin: 0 0 1rem; padding: 0.25rem 0 0.25rem 1rem; border-left: 3px solid var(--edge); }
+button:disabled { cursor: default; opacity: 0.6; }
 .note { min-height: 1.5em; }
 
 .words, .typed-list { list-style: none; margin: 0 0 1.5rem; padding: 0; }

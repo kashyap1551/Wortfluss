@@ -3,12 +3,16 @@ import { bare } from '../content/text.ts';
 import type { Sentence, Word } from '../content/types.ts';
 import { checkAnswer, type Verdict } from '../engine/answer.ts';
 import type { Card, Session } from '../engine/session.ts';
+import { judgeClient, type Opinion } from '../judge/client.ts';
 import { button, h } from './dom.ts';
 import { wordFacts } from './facts.ts';
 import { header } from './header.ts';
 import { nextId, sentenceView } from './sentence.ts';
 import { TEXT } from './text.ts';
 import { PLAIN_TYPING, umlautKeys } from './umlauts.ts';
+
+/** One for the whole visit, so its count of the day carries across sessions. */
+const askJudge = judgeClient();
 
 export function sessionScreen(session: Session, finished: () => void): HTMLElement[] {
   const progress = h('progress', { 'aria-label': TEXT.progressLabel });
@@ -75,8 +79,10 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
 
   const fields = expected.map((_, n) => {
     const label = !fill ? TEXT.writeLabel : expected.length === 1 ? TEXT.gapLabel : n === 0 ? TEXT.firstGapLabel : TEXT.secondGapLabel;
-    return h('input', { ...PLAIN_TYPING, class: fill ? 'gap' : 'write', 'aria-label': label, 'aria-describedby': describedBy, enterkeyhint: 'done' });
+    return h('input', { ...PLAIN_TYPING, class: fill ? 'gap' : 'write', 'aria-label': label, 'aria-describedby': describedBy, enterkeyhint: 'done', maxlength: !fill && '200' });
   });
+  // Only a Write answer may be sent to the judge, and the card says so.
+  const notice = !fill && h('p', { class: 'ai-notice' }, `${TEXT.aiNotice} `, h('a', { href: '#/privacy', target: '_blank', rel: 'noopener' }, TEXT.privacyTitle));
 
   let german: Node[] = [];
   if (fill) {
@@ -93,30 +99,49 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
   }
 
   let answered = false;
+  let waiting = false;
   const result = h('div', { class: 'result' });
   const check = h('button', { type: 'submit', class: 'primary' }, TEXT.check);
   const reveal = button(TEXT.showAnswer, { onclick: () => settle(null) });
   const actions = h('div', { class: 'actions' }, check, reveal);
   const keys = umlautKeys(fields);
 
-  /** `verdict` is null when the learner asked to see the answer. */
-  function settle(verdict: Verdict | null): void {
+  /**
+   * `verdict` is the code check, null when the learner asked to see the answer.
+   * `opinion` is the judge's: left out when it was not asked, null when it could not say.
+   */
+  function settle(verdict: Verdict | null, opinion?: Opinion | null): void {
     if (answered) return;
     answered = true;
-    const passed = verdict?.correct ?? false;
+    const another = opinion?.verdict === 'correct';
+    const rejected = opinion?.verdict === 'wrong' ? opinion : null;
+    const passed = another || (verdict?.correct ?? false);
     for (const field of fields) {
       field.readOnly = true;
       field.classList.add(passed ? 'is-right' : 'is-wrong');
     }
     const solution = expected.join(' … ');
     const typed = fields.map((f) => f.value.trim()).filter(Boolean).join(' … ');
+    const answer = () => [`${TEXT.theAnswer} `, h('strong', { lang: 'de' }, solution)];
     const message = h('p', { class: `verdict ${passed ? 'is-right' : 'is-wrong'}`, id: nextId('verdict'), role: 'status' });
-    if (passed) message.append(TEXT.correct, ...(verdict!.exact ? [] : [` ${TEXT.written} `, h('span', { lang: 'de' }, `${solution.replace(/[.!?]$/, '')}.`)]));
-    else message.append(...(verdict ? [`${TEXT.notQuite} `] : []), `${TEXT.theAnswer} `, h('strong', { lang: 'de' }, solution));
-    const next = button(TEXT.next, { class: 'primary big', 'aria-describedby': message.id, onclick: () => advance(passed) });
-    result.append(
+    if (another) message.append(TEXT.anotherWay);
+    else if (passed) message.append(TEXT.correct, ...(verdict!.exact ? [] : [` ${TEXT.written} `, h('span', { lang: 'de' }, `${solution.replace(/[.!?]$/, '')}.`)]));
+    else if (rejected) message.append(TEXT.notQuite);
+    else message.append(...(verdict ? [`${TEXT.notQuite} `] : []), ...answer());
+    const judged = rejected
+      ? [
+          h('p', { class: 'explanation', id: nextId('explanation') }, rejected.explanation),
+          h('p', { class: 'suggested', id: nextId('suggested') }, `${TEXT.suggestedByAi} `, h('span', { lang: 'de' }, rejected.better)),
+          h('p', { class: 'answer', id: nextId('answer') }, ...answer()),
+        ]
+      : [];
+    const describes = [message, ...judged].map((node) => node.id).join(' ');
+    const next = button(TEXT.next, { class: 'primary big', 'aria-describedby': describes, onclick: () => advance(passed) });
+    result.replaceChildren(
       message,
       ...(!passed && typed ? [h('p', { class: 'typed' }, `${TEXT.youWrote} `, h('span', { lang: 'de' }, typed))] : []),
+      ...(opinion === null ? [h('p', { class: 'note' }, TEXT.aiUnavailable)] : []),
+      ...judged,
       sentenceView(sentence, { mark: true }),
       ...(!passed && !card.review ? [h('p', { class: 'note' }, TEXT.comesBack)] : []),
       next,
@@ -128,19 +153,33 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
     next.focus();
   }
 
+  /** The code check said no to a Write answer: the judge may still say yes. The card waits. */
+  async function consult(verdict: Verdict): Promise<void> {
+    waiting = true;
+    for (const field of fields) field.readOnly = true;
+    check.disabled = true;
+    reveal.disabled = true;
+    result.replaceChildren(h('p', { class: 'note', role: 'status' }, TEXT.checking));
+    settle(verdict, await askJudge({ en: sentence.en, ref: sentence.de, answer: fields[0]!.value.trim() }));
+  }
+
   const form = h(
     'form',
     {
       novalidate: true,
       onsubmit: (event) => {
         event.preventDefault();
+        if (answered || waiting) return;
         const empty = fields.find((f) => !f.value.trim());
         if (empty) return empty.focus();
         const verdicts = expected.map((want, n) => checkAnswer(want, fields[n]!.value, { ignoreCommas: !fill }));
-        settle({ correct: verdicts.every((v) => v.correct), exact: verdicts.every((v) => v.exact) });
+        const verdict = { correct: verdicts.every((v) => v.correct), exact: verdicts.every((v) => v.exact) };
+        if (fill || verdict.correct) settle(verdict);
+        else void consult(verdict);
       },
     },
     ...(fill ? [english, ...german] : [english, ...fields]),
+    ...(notice ? [notice] : []),
     keys,
     actions,
   );

@@ -1,4 +1,4 @@
-/** Every word the site shows in English. All DRAFT until the owner approves them: docs/WORDING.md lists them (a test checks that). */
+/** Every word the site shows in English. DRAFT until the owner approves it: docs/WORDING.md lists each with its status (a test checks that). */
 export const TEXT = {
   appName: 'Wortfluss',
   tagline: 'Learn German words in real sentences. No account.',
@@ -33,6 +33,11 @@ export const TEXT = {
   sentenceWithGap: 'Sentence with a gap:',
   writeLabel: 'Your German sentence',
   progressLabel: 'Session progress',
+  checking: 'Checking your answer…',
+  anotherWay: 'Correct. That is another right way to say it.',
+  suggestedByAi: 'Suggested by AI:',
+  aiUnavailable: 'The AI check is not available right now, so only the exact sentence counts.',
+  aiNotice: 'Your answer is sent to Groq, an AI service, to be judged. Wortfluss stores nothing.',
   umlautsLabel: 'German letters',
   plural: 'Plural:',
   noPlural: 'No plural',
@@ -59,4 +64,25 @@ export const TEXT = {
   typedTitle: 'Sentences you typed',
   typedNone: 'No full sentence this time.',
   typeAgain: 'Type again',
+
+  privacyTitle: 'Privacy',
+  privacyWhen: 'On a “Write the sentence” card, an answer that does not match the course’s sentence is sent to be judged. Nothing you type anywhere else is sent.',
+  privacyWhatTitle: 'What is sent',
+  privacyWhat: 'Three texts: the English sentence, the course’s German sentence and your answer.',
+  privacyToTitle: 'To whom',
+  privacyTo: 'To Groq, an AI service, through Wortfluss’s own server function on Vercel.',
+  privacyKeptTitle: 'What Wortfluss keeps',
+  privacyKept: 'Nothing you type. To hold the daily limits, the server function counts a day’s checks in its memory, under a scrambled code made from your internet address with a random part that is new every day. Wortfluss does not log or save the address or the code.',
+  privacyBrowser: 'Your own browser keeps one number: how many AI checks you used today.',
+  privacyHost: 'Vercel runs the site, so like any host it receives your requests and your internet address, under its own terms.',
+  privacyGroqTitle: 'What Groq says about keeping data',
+  privacyGroqSource: 'Quoted from Groq’s page “Your Data in GroqCloud”, read on 5 December 2026:',
+  groqDefault: '“By default, Groq does not retain customer data for inference requests.”',
+  groqLogs: '“We may temporarily log inputs and outputs only when:',
+  groqLogsErrors: 'Troubleshooting errors that degrade platform reliability, or',
+  groqLogsAbuse: 'Investigating suspected abuse (e.g. rate-limit circumvention).”',
+  groqDays: '“These logs are retained for up to 30 days, unless legally required to retain longer.”',
+  groqMetadata: '“We collect usage metadata for all users to measure service activity and system performance.”',
+  groqMetadataNot: '“This metadata does not contain customer inputs or outputs.”',
+  groqWhere: '“All customer data is retained in Google Cloud Platform (GCP) buckets located in the United States.”',
 } as const;

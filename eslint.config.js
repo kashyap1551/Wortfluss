@@ -7,5 +7,5 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { files: ['src/**/*.ts'], languageOptions: { globals: globals.browser } },
-  { files: ['scripts/**/*.ts', 'server/**/*.ts', 'tests/**/*.ts', 'e2e/**/*.ts', '*.ts', '*.js'], languageOptions: { globals: globals.node } },
+  { files: ['scripts/**/*.ts', 'server/**/*.ts', 'api/**/*.ts', 'tests/**/*.ts', 'e2e/**/*.ts', '*.ts', '*.js'], languageOptions: { globals: globals.node } },
 );

@@ -1,6 +1,6 @@
 # Wording
 
-Every English word the site shows. All below are **APPROVED** by the owner (in chat, 2026-12-05). New or changed words start as **DRAFT**. The text lives in `src/ui/text.ts`; a unit test fails if this table and that file differ.
+Every English word the site shows. **APPROVED** means approved by the owner (in chat, 2026-12-05). New or changed words start as **DRAFT**; the rows marked so below came with the live judge (W-3). The rows starting with `groq` are Groq's own words, quoted from its page "Your Data in GroqCloud" (`console.groq.com/docs/your-data`, read 2026-12-05): they are shown or dropped, never reworded. The text lives in `src/ui/text.ts`; a unit test fails if this table and that file differ.
 
 | Key | Words | Status |
 | --- | --- | --- |
@@ -59,6 +59,31 @@ Every English word the site shows. All below are **APPROVED** by the owner (in c
 | typedTitle | Sentences you typed | APPROVED |
 | typedNone | No full sentence this time. | APPROVED |
 | typeAgain | Type again | APPROVED |
+| checking | Checking your answer… | DRAFT |
+| anotherWay | Correct. That is another right way to say it. | DRAFT |
+| suggestedByAi | Suggested by AI: | DRAFT |
+| aiUnavailable | The AI check is not available right now, so only the exact sentence counts. | DRAFT |
+| aiNotice | Your answer is sent to Groq, an AI service, to be judged. Wortfluss stores nothing. | DRAFT |
+| privacyTitle | Privacy | DRAFT |
+| privacyWhen | On a “Write the sentence” card, an answer that does not match the course’s sentence is sent to be judged. Nothing you type anywhere else is sent. | DRAFT |
+| privacyWhatTitle | What is sent | DRAFT |
+| privacyWhat | Three texts: the English sentence, the course’s German sentence and your answer. | DRAFT |
+| privacyToTitle | To whom | DRAFT |
+| privacyTo | To Groq, an AI service, through Wortfluss’s own server function on Vercel. | DRAFT |
+| privacyKeptTitle | What Wortfluss keeps | DRAFT |
+| privacyKept | Nothing you type. To hold the daily limits, the server function counts a day’s checks in its memory, under a scrambled code made from your internet address with a random part that is new every day. Wortfluss does not log or save the address or the code. | DRAFT |
+| privacyBrowser | Your own browser keeps one number: how many AI checks you used today. | DRAFT |
+| privacyHost | Vercel runs the site, so like any host it receives your requests and your internet address, under its own terms. | DRAFT |
+| privacyGroqTitle | What Groq says about keeping data | DRAFT |
+| privacyGroqSource | Quoted from Groq’s page “Your Data in GroqCloud”, read on 5 December 2026: | DRAFT |
+| groqDefault | “By default, Groq does not retain customer data for inference requests.” | DRAFT |
+| groqLogs | “We may temporarily log inputs and outputs only when: | DRAFT |
+| groqLogsErrors | Troubleshooting errors that degrade platform reliability, or | DRAFT |
+| groqLogsAbuse | Investigating suspected abuse (e.g. rate-limit circumvention).” | DRAFT |
+| groqDays | “These logs are retained for up to 30 days, unless legally required to retain longer.” | DRAFT |
+| groqMetadata | “We collect usage metadata for all users to measure service activity and system performance.” | DRAFT |
+| groqMetadataNot | “This metadata does not contain customer inputs or outputs.” | DRAFT |
+| groqWhere | “All customer data is retained in Google Cloud Platform (GCP) buckets located in the United States.” | DRAFT |
 
 Also visible, and also APPROVED:
 
