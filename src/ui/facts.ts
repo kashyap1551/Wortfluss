@@ -1,5 +1,7 @@
+import { chipsOf, pluralChip } from '../content/article.ts';
 import type { Verb, Word } from '../content/types.ts';
 import { perfect } from '../grammar/verbs.ts';
+import { articleChip } from './chip.ts';
 import { h } from './dom.ts';
 import { TEXT } from './text.ts';
 
@@ -12,14 +14,15 @@ export function headword(word: Word): string {
 /** Article and plural for nouns, the infinitive for verbs, and the English. */
 export function wordFacts(word: Word): HTMLElement[] {
   const line = (...parts: (Node | string)[]) => h('p', {}, ...parts);
-  const german = (text: string) => h('span', { lang: 'de' }, text);
-  const head = h('p', { class: 'headword' }, ...(word.type === 'verb' ? [`${TEXT.infinitive} `] : []), german(headword(word)));
+  const german = (...parts: (Node | string)[]) => h('span', { lang: 'de' }, ...parts);
+  const named = word.type === 'noun' && word.article ? german(articleChip(chipsOf(word)), ` ${word.lemma}`) : german(headword(word));
+  const head = h('p', { class: 'headword' }, ...(word.type === 'verb' ? [h('span', { class: 'label' }, `${TEXT.infinitive} `)] : []), named);
   const out: HTMLElement[] = [head, h('p', { class: 'meaning' }, word.en)];
   if (word.type === 'noun') {
     if (word.pluralOnly) out.push(line(TEXT.pluralOnly));
     else {
       if (!word.article) out.push(line(TEXT.noArticle));
-      out.push(word.plural ? line(`${TEXT.plural} `, german(`die ${word.plural}`)) : line(TEXT.noPlural));
+      out.push(word.plural ? line(`${TEXT.plural} `, german(articleChip([pluralChip]), ` ${word.plural}`)) : line(TEXT.noPlural));
     }
   }
   if (word.type === 'verb' && word.prefix) {

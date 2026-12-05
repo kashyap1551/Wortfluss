@@ -5,7 +5,7 @@ Read this first, then `PRD.md` (the product), `docs/HANDOFF.md` (state) and `doc
 ## What it is
 
 A static site for complete beginners learning German words inside short sentences, with no account, plus a calm typing page.
-Chalkboard look. The word list follows the A1 textbook *Netzwerk neu* chapter by chapter; every sentence and all English are our own.
+The look is round W-11’s (playful, clean, bold; light and dark). The word list follows the A1 textbook *Netzwerk neu* chapter by chapter; every sentence and all English are our own.
 Since W-3 one thing leaves the browser: a Write answer that is not the bank sentence goes to our function `/api/judge`, which asks a model on Groq (owner's decision, 2026-12-05).
 Wortfluss stores nothing the learner types (the browser keeps one count of the day's checks), and the browser calls no other host. Fresh AI sentences are not on the site.
 
@@ -30,7 +30,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 ## Where things are
 
 - `src/engine/` session engine, word draw, answer check, seeded random. No DOM. `src/grammar/verbs.ts` verb tables. `src/typing/match.ts`.
-- `src/content/` types, loader (each chapter is its own file, fetched when a session or the typing needs the words), content rules (`check.ts`). `src/ui/` screens; all visible English is in `src/ui/text.ts`.
+- `src/content/` types, loader (each chapter is its own file, fetched when a session or the typing needs the words), content rules (`check.ts`). `src/ui/` screens; all visible English is in `src/ui/text.ts`. Colours, type and shapes are in `src/tokens.css`, the only place a colour is written; `src/styles.css` uses them, and `tests/colours.ts` lists the pairs the contrast test holds against WCAG AA.
 - `content/a1/kNN.json` one file per chapter (the source of truth; one token per line). `content/spelling-allow.json` names and words the dictionary lacks.
 - `tests/unit/`, `e2e/`. `legacy/` is v1, kept as history, not built or tested. `docs/history/` v1's documents.
 - `server/ai/` Groq client, judge, the site's rules for it (`site.ts`, served by `api/judge.ts`), the bank sentences it may be asked about (`bank.ts`: one import for each chapter file), fresh sentences, pacing; never imported by `src/`. `src/judge/client.ts` asks `/api/judge`. `scripts/eval/` the test run; its output goes to `eval-runs/` (ignored).
@@ -100,5 +100,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-10 (branch `w-10-finish`) made the *Written:* line keep the answer's own ending. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #7 (W-9) are merged.
+Round W-11 (branch `w-11-new-look`) gave the site its new look; behaviour, words and data are unchanged. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #8 (W-10) are merged.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.

@@ -26,7 +26,7 @@ function verbTable(verb: Verb): HTMLElement[] {
 function entry(word: Word, secondTry: boolean): HTMLElement {
   return h(
     'li',
-    { class: 'panel', 'data-word': word.id },
+    { class: 'tile', 'data-word': word.id },
     ...(secondTry ? [h('p', { class: 'badge' }, TEXT.secondTry)] : []),
     ...wordFacts(word),
     ...(word.type === 'verb' ? verbTable(word) : []),
@@ -38,7 +38,7 @@ export function summary(session: Session): HTMLElement[] {
     header(),
     h(
       'main',
-      {},
+      { class: 'summary' },
       h('h1', { tabindex: '-1' }, TEXT.summaryTitle),
       h('ul', { class: 'words' }, ...session.wordIds.map((id) => entry(wordById(id), session.needsRetry(id)))),
       h('div', { class: 'actions' }, h('a', { class: 'button primary', href: '#/learn' }, TEXT.learnMore), h('a', { class: 'button', href: '#/' }, TEXT.home)),

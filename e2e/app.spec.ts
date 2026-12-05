@@ -274,15 +274,16 @@ function chapterRequests(page: Page) {
 }
 const CHAPTERS = readdirSync(chapters).filter((name) => name.endsWith('.json')).map((name) => name.replace('.json', '')).sort();
 
-test('the home page, the choice and the typing page fetch no sentences until they need them', async ({ page }) => {
+test('the home page fetches Kapitel 1 only; the choice and the typing page fetch nothing until they need it', async ({ page }) => {
   const asked = chapterRequests(page);
   await page.goto('/');
+  await expect(page.locator('.hero .sentence')).toBeVisible();
   await page.getByRole('link', { name: 'Start learning' }).click();
   await expect(page.getByRole('heading', { name: 'How many new words?' })).toBeVisible();
   await page.goto('/#/typing');
   await expect(page.getByRole('button', { name: '1 minute' })).toBeVisible();
   await page.waitForLoadState('networkidle');
-  expect(asked).toEqual([]);
+  expect(asked).toEqual(['k01']);
 
   await page.getByRole('button', { name: '1 minute' }).click();
   await expect(page.locator('#typing-target')).not.toHaveText('');
@@ -334,6 +335,19 @@ async function toWriteCard(page: Page) {
     await page.getByRole('button', { name: 'Next' }).click();
   }
   throw new Error('no Write card came up');
+}
+
+/** Plays a session up to its first Fill card. */
+async function toFillCard(page: Page) {
+  await page.goto(`/?seed=${SEED}#/learn`);
+  await page.getByRole('radio', { name: '5' }).check();
+  await page.getByRole('button', { name: 'Start' }).click();
+  for (let turn = 0; turn < 10; turn++) {
+    const found = await currentCard(page);
+    if (found.kind === 'fill') return found;
+    await page.getByRole('button', { name: 'Got it' }).click();
+  }
+  throw new Error('no Fill card came up');
 }
 
 /** Stands in for /api/judge, so no browser test needs the network. Returns what was sent. */
@@ -441,4 +455,130 @@ test('the privacy line leads to the privacy page in a new tab, and the session s
   await page.goto('/');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeFocused();
+});
+
+/** The home page's sentences for ?seed=, drawn the same way as src/ui/home.ts: one of Kapitel 1 for each visit. */
+function heroesFor(seed: number, visits: number) {
+  const sentences = bank.filter((w) => w.chapter === 1).flatMap((w) => w.sentences);
+  const random = rng(seed + 1);
+  return Array.from({ length: visits }, () => sentences[Math.floor(random() * sentences.length)]!);
+}
+
+test('home shows a sentence of Kapitel 1 with its word under the highlighter, another on the next visit', async ({ page }) => {
+  const [first, second] = heroesFor(SEED, 2) as [Word['sentences'][number], Word['sentences'][number]];
+  expect(second.de).not.toBe(first.de);
+  await page.goto(`/?seed=${SEED}`);
+  const hero = page.locator('.hero');
+  const shown = async (sentence: typeof first) => {
+    await expect(hero.locator('.sentence')).toHaveText(sentence.de);
+    await expect(hero.locator('.english')).toHaveText(sentence.en);
+    const marked = [sentence.targetPrefix, sentence.target].filter((i) => i !== undefined).sort((a, b) => a - b);
+    await expect(hero.locator('.hl')).toHaveText(marked.map((i) => bare(sentence.tokens[i]!.text)));
+  };
+  await shown(first);
+  await page.getByRole('link', { name: 'Start learning' }).click();
+  await page.getByRole('link', { name: 'Wortfluss' }).click();
+  await shown(second);
+});
+
+test('a noun carries its article in its colour: on its card, and when tapped in a sentence', async ({ page }) => {
+  // A seed whose first word is a noun said with one article, in a sentence that holds it.
+  const seed = Array.from({ length: 500 }, (_, i) => i + 1).find((s) => {
+    const word = drawnFor(s)[0]!;
+    return word.type === 'noun' && word.article !== null && !word.article.includes('/') && !word.pluralOnly && word.plural !== null;
+  })!;
+  await page.goto(`/?seed=${seed}#/learn`);
+  await page.getByRole('radio', { name: '5' }).check();
+  await page.getByRole('button', { name: 'Start' }).click();
+  const { card, word, sentence } = await currentCard(page);
+  const noun = word as Extract<Word, { type: 'noun' }>;
+  const head = card.locator('.headword .half');
+  await expect(head).toHaveText(noun.article!);
+  await expect(head).toHaveAttribute('data-colour', noun.article!);
+  await expect(card.locator('.headword')).toHaveText(`${noun.article} ${noun.lemma}`);
+  await expect(card.locator('.facts .half[data-colour="plural"]')).toHaveText('die');
+  await card.locator('.token').nth(sentence.target).click();
+  const token = sentence.tokens[sentence.target]!;
+  await expect(card.locator('.gloss')).toHaveText(`${noun.article} ${token.lemma} — ${token.gloss}`);
+});
+
+test('the river fills as cards are passed, and ripples on a right answer', async ({ page }) => {
+  const { card, answers } = await toFillCard(page);
+  const progress = page.getByRole('progressbar', { name: 'Session progress' });
+  const before = Number(await progress.getAttribute('value'));
+  await fillIn(page, answers);
+  await expect(card.locator('.result')).toHaveClass(/is-right/);
+  await expect(page.locator('.river')).toHaveClass(/is-rippling/);
+  await expect(progress).toHaveAttribute('value', String(before));
+  await expect(page.getByRole('button', { name: 'Next' })).toBeFocused();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(progress).toHaveAttribute('value', String(before + 1));
+  await expect(page.locator('.river')).not.toHaveClass(/is-rippling/);
+});
+
+test('the dark theme has no serious accessibility problem', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.goto(`/?seed=${SEED}`);
+  await expect(page.locator('.hero .sentence')).toBeVisible();
+  await checkScreen(page, 'home, dark');
+  await page.getByRole('link', { name: 'Start learning' }).click();
+  await checkScreen(page, 'choose, dark');
+  const { card } = await toFillCard(page);
+  await checkScreen(page, 'fill card, dark');
+  await card.locator('.token').first().click();
+  await checkScreen(page, 'a tapped word, dark');
+  await fillIn(page, (await currentCard(page)).answers.map(() => 'falsch'));
+  await expect(card.locator('.verdict')).toContainText('Not quite.');
+  await checkScreen(page, 'not quite, dark');
+  await page.getByRole('button', { name: 'Next' }).click();
+  const next = await currentCard(page);
+  if (next.kind === 'fill') {
+    await fillIn(page, next.answers);
+    await checkScreen(page, 'correct, dark');
+  }
+  for (const route of ['typing', 'privacy']) {
+    await page.goto(`/#/${route}`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await checkScreen(page, `${route}, dark`);
+  }
+});
+
+test('with less motion asked for, nothing is drawn, rises or ripples', async ({ page }) => {
+  const animation = (selector: string) => page.locator(selector).first().evaluate((element) => getComputedStyle(element).animationName);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  expect(await animation('.hero .hl')).toBe('none');
+  const { answers } = await toFillCard(page);
+  await fillIn(page, answers);
+  expect(await animation('.result')).toBe('none');
+  expect(await animation('.result .hl')).toBe('none');
+  expect(await animation('.river .ripple')).toBe('none');
+});
+
+test('the card under a tapped word is not squeezed at the edge, also when its font arrives late', async ({ page }) => {
+  await page.route('**/assets/bricolage-grotesque-latin-700-*', async (route) => {
+    await new Promise((done) => setTimeout(done, 400));
+    await route.continue();
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  // "Ich sehe keine Wolke." or another card of die Wolke: its word stands near the right edge.
+  const seed = Array.from({ length: 5000 }, (_, i) => i + 1).find((s) => drawnFor(s)[0]!.lemma === 'Wolke')!;
+  await page.goto(`/?seed=${seed}#/learn`);
+  await page.getByRole('radio', { name: '5' }).check();
+  await page.getByRole('button', { name: 'Start' }).click();
+  const { sentence } = await currentCard(page);
+  await page.locator('article.card .token').nth(sentence.target).click();
+  const heights = () =>
+    page.locator('article.card .gloss').evaluate(async (card: HTMLElement) => {
+      await new Promise((done) => setTimeout(done, 700));
+      await document.fonts.ready;
+      const placed = card.getBoundingClientRect().height;
+      const at = card.style.marginLeft;
+      card.style.marginLeft = '0';
+      const free = card.getBoundingClientRect().height;
+      card.style.marginLeft = at;
+      return { placed, free };
+    });
+  const { placed, free } = await heights();
+  expect(placed).toBe(free);
 });

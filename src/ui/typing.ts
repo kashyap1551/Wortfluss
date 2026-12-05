@@ -2,7 +2,7 @@ import { loadBank } from '../content/load.ts';
 import type { Sentence } from '../content/types.ts';
 import { shuffle, type Random } from '../engine/random.ts';
 import { matchTyping } from '../typing/match.ts';
-import { button, h } from './dom.ts';
+import { button, h, svg } from './dom.ts';
 import { header } from './header.ts';
 import { sentenceView } from './sentence.ts';
 import { TEXT } from './text.ts';
@@ -19,7 +19,7 @@ const clock = (ms: number) => {
 };
 
 export function typing(random: Random): Screen {
-  const stage = h('main', {});
+  const stage = h('main', { class: 'typing' });
   let timer: number | undefined;
   const stop = () => {
     window.clearInterval(timer);
@@ -44,6 +44,9 @@ export function typing(random: Random): Screen {
     const upcoming = () => queue[(position + 1) % queue.length]!;
 
     const time = h('p', { class: 'timer', role: 'timer', 'aria-label': TEXT.timeLeft }, clock(minutes * 60_000));
+    // The ring empties as the time runs; the time itself is written inside it.
+    const circle = (name: string) => svg('circle', { class: name, cx: '40', cy: '40', r: '36', pathLength: '100' });
+    const ring = h('div', { class: 'clock' }, svg('svg', { viewBox: '0 0 80 80', 'aria-hidden': 'true', focusable: 'false' }, circle('track'), circle('left')), time);
     const letters = h('p', { class: 'letters', lang: 'de', 'aria-hidden': 'true' });
     const spoken = h('p', { class: 'visually-hidden', lang: 'de', id: 'typing-target', 'aria-live': 'polite' });
     const english = h('p', { class: 'english', id: 'typing-english' });
@@ -94,7 +97,9 @@ export function typing(random: Random): Screen {
 
     const tick = () => {
       if (over()) return end();
-      time.textContent = clock(deadline! - Date.now());
+      const left = deadline! - Date.now();
+      time.textContent = clock(left);
+      ring.style.setProperty('--gone', String(100 * (1 - left / (minutes * 60_000))));
     };
 
     field.addEventListener('input', () => {
@@ -125,7 +130,7 @@ export function typing(random: Random): Screen {
 
     stage.replaceChildren(
       h('h1', { class: 'visually-hidden' }, TEXT.typingTitle),
-      time,
+      ring,
       h('div', { class: 'typing-box' }, letters, field),
       spoken,
       english,
@@ -152,7 +157,7 @@ export function typing(random: Random): Screen {
       title,
       h('h2', {}, TEXT.typedTitle),
       typed.length
-        ? h('ol', { class: 'typed-list' }, ...typed.map((s) => h('li', { class: 'panel' }, sentenceView(s), h('p', { class: 'english' }, s.en))))
+        ? h('ol', { class: 'typed-list' }, ...typed.map((s) => h('li', { class: 'tile' }, sentenceView(s), h('p', { class: 'english' }, s.en))))
         : h('p', {}, TEXT.typedNone),
       h('div', { class: 'actions' }, button(TEXT.typeAgain, { class: 'primary', onclick: () => { setup(); focusTitle(); } }), h('a', { class: 'button', href: '#/' }, TEXT.home)),
     );
