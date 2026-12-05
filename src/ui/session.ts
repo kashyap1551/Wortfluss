@@ -1,7 +1,7 @@
 import { wordById } from '../content/load.ts';
 import { answerOf, bare } from '../content/text.ts';
 import type { Sentence, Word } from '../content/types.ts';
-import { checkSentence, type Verdict } from '../engine/answer.ts';
+import { checkSentence, written, type Verdict } from '../engine/answer.ts';
 import type { Card, Session } from '../engine/session.ts';
 import { judgeClient, type Opinion } from '../judge/client.ts';
 import { button, h } from './dom.ts';
@@ -125,7 +125,7 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
     const answer = () => [`${TEXT.theAnswer} `, h('strong', { lang: 'de' }, solution)];
     const message = h('p', { class: `verdict ${passed ? 'is-right' : 'is-wrong'}`, id: nextId('verdict'), role: 'status' });
     if (another) message.append(TEXT.anotherWay);
-    else if (passed) message.append(TEXT.correct, ...(verdict!.exact ? [] : [` ${TEXT.written} `, h('span', { lang: 'de' }, `${(verdict!.as ?? solution).replace(/[.!?]$/, '')}.`)]));
+    else if (passed) message.append(TEXT.correct, ...(verdict!.exact ? [] : [` ${TEXT.written} `, h('span', { lang: 'de' }, written(verdict!, expected))]));
     else if (rejected) message.append(TEXT.notQuite);
     else message.append(...(verdict ? [`${TEXT.notQuite} `] : []), ...answer());
     const judged = rejected

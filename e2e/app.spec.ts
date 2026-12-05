@@ -254,7 +254,7 @@ test('e typed for é counts, and the card shows how it is written', async ({ pag
     if (kind === 'fill' && word.lemma === 'Café') {
       expect(answers).toEqual(['Café']);
       await fillIn(page, ['Cafe']);
-      await expect(card.locator('.verdict')).toHaveText('Correct. Written: Café.');
+      await expect(card.locator('.verdict')).toHaveText('Correct. Written: Café');
       return;
     }
     await fillIn(page, answers);

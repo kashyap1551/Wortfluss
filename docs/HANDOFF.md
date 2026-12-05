@@ -1,12 +1,13 @@
 # Handoff
 
-## State (2026-12-05, round W-9, branch `w-9-after-a1`, not merged)
+## State (2026-12-05, round W-10, branch `w-10-finish`, not merged)
 
-- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank and the live judge. Pull request #6 (W-8) was merged by the reviewer after all 6 checks passed (merge `c3432c4`).
+- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank, the live judge and W-9. Pull request #7 (W-9) was merged by the reviewer after all 6 checks passed (merge `acbb855`).
 - **The A1 bank is complete:** 12 chapters, 1692 words, 3384 sentences.
 - **The reviewer's read of W-8:** all 752 new sentences of Kapitel 10 to 12 and the 5 changed ones: no German error found. Two English changes, applied on this branch.
 - **Live check by the reviewer** (2026-12-05, about 09:00 Berlin time, no Groq call): `/api/judge` settled a Kapitel 10 and a Kapitel 12 bank sentence by code (200, correct) and refused a sentence that is not in the bank (400). The live guard knows the new chapters.
-- **This branch:** *die Arten* and *die Kulturen*; *k. o.* counts beside *k.o.* in Fill and Write; the summary cards of *sein* and *haben* show the simple past.
+- **W-9:** *die Arten* and *die Kulturen*; *k. o.* counts beside *k.o.* in Fill and Write; the summary cards of *sein* and *haben* show the simple past.
+- **This branch:** the *Written:* line keeps the answer's own ending and adds no full stop; the heading *Simple past* is approved.
 - **The owner's standing go:** the reviewer merges each Wortfluss round after reading every new sentence, once all checks are green. Claude Code does not merge.
 - **Loading:** the first page carries no sentence data. Starting a session or the typing fetches the twelve chapter files together (about 1,316 kB, 252 kB compressed); the largest is 156 kB (Kapitel 2).
 - **Judge text** unchanged: version 1, hash `a3f3cbffb8bd`. **Fresh sentences:** version 2, hash `664f74fdd951`; nothing of them is on the site.
@@ -21,8 +22,6 @@ Possible steps, for the reviewer to choose; nothing of them is to be built yet.
 ## Open points
 
 - **For the reviewer to decide:**
-  - On a Write card, an answer accepted through *ae*, *e* for *é* or *k. o.* shows *Written:* with a full stop, also where the sentence ends in *?* or *!*. This is older than this round.
-  - The new heading *Simple past* is DRAFT until the owner approves it.
   - The English cannot lead only to the course's sentence for *Doktorin* (also *Ärztin*), *das Deutsche* (also *die deutsche Sprache*) and *Wir haben noch Kontakt*. Such answers go to the judge.
 - The main-clause check still refuses a main question after another greeting (*Gute Nacht, Also*), after *wie* plus another word (*wie alt, wie lange*), and with a second comma (*Hallo, wie geht es dir, Anna?*). A verb that is neither a bank verb nor irregular is known only in the forms the rule makes. The check cannot see a subordinate clause without one of its words (*Ich glaube, das ist richtig*).
 - The course's list gives close words that the English can only partly keep apart: *Lokal, Restaurant, Kneipe, Beisl, Beiz*; *Morgen, Vormittag*; *gern, mögen*; *Apfelschorle, Apfelsaftschorle*; *billig, günstig*; *leise, ruhig*; *öffnen, aufmachen*; *schließen, zumachen*; *zu, zu sein, zuhaben, geschlossen*.
