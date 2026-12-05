@@ -98,3 +98,26 @@ Newest at the bottom. "W-1" marks choices made while building round W-1 that PRD
 ## W-4: words approved (owner, in chat)
 
 - 2026-12-05: the owner approved the W-3 words as written: the five Write-card lines, the privacy page and README.md (with the clause on the guard).
+
+## W-5: records (2026-12-05)
+
+- Pull request #2 (W-2 to W-4) was merged by the reviewer on the owner's go (about 05:29 Berlin time, merge `6583968`). The owner set a Groq key made only for Wortfluss in Vercel. The reviewer's live check of the judge passed (about 05:31; `docs/ai-eval/day0-results.md`, "Live").
+
+## W-5: what the fresh-sentence test taught, now bank rules
+
+- 2026-12-05 — The lessons hold for every sentence of the bank too (CLAUDE.md, "Content rules"). The "(female)" check and the main-clause check moved from the fresh-sentence rules to the rules of every sentence.
+- 2026-12-05 — Code cannot know that a noun is a person: it holds "(female)" in a word's English to *die* nouns, and the review does the rest.
+- 2026-12-05 — The main-clause check also refuses a main question after a comma. In Kapitel 1, *Entschuldigung, wo ist der Bahnhof?* became *Entschuldigung, ist das der Bahnhof?*; seven sentences that put "(female)" on another word were rewritten.
+
+## W-5: Kapitel 2 and 3
+
+- 2026-12-05 — ***Café* is left out for now**: é cannot be typed from the on-screen keys, and the answer check does not take e for é. Teaching it needs a decision (a key, or one more leniency).
+- 2026-12-05 — *Zumba* is left out: it is a brand name.
+- 2026-12-05 — Left out as classroom material, like *Kursplakat*: *Lernwortschatz, Übungsbuch, Lernkarte, Artikelbild, Bildgeschichte*. As grammar terms: among others *Endung, Form, Artikel, bestimmt*. *weitere* is left out as a determiner, like *andere*.
+- 2026-12-05 — Kept, though they also serve exercises: *ankreuzen, markieren, Kapitel, Seite, passend, gegenseitig*.
+- 2026-12-05 — *ja, nein, grüezi, grüß Gott, moin, zu dritt, zu Fuß* are phrases; numbers are `adjective-adverb`, *Million* and *Milliarde* nouns. *dritt* is taught as *zu dritt*. Sports used without an article (*Fußball, Tennis…*) are nouns with `article: null`.
+- 2026-12-05 — The row "es gibt" is the verb *geben*, with one sentence for each use. Plural-only nouns carry `plural: null`, as *die USA* does.
+- 2026-12-05 — A female noun whose English hides it says "(female)" (*Ärztin*); one with an English word of its own does not (*Kellnerin* waitress, *Schauspielerin* actress, *Handwerkerin* craftswoman).
+- 2026-12-05 — The compact format used to write the chapters stayed a temporary script again: the JSON is the only source.
+- 2026-12-05 — Against the review's suggestion, *Theater-Festival* keeps its hyphen and *Bauzeit, Frühling, Herbst* keep no plural: the course word list has it so.
+- 2026-12-05 — The browser tests read every chapter file, in the order the app loads them.
