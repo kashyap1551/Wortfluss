@@ -29,7 +29,7 @@
   --moss-ink: #11654A;
   --ember-tint: #FDF0E5;
   --ember-ink: #9C480B;
-  --slot: #FFF2BF;        /* the empty gap */
+  --slot: #E3EBFD;        /* the empty gap: a pale tint of the river */
   --focus-halo: #14213D;  /* a dark line around the yellow focus ring, which alone is too pale on white */
 
   --display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
@@ -59,11 +59,11 @@
     --on-article: #0E1530;
     --edge: #7886BA;
     --river-edge: #4663C2;
-    --moss-tint: #12353F;
+    --moss-tint: #0F3D2E;
     --moss-ink: #4CCB94;
-    --ember-tint: #33283C;
+    --ember-tint: #47300F;
     --ember-ink: #FF9F5A;
-    --slot: #38373F;
+    --slot: #243369;
     --focus-halo: #FFD23F;
   }
 }

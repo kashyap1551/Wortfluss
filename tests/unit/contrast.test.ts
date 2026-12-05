@@ -18,6 +18,31 @@ describe('colours', () => {
     expect(Object.keys(both.dark).sort()).toEqual(Object.keys(both.light).sort());
   });
 
+  describe.each(['light', 'dark'] as const)('the tints in %s keep their hue, none reads as grey', (theme) => {
+    const channels = (name: string) => [1, 3, 5].map((i) => parseInt(both[theme][name]!.slice(i, i + 2), 16)) as [number, number, number];
+
+    it('the gap is a tint of the river', () => {
+      const [r, g, b] = channels('slot');
+      expect(b).toBeGreaterThan(g);
+      expect(g).toBeGreaterThan(r);
+      // Light: pale but plainly blue. Dark: a navy, far from grey.
+      expect(b - r).toBeGreaterThanOrEqual(theme === 'light' ? 20 : 50);
+    });
+
+    it('not quite is warm: amber, not mauve', () => {
+      const [r, g, b] = channels('ember-tint');
+      expect(r).toBeGreaterThan(g);
+      expect(g).toBeGreaterThan(b);
+      expect(r - b).toBeGreaterThanOrEqual(theme === 'light' ? 20 : 45);
+    });
+
+    it('correct is green, not teal', () => {
+      const [r, g, b] = channels('moss-tint');
+      expect(g).toBeGreaterThan(b);
+      expect(b).toBeGreaterThan(r);
+    });
+  });
+
   describe.each(['light', 'dark'] as const)('%s', (theme) => {
     it.each(PAIRS)('%s on %s, at least %s:1 (%s)', (front, back, least) => {
       expect(ratio(both[theme][front]!, both[theme][back]!)).toBeGreaterThanOrEqual(least);

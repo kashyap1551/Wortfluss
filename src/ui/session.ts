@@ -87,7 +87,7 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
   // Only a Write answer may be sent to the judge, and the card says so.
   const notice = !fill && h('p', { class: 'ai-notice' }, `${TEXT.aiNotice} `, h('a', { href: '#/privacy', target: '_blank', rel: 'noopener' }, TEXT.privacyTitle));
 
-  let german: Node[] = [];
+  let german: HTMLElement[] = [];
   if (fill) {
     const replace = new Map<number, Node>();
     gapIndexes.forEach((index, n) => {
@@ -119,10 +119,6 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
     const another = opinion?.verdict === 'correct';
     const rejected = opinion?.verdict === 'wrong' ? opinion : null;
     const passed = another || (verdict?.correct ?? false);
-    for (const field of fields) {
-      field.readOnly = true;
-      field.classList.add(passed ? 'is-right' : 'is-wrong');
-    }
     const solution = expected.join(' … ');
     const typed = fields.map((f) => f.value.trim()).filter(Boolean).join(' … ');
     const answer = () => [`${TEXT.theAnswer} `, h('strong', { lang: 'de' }, solution)];
@@ -150,15 +146,28 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
       ...(!passed && typed ? [h('p', { class: 'typed' }, `${TEXT.youWrote} `, h('span', { lang: 'de' }, typed))] : []),
       ...(opinion === null ? [h('p', { class: 'note' }, TEXT.aiUnavailable)] : []),
       ...judged,
-      sentenceView(sentence, { mark: true }),
       ...(!passed && !card.review ? [h('p', { class: 'note' }, TEXT.comesBack)] : []),
       next,
     );
-    actions.remove();
-    keys.remove();
-    // The sentence with the gap gives way to the whole sentence.
-    for (const node of german) (node as HTMLElement).hidden = fill;
+    solve(passed, another);
     next.focus();
+  }
+
+  /**
+   * After the answer the card holds the whole sentence, its word under the highlighter, and the English under it;
+   * what was only there for answering goes. A Write answer the judge accepted as another way stays to be seen.
+   */
+  function solve(passed: boolean, another: boolean): void {
+    const solved = sentenceView(sentence, { mark: true });
+    if (passed) solved.classList.add('is-right');
+    english.className = 'english';
+    english.before(solved);
+    for (const node of [...german, actions, keys, ...(notice ? [notice] : [])]) node.remove();
+    if (fill) return;
+    const field = fields[0]!;
+    if (!another) return field.remove();
+    field.readOnly = true;
+    field.classList.add('is-right');
   }
 
   /** The code check said no to a Write answer: the judge may still say yes. The card waits. */

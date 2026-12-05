@@ -144,8 +144,8 @@ input[type='text'] { font: 700 1.375rem var(--display); color: var(--ink); backg
 input[type='text'].gap { width: 7ch; max-width: calc(100% - 0.5em); margin: 0 0.12em; padding: 0 0.3rem; font: inherit; letter-spacing: inherit; text-align: center; background: var(--slot); border-width: 0 0 3px; border-radius: 0.3em 0.3em 0.15em 0.15em; }
 .gap-wrap { display: inline-block; max-width: 100%; white-space: nowrap; }
 input.write { width: 100%; margin: 0 0 0.75rem; }
-input[type='text'].is-right { border-color: var(--moss-ink); }
-input[type='text'].is-wrong { border-color: var(--ember-ink); border-style: dashed; }
+/* A Write answer accepted as another way to say it. */
+input[type='text'].is-right { border-color: var(--moss-ink); margin: 0; }
 .keys { display: flex; gap: 0.5rem; margin: 0.5rem 0 0; }
 .key { min-width: 3.25rem; padding: 0.25rem; font: 700 1.25rem var(--display); }
 .typed, .note { color: var(--ink-soft); }
@@ -164,9 +164,10 @@ input[type='text'].is-wrong { border-color: var(--ember-ink); border-style: dash
 .verdict strong, .verdict span { color: var(--ink); }
 .tick { width: 1.15em; height: 1.15em; margin-right: 0.35em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 .suggested span, .answer strong, .typed span { font-family: var(--display); font-weight: 700; font-size: 1.1875rem; }
-.result .sentence { font-size: clamp(1.5rem, 5vw, 2rem); margin-top: 0.25rem; }
-.result.is-right .hl { animation: turn-moss 400ms ease-out; }
-@keyframes turn-moss { 0%, 70% { background-color: var(--moss); } 100% { background-color: var(--yolk); } }
+/* The card's sentence after a right answer: the highlighter turns moss and stays so. */
+.sentence-block.is-right .hl { background-color: var(--moss); animation: turn-moss 400ms ease-out; }
+@keyframes turn-moss { from { background-color: var(--yolk); } }
+.sheet form > :last-child { margin-bottom: 0; }
 
 @media (max-width: 39.99rem) {
   .session { padding-bottom: 0; }
