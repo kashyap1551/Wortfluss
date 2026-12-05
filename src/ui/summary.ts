@@ -1,21 +1,24 @@
 import { wordById } from '../content/load.ts';
 import type { Verb, Word } from '../content/types.ts';
 import type { Session } from '../engine/session.ts';
-import { conjugate, PERSONS } from '../grammar/verbs.ts';
+import { conjugate, pastTable, PERSONS, type Table } from '../grammar/verbs.ts';
 import { h } from './dom.ts';
 import { perfectLine, wordFacts } from './facts.ts';
 import { header } from './header.ts';
 import { TEXT } from './text.ts';
 
+const formsTable = (caption: string, forms: Table) =>
+  h(
+    'table',
+    {},
+    h('caption', {}, caption),
+    h('tbody', {}, ...PERSONS.map((p) => h('tr', { lang: 'de' }, h('th', { scope: 'row' }, p.label), h('td', {}, forms[p.key])))),
+  );
+
 function verbTable(verb: Verb): HTMLElement[] {
-  const forms = conjugate(verb);
   return [
-    h(
-      'table',
-      {},
-      h('caption', {}, TEXT.presentTense),
-      h('tbody', {}, ...PERSONS.map((p) => h('tr', { lang: 'de' }, h('th', { scope: 'row' }, p.label), h('td', {}, forms[p.key])))),
-    ),
+    formsTable(TEXT.presentTense, conjugate(verb)),
+    ...(verb.simplePast ? [formsTable(TEXT.simplePast, pastTable(verb.simplePast))] : []),
     h('p', {}, ...perfectLine(verb).map((part) => (typeof part === 'string' ? part : h('span', { lang: 'de' }, part.de)))),
   ];
 }

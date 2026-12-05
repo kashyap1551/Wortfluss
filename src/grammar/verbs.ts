@@ -92,6 +92,18 @@ export function conjugate(verb: { infinitive: string; prefix: string | null; erF
   return Object.fromEntries(PERSONS.map((p, i) => [p.key, whole(forms[i]!, p.key)])) as Table;
 }
 
+/**
+ * The simple past, from the form the data gives for ich and er. A past in -e takes -n (hatten), another -en (waren).
+ * One ending in -d, -t or a hissing sound would need an e more (du standest), so it is refused until a verb needs it.
+ */
+export function pastTable(past: string): Table {
+  const inE = past.endsWith('e');
+  if (!inE && /[dtsßzx]$/.test(past)) throw new Error(`no rule for the simple past "${past}"`);
+  const plural = inE ? 'n' : 'en';
+  const endings: Forms = ['', 'st', '', plural, 't', plural];
+  return Object.fromEntries(PERSONS.map((p, i) => [p.key, past + endings[i]!])) as Table;
+}
+
 /** "hat gemacht", "hat sich gefreut"; null for a verb with no perfect of its own. */
 export const perfect = (verb: { auxiliary: string | null; participle: string | null; reflexive?: boolean }): string | null =>
   verb.auxiliary && verb.participle ? [verb.auxiliary, ...(verb.reflexive ? ['sich'] : []), verb.participle].join(' ') : null;

@@ -228,6 +228,14 @@ describe('content check', () => {
     expect(broken(noun, (w) => { w.reflexive = true; })).toMatch(/reflexive/);
   });
 
+  it('takes a simple past on a verb of one part only', () => {
+    const plain = (): Verb => ({ ...verb(), id: 'haben', lemma: 'haben', infinitive: 'haben', prefix: null, erForm: 'hat', participle: 'gehabt', simplePast: 'hatte', sentences: [sentence('Ich=ich *habe=haben Zeit.'), sentence('Er=er *hat=haben Zeit.')] });
+    expect(errors(plain())).toEqual([]);
+    expect(broken(plain, (w) => { w.simplePast = ' '; })).toMatch(/simplePast/);
+    expect(broken(verb, (w) => { w.simplePast = 'stellte'; })).toMatch(/simplePast/);
+    expect(broken(noun, (w) => { w.simplePast = 'war'; })).toMatch(/simplePast/);
+  });
+
   it('asks for the sentence with the other article where a Write card has the learner type one', () => {
     const either = (also?: string[], article: 'der/das' | 'der/die' = 'der/das'): Word => {
       const first = sentence('Der=der/die/das *Koffer ist=sein schwer.');
