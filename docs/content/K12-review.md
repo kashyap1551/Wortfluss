@@ -33,3 +33,7 @@ Before the review: grammar facts and chapter membership were compared by script 
 ## Second pass: everything that changed
 
 All 13 changed entries (10 German sentences among them): no finding.
+
+## Reviewer’s read
+
+2026-12-05: the reviewer read all 752 new sentences of Kapitel 10 to 12 (the 272 of this chapter among them) and the 5 changed ones: no German error found. One English change in this chapter: *zurückfinden* 1, “Can you find your way back on your own?” The reviewer also gave *die Art* and *die Kultur* their plurals (*Arten, Kulturen*; first-pass findings 2 and 3), and *k. o.* now counts beside *k.o.* (finding 17). Accepted: *Skiurlaub* and *Snowboardurlaub* as one word, and *Weise* without a plural.
