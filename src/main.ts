@@ -34,7 +34,7 @@ let screens = 0;
 /** A session of these words. Those met before count as reviewed when finished; the others were kept when the learner met them. */
 function begin(ids: readonly string[], seed: number, skipMeet = false): void {
   const before = new Set(ids.filter((id) => progress.has(id)));
-  session = new Session(ids, seed, { skipMeet, onDone: (id, clean) => before.has(id) && progress.review(id, clean) });
+  session = new Session(ids, seed, { skipMeet, onDone: (id, outcome) => before.has(id) && progress.review(id, outcome) });
   location.hash = '#/session';
 }
 
@@ -43,9 +43,11 @@ async function start({ count, from }: Choice): Promise<void> {
   const asked = screens;
   // A chapter fetches its own file; all together, every one.
   const { words } = from === 'mixed' ? await loadBank() : await loadChapters([from]);
+  // A chapter's new words come the most used first; where the index cannot be had, in the chapter's own order.
+  const order = from === 'mixed' ? [] : await loadIndex().then((index) => index[String(from)] ?? [], () => []);
   // The learner may have gone elsewhere while the words were on their way.
   if (screens !== asked) return;
-  begin(from === 'mixed' ? drawWords(words, count, rng(seed)) : drawFromChapter(words, progress.met, count, rng(seed)), seed);
+  begin(from === 'mixed' ? drawWords(words, count, rng(seed)) : drawFromChapter(words, progress.met, count, rng(seed), order), seed);
 }
 
 /** The words that are due: only their chapters are fetched. */

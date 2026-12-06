@@ -43,6 +43,14 @@ describe('drawing the words of a chapter', () => {
     expect(drawFromChapter(chapter, new Set(['a', 'b', 'c', 'd']), 5, rng(1))).toEqual(['e', 'f']);
   });
 
+  it('takes the most used first when given the chapter in that order, leaving out those met, partners as before', () => {
+    const order = ['f', 'e', 'b', 'a', 'd', 'c'];
+    expect(drawFromChapter(chapter, new Set(), 3, rng(1), order)).toEqual(['f', 'e', 'b']);
+    expect(drawFromChapter(chapter, new Set(['f']), 4, rng(1), order)).toEqual(['e', 'b', 'd', 'c']);
+    // Words the order does not name come last, in the chapter's order.
+    expect(drawFromChapter(chapter, new Set(), 4, rng(1), ['e'])).toEqual(['e', 'a', 'c', 'd']);
+  });
+
   it('is the same whatever the seed, as it is in order', () => {
     expect(drawFromChapter(chapter, new Set(), 4, rng(1))).toEqual(drawFromChapter(chapter, new Set(), 4, rng(99)));
   });

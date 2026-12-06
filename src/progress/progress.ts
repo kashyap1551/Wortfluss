@@ -1,6 +1,7 @@
+import type { Outcome } from '../engine/session.ts';
 import { addDays, dayOf, isDay, type Day } from './days.ts';
 
-/** A word moves up a box when answered right and back to box 1 when wrong. Box n is due this many days after. */
+/** A word moves up a box when answered right, stays where it is after a one-letter slip, and goes back to box 1 when wrong. Box n is due this many days after. */
 export const BOX_DAYS = [1, 3, 7, 14, 30] as const;
 export type Box = 1 | 2 | 3 | 4 | 5;
 /** Words a day, new or reviewed. */
@@ -115,11 +116,11 @@ export class Progress {
     this.#save();
   }
 
-  /** A word met before and now finished again, with no wrong answer (`clean`) or with one. It counts for today. */
-  review(id: string, clean: boolean): void {
+  /** A word met before and now finished again: up a box if `clean`, in the same box after an `almost`, box 1 if `wrong`. It counts for today. */
+  review(id: string, outcome: Outcome): void {
     const entry = this.#kept.words[id];
     if (!entry) return this.meet(id);
-    const box = clean ? (Math.min(entry.box + 1, 5) as Box) : 1;
+    const box = outcome === 'clean' ? (Math.min(entry.box + 1, 5) as Box) : outcome === 'almost' ? entry.box : 1;
     this.#kept.words[id] = { box, due: addDays(this.today, BOX_DAYS[box - 1]!) };
     this.#count();
     this.#save();

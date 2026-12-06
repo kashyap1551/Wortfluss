@@ -1,10 +1,11 @@
 # Handoff
 
-## State (2026-12-06, round W-16, branch `w-16-keep`, not merged)
+## State (2026-12-06, round W-17, branch `w-17-answers`, not merged)
 
-- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank, the live judge, the look, the typing page of W-15 and the case study. Pull request #12 (W-15) was merged by the reviewer (merge `f095fe5`).
+- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank, the live judge, the look, the typing page of W-15 and the case study. Pull request #13 (W-16) was merged by the reviewer (merge `bc12fcede643635acbde965e56a069a869af6965`), with every new sentence of its report approved.
 - **The A1 bank is complete:** 12 chapters, 1692 words, 3384 sentences.
-- **This branch (W-16):** Listen buttons with the device’s own German voice; progress kept in this browser (`src/progress/`), with reviews, a daily goal and a streak; a chapter path (*From*); *Almost!* for one wrong letter; typing with *My words*. Details and choices: DECISIONS, W-16. The report: `docs/rounds/W-16-report.md`.
+- **This branch (W-17):** *Almost!* now keeps the word in its box (neither up nor back to box 1; a wrong answer in the same session still decides), and a chapter's new words come the most used first, counted over the bank's own 3,384 sentences (`content/a1-index.json`, made by `npm run content:index`). Details: DECISIONS, W-17; the report: `docs/rounds/W-17-report.md`.
+- **W-16 (merged):** Listen buttons with the device’s own German voice; progress kept in this browser (`src/progress/`), with reviews, a daily goal and a streak; a chapter path (*From*); *Almost!* for one wrong letter; typing with *My words*. Details and choices: DECISIONS, W-16. The report: `docs/rounds/W-16-report.md`.
 - **Waiting for the reviewer:** every DRAFT in `docs/WORDING.md` (the new English), and the questions in the report.
 - **The owner's standing go:** the reviewer merges each Wortfluss round after reading every new sentence, once all checks are green. Claude Code does not merge.
 - **Loading:** the first page's script is 43 kB (17 kB compressed) and holds no sentence; the home page then fetches Kapitel 1 (118 kB, 23 kB compressed) for its sentence. Four font files, 79 kB in all. The choice page and a review fetch a list of the chapters’ words (15 kB, 7 kB compressed); a session in one chapter fetches that chapter’s file, a Mixed session and the typing fetch all of them; a word one letter off fetches the list of the bank’s words (39 kB, 12 kB compressed).
@@ -19,6 +20,7 @@ Possible steps, for the reviewer to choose; nothing of them is to be built yet.
 
 ## Open points
 
+- **Not yet checked on a real phone or in Safari; voices may differ there.**
 - **The Listen button and the reading aloud are untested on a real phone and in Safari**, where the list of voices and what `localService` says may differ. In the browser tests a stand-in speech is used. The home page of a learner with no local German voice shows no button at all.
 - **Progress is only in one browser on one device.** Another browser, a private window, or clearing the site’s data starts again. There is no export.
 
