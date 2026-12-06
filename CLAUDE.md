@@ -7,7 +7,7 @@ Read this first, then `PRD.md` (the product), `docs/HANDOFF.md` (state) and `doc
 A static site for complete beginners learning German words inside short sentences, with no account, plus a calm typing page.
 The look is round W-11’s (playful, clean, bold; light and dark). The word list follows the A1 textbook *Netzwerk neu* chapter by chapter; every sentence and all English are our own.
 Since W-3 one thing leaves the browser: a Write answer that is not the bank sentence goes to our function `/api/judge`, which asks a model on Groq (owner's decision, 2026-12-05).
-Wortfluss stores nothing the learner types (the browser keeps one count of the day's checks), and the browser calls no other host. Fresh AI sentences are not on the site.
+Wortfluss stores nothing the learner types. It keeps progress only (which words were met and when each is due, the day's count, the streak, one switch), in this browser (`localStorage`), and the browser also keeps one count of the day's checks. The browser calls no other host. Fresh AI sentences are not on the site.
 
 ## Stack
 
@@ -25,12 +25,13 @@ Node 24 (it runs the `.ts` scripts directly, so use only erasable TypeScript and
 | `npm run eval:ai` | the Day-0 test of the live AI (PRD §4). Without the owner's two switches it only prints its plan. `-- --fresh-only` runs the retry of the fresh sentences alone. The owner runs it; Claude Code is denied the switch |
 | `npm run e2e` | browser tests, desktop and 375 px phone (once: `npx playwright install chromium`) |
 | `npm run readme:shots` | takes the README's three pictures from a fresh build into `docs/img/` (same one-time install) |
+| `npm run content:index` | writes `content/a1-index.json` and `content/a1-forms.json` from the chapter files; run it after changing a chapter (a unit test fails when they are old) |
 
 GitHub Actions runs `verify` and `e2e` on every push and pull request.
 
 ## Where things are
 
-- `src/engine/` session engine, word draw, answer check, seeded random. No DOM. `src/grammar/verbs.ts` verb tables. `src/typing/match.ts` (letters against the input) and `src/typing/run.ts` (a typing run: lines, clock, words at the end).
+- `src/engine/` session engine, word draw, answer check, seeded random. No DOM. `src/grammar/verbs.ts` verb tables. `src/typing/match.ts` (letters against the input) and `src/typing/run.ts` (a typing run: lines, clock, words at the end). `src/engine/almost.ts` (one letter off). `src/progress/` what the browser keeps (`progress.ts`: boxes, goal, streak; `days.ts`). `src/speech/speaker.ts` the device's own German voice. `src/device.ts` the one of each for the visit.
 - `src/content/` types, loader (each chapter is its own file, fetched when a session or the typing needs the words), content rules (`check.ts`). `src/ui/` screens; all visible English is in `src/ui/text.ts`. Colours, type and shapes are in `src/tokens.css`, the only place a colour is written; `src/styles.css` uses them, and `tests/colours.ts` lists the pairs the contrast test holds against WCAG AA.
 - `content/a1/kNN.json` one file per chapter (the source of truth; one token per line). `content/spelling-allow.json` names and words the dictionary lacks.
 - `tests/unit/`, `e2e/`. `legacy/` is v1, kept as history, not built or tested. `docs/history/` v1's documents.
@@ -44,7 +45,7 @@ GitHub Actions runs `verify` and `e2e` on every push and pull request.
 2. Nothing moves on by itself. Every card waits for the learner. (The typing page has no cards: since W-15, the owner’s idea, its next line comes by itself once typed.)
 3. Answer checking is lenient on case, spaces and final punctuation, and accepts ae/oe/ue/ss for ä/ö/ü/ß and e for é (that direction only, then shows the exact spelling), in Fill, Write and typing alike. Fill and Write also take *k. o.* for *k.o.* The reason is keyboard access, not German knowledge: many keyboards lack these letters. Typing asks for no punctuation at all (W-15). Never lenient on the word itself.
 4. Verb tables come from code (`conjugate`), never typed per word and never from AI.
-5. No accounts, tracking, analytics or ads. No paid service. The only run-time call is the Write card's `/api/judge`; no key ever reaches the browser. The judge's text, shape and settings are pinned by hash: change them only on purpose, with a new test.
+5. No accounts, tracking, analytics or ads. No paid service. Progress stays in the browser: it is never sent anywhere, and the voice is only one that is on the device. The only run-time call is the Write card's `/api/judge`; no key ever reaches the browser. The judge's text, shape and settings are pinned by hash: change them only on purpose, with a new test.
 6. A word is learned in a sentence. A verb is met in a sentence with its form in use.
 
 ## Content rules
@@ -101,5 +102,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-15 (branch `w-15-typing`) changed the typing page: no punctuation to type, the next line comes by itself, single words in the last 15% of the time. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #11 (W-13 and W-14: the README's pictures and the approved `docs/CASE-STUDY.md`) are merged.
+Round W-16 (branch `w-16-keep`) added Listen buttons, progress kept in this browser (reviews, a daily goal, a streak), a chapter path, *Almost!* for one wrong letter, and typing with *My words*. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #12 (W-15, the typing page) are merged.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.

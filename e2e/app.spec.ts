@@ -1,60 +1,11 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import AxeBuilder from '@axe-core/playwright';
+import { readdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { bare, headword } from '../src/content/text.ts';
-import type { ChapterFile, Word } from '../src/content/types.ts';
-import { drawWords } from '../src/engine/draw.ts';
+import type { Word } from '../src/content/types.ts';
 import { rng, shuffle } from '../src/engine/random.ts';
+import { bank, chapters, checkScreen, currentCard, drawnFor, fillIn, guardForeign, SEED } from './helpers.ts';
 
-/** Every chapter file, in the order the app loads them (src/content/load.ts). */
-const chapters = new URL('../content/a1/', import.meta.url);
-const bank: Word[] = readdirSync(chapters)
-  .filter((name) => name.endsWith('.json'))
-  .sort()
-  .flatMap((name) => (JSON.parse(readFileSync(new URL(name, chapters), 'utf8')) as ChapterFile).words);
-const wordById = (id: string) => bank.find((w) => w.id === id)!;
-
-/** The words the app draws for ?seed=, computed the same way as src/main.ts. */
-const drawnFor = (seed: number) => drawWords(bank, 5, rng(Math.floor(rng(seed)() * 2 ** 31))).map(wordById);
-/** A seed whose five words hold a verb, so the summary has a table. */
-const SEED = Array.from({ length: 500 }, (_, i) => i + 1).find((s) => drawnFor(s).some((w) => w.type === 'verb'))!;
-
-/** Serious and critical accessibility problems, and sideways scrolling: both must be absent on every screen. */
-async function checkScreen(page: Page, name: string) {
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-  expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`), `axe on ${name}`).toEqual([]);
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  expect(overflow, `sideways scroll on ${name}`).toBeLessThanOrEqual(0);
-}
-
-async function currentCard(page: Page) {
-  const card = page.locator('article.card');
-  const [kind, id, n] = await Promise.all(['data-kind', 'data-word', 'data-sentence'].map((a) => card.getAttribute(a)));
-  const word = wordById(id!);
-  const sentence = word.sentences[Number(n)]!;
-  const answers = kind === 'write' ? [sentence.de] : [sentence.target, sentence.targetPrefix].filter((i) => i !== undefined).map((i) => bare(sentence.tokens[i]!.text));
-  return { card, kind: kind!, word, sentence, answers };
-}
-
-async function fillIn(page: Page, answers: string[]) {
-  const fields = page.locator('article.card input');
-  for (const [i, answer] of answers.entries()) await fields.nth(i).fill(answer);
-  await fields.nth(answers.length - 1).press('Enter');
-}
-
-test.beforeEach(async ({ page }) => {
-  const foreign: string[] = [];
-  page.on('request', (request) => {
-    const url = new URL(request.url());
-    if (url.protocol !== 'data:' && url.hostname !== 'localhost') foreign.push(request.url());
-  });
-  (page as Page & { foreign: string[] }).foreign = foreign;
-});
-
-test.afterEach(async ({ page }) => {
-  expect((page as Page & { foreign: string[] }).foreign, 'requests to another host').toEqual([]);
-});
+guardForeign(test);
 
 test('home → choose 5 → a full session with one wrong answer → summary', async ({ page }) => {
   await page.goto(`/?seed=${SEED}`);
@@ -67,6 +18,7 @@ test('home → choose 5 → a full session with one wrong answer → summary', a
   await expect(page.getByRole('radio', { name: '10' })).toBeChecked();
   await checkScreen(page, 'choose');
   await page.getByRole('radio', { name: '5' }).check();
+  await page.getByLabel('From', { exact: true }).selectOption('mixed'); // a seed draws at random from all chapters
   await page.getByRole('button', { name: 'Start' }).click();
 
   const checked = new Set<string>();
@@ -172,6 +124,7 @@ test('an umlaut key puts its letter at the cursor, and ae is accepted with the e
   const seed = Array.from({ length: 2000 }, (_, i) => i + 1).find((s) => drawnFor(s).some(hasUmlaut))!;
   await page.goto(`/?seed=${seed}#/learn`);
   await page.getByRole('radio', { name: '5' }).check();
+  await page.getByLabel('From', { exact: true }).selectOption('mixed'); // a seed draws at random from all chapters
   await page.getByRole('button', { name: 'Start' }).click();
   for (let turn = 0; turn < 60; turn++) {
     const { card, kind, answers } = await currentCard(page);
@@ -339,6 +292,7 @@ test('e typed for é counts, and the card shows how it is written', async ({ pag
   const seed = Array.from({ length: 20_000 }, (_, i) => i + 1).find((s) => drawnFor(s).some((w) => w.lemma === 'Café'))!;
   await page.goto(`/?seed=${seed}#/learn`);
   await page.getByRole('radio', { name: '5' }).check();
+  await page.getByLabel('From', { exact: true }).selectOption('mixed'); // a seed draws at random from all chapters
   await page.getByRole('button', { name: 'Start' }).click();
   for (let turn = 0; turn < 60; turn++) {
     const { card, kind, word, answers } = await currentCard(page);
@@ -390,14 +344,24 @@ test('the home page fetches Kapitel 1 only; the choice and the typing page fetch
   await expect(page.locator('article.card')).toBeVisible();
 });
 
-test('a session fetches the chapters when it starts', async ({ page }) => {
+test('a session of mixed words fetches every chapter when it starts, one of a chapter fetches that chapter alone', async ({ page }) => {
   const asked = chapterRequests(page);
   await page.goto('/#/learn');
   await page.waitForLoadState('networkidle');
   expect(asked).toEqual([]);
+  await page.getByLabel('From', { exact: true }).selectOption('mixed');
   await page.getByRole('button', { name: 'Start' }).click();
   await expect(page.locator('article.card')).toBeVisible();
   expect([...asked].sort()).toEqual(CHAPTERS);
+
+  const second = await page.context().newPage();
+  const chapterTwo = chapterRequests(second);
+  await second.goto('/#/learn');
+  await second.getByLabel('From', { exact: true }).selectOption('2');
+  await second.getByRole('button', { name: 'Start' }).click();
+  await expect(second.locator('article.card')).toBeVisible();
+  await second.waitForLoadState('networkidle');
+  expect(chapterTwo).toEqual(['k02']);
 });
 
 const LOAD_FAILED = 'The words could not be loaded. Check your connection and reload the page.';
@@ -418,6 +382,7 @@ test('if the words cannot be fetched, the page says so', async ({ page }) => {
 async function toWriteCard(page: Page) {
   await page.goto(`/?seed=${SEED}#/learn`);
   await page.getByRole('radio', { name: '5' }).check();
+  await page.getByLabel('From', { exact: true }).selectOption('mixed'); // a seed draws at random from all chapters
   await page.getByRole('button', { name: 'Start' }).click();
   for (let turn = 0; turn < 40; turn++) {
     const found = await currentCard(page);
@@ -436,6 +401,7 @@ async function toWriteCard(page: Page) {
 async function toFillCard(page: Page) {
   await page.goto(`/?seed=${SEED}#/learn`);
   await page.getByRole('radio', { name: '5' }).check();
+  await page.getByLabel('From', { exact: true }).selectOption('mixed'); // a seed draws at random from all chapters
   await page.getByRole('button', { name: 'Start' }).click();
   for (let turn = 0; turn < 10; turn++) {
     const found = await currentCard(page);
@@ -589,6 +555,7 @@ test('a noun carries its article in its colour: on its card, and when tapped in 
   })!;
   await page.goto(`/?seed=${seed}#/learn`);
   await page.getByRole('radio', { name: '5' }).check();
+  await page.getByLabel('From', { exact: true }).selectOption('mixed'); // a seed draws at random from all chapters
   await page.getByRole('button', { name: 'Start' }).click();
   const { card, word, sentence } = await currentCard(page);
   const noun = word as Extract<Word, { type: 'noun' }>;
@@ -665,6 +632,7 @@ test('the card under a tapped word is not squeezed at the edge, also when its fo
   const seed = Array.from({ length: 5000 }, (_, i) => i + 1).find((s) => drawnFor(s)[0]!.lemma === 'Wolke')!;
   await page.goto(`/?seed=${seed}#/learn`);
   await page.getByRole('radio', { name: '5' }).check();
+  await page.getByLabel('From', { exact: true }).selectOption('mixed'); // a seed draws at random from all chapters
   await page.getByRole('button', { name: 'Start' }).click();
   const { sentence } = await currentCard(page);
   await page.locator('article.card .token').nth(sentence.target).click();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { drawWords } from '../../src/engine/draw';
+import { drawFromChapter, drawWords } from '../../src/engine/draw';
 import { rng } from '../../src/engine/random';
 
 const bank = [
@@ -31,5 +31,34 @@ describe('drawing words', () => {
 
   it('returns what there is when the bank is too small', () => {
     expect(drawWords(bank, 20, rng(1))).toHaveLength(5);
+  });
+});
+
+describe('drawing the words of a chapter', () => {
+  const chapter = [{ id: 'a', partner: 'b' }, { id: 'b', partner: 'a' }, { id: 'c' }, { id: 'd' }, { id: 'e' }, { id: 'f' }];
+
+  it('takes the words in the order of the chapter, leaving out those already met', () => {
+    expect(drawFromChapter(chapter, new Set(), 3, rng(1))).toEqual(['a', 'c', 'd']);
+    expect(drawFromChapter(chapter, new Set(['a', 'c']), 3, rng(1))).toEqual(['b', 'd', 'e']);
+    expect(drawFromChapter(chapter, new Set(['a', 'b', 'c', 'd']), 5, rng(1))).toEqual(['e', 'f']);
+  });
+
+  it('is the same whatever the seed, as it is in order', () => {
+    expect(drawFromChapter(chapter, new Set(), 4, rng(1))).toEqual(drawFromChapter(chapter, new Set(), 4, rng(99)));
+  });
+
+  it('does not take a word and its partner in one session, and the partner comes next time', () => {
+    const first = drawFromChapter(chapter, new Set(), 6, rng(1));
+    expect(first).toEqual(['a', 'c', 'd', 'e', 'f']);
+    expect(drawFromChapter(chapter, new Set(first), 6, rng(1))).toEqual(['b']);
+  });
+
+  it('draws from the whole chapter, in a random order, once every word has been met', () => {
+    const met = new Set(chapter.map((w) => w.id));
+    const drawn = drawFromChapter(chapter, met, 4, rng(5));
+    expect(drawn).toHaveLength(4);
+    expect(new Set(drawn).size).toBe(4);
+    expect(drawFromChapter(chapter, met, 4, rng(5))).toEqual(drawn);
+    expect(new Set(Array.from({ length: 30 }, (_, i) => drawFromChapter(chapter, met, 1, rng(i + 1))[0])).size).toBeGreaterThan(2);
   });
 });

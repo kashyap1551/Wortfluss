@@ -64,6 +64,8 @@ try {
 
   await page.getByRole('link', { name: 'Start learning' }).click();
   await page.getByRole('radio', { name: '5' }).check();
+  // The seed's words are a random draw from all chapters: the pictures keep to them.
+  await page.getByLabel('From', { exact: true }).selectOption('mixed');
   await page.getByRole('button', { name: 'Start' }).click();
   let filled = false;
   for (let turn = 0; turn < 60; turn++) {

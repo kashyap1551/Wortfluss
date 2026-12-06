@@ -4,6 +4,7 @@ import { around } from '../content/text.ts';
 import type { Sentence, Token } from '../content/types.ts';
 import { articleChip } from './chip.ts';
 import { h } from './dom.ts';
+import { listenButton } from './listen.ts';
 import { TEXT } from './text.ts';
 
 let count = 0;
@@ -34,11 +35,14 @@ function point(card: HTMLElement, at: HTMLElement): void {
 
 /** A German sentence in which every word can be tapped or focused for its lemma and English. */
 export function sentenceView(sentence: Sentence, options: Options = {}): HTMLElement {
-  const gloss = h('p', { class: 'gloss', role: 'status' }, TEXT.tapHint);
+  const meaning = h('span', { class: 'meaning-line', role: 'status' }, TEXT.tapHint);
+  let said = '';
+  const gloss = h('div', { class: 'gloss' }, meaning, listenButton(TEXT.listenWord, () => said));
   const show = (token: Token, at: HTMLElement) => {
     const noun = nounByLemma(token.lemma);
     const chips = noun ? chipsOf(noun) : [];
-    gloss.replaceChildren(...(chips.length ? [articleChip(chips), ' '] : []), h('strong', { lang: 'de' }, token.lemma), ` — ${token.gloss}`);
+    said = chips.length ? `${chips[0]!.article} ${token.lemma}` : token.lemma;
+    meaning.replaceChildren(...(chips.length ? [articleChip(chips), ' '] : []), h('strong', { lang: 'de' }, token.lemma), ` — ${token.gloss}`);
     gloss.classList.add('is-open');
     point(gloss, at);
     // The first tap may be what fetches the card's bold face: measure again once it has arrived.

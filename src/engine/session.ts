@@ -36,6 +36,13 @@ interface Open {
   dueAt: number;
 }
 
+export interface SessionOptions {
+  /** Words already met: no New word card, each word goes straight to its tests. */
+  skipMeet?: boolean;
+  /** Called when a word has passed all its tests: `clean` if no answer to it was wrong on the way. */
+  onDone?: (wordId: string, clean: boolean) => void;
+}
+
 export class Session {
   readonly wordIds: readonly string[];
   current: Card | null;
@@ -45,8 +52,10 @@ export class Session {
   private done: string[] = [];
   private retried = new Set<string>();
   private shown = 0;
+  private readonly options: SessionOptions;
 
-  constructor(wordIds: readonly string[], seed: number) {
+  constructor(wordIds: readonly string[], seed: number, options: SessionOptions = {}) {
+    this.options = options;
     this.wordIds = [...wordIds];
     this.waiting = [...wordIds];
     this.random = rng(seed);
@@ -78,6 +87,7 @@ export class Session {
       } else if (word.passed === 2) {
         this.open = this.open.filter((w) => w !== word);
         this.done.push(word.id);
+        this.options.onDone?.(word.id, !this.retried.has(word.id));
       } else {
         word.passed = (word.passed + 1) as Step;
         word.dueAt = index + 1 + GAPS[word.passed];
@@ -91,7 +101,13 @@ export class Session {
     const others = this.open.filter((w) => w.id !== last?.wordId);
     const due = others.filter((w) => w.dueAt <= this.shown);
     if (due.length) return this.test(this.earliest(due));
-    if (this.waiting.length && this.open.length < MAX_ACTIVE) return this.meet(this.waiting.shift()!);
+    if (this.waiting.length && this.open.length < MAX_ACTIVE) {
+      const next = this.waiting.shift()!;
+      if (!this.options.skipMeet) return this.meet(next);
+      const word: Open = { id: next, passed: 0, dueAt: this.shown };
+      this.open.push(word);
+      return this.test(word);
+    }
     if (others.length) return this.test(this.earliest(others));
     // Only the word just shown is left in progress.
     const finished = this.done.filter((id) => id !== last?.wordId);

@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "content:check": "node scripts/content-check.ts",
+    "content:index": "node scripts/index-content.ts",
     "verify": "node scripts/verify.ts",
     "eval:ai": "node scripts/ai-eval.ts",
     "readme:shots": "node scripts/readme-shots.ts",

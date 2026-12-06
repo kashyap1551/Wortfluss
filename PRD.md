@@ -12,7 +12,7 @@ A complete beginner opens wortfluss, taps one button, picks how many new words t
 
 - **Who is it for?** Complete beginners, anywhere, with English as their help language. The owner and a friend, who learn German at A1–A2 level, are the first testers.
 - **Why sentences, not flashcards?** A word learned inside a sentence, and then produced by the learner, sticks better than a word only recognised (the generation effect, v1's founding idea).
-- **Why no account?** A short session should start in one tap. Wortfluss saves nothing; the only thing that leaves the browser is what the learner types, to be judged (§3).
+- **Why no account?** A short session should start in one tap. Wortfluss keeps nothing on a server; the only thing that leaves the browser is what the learner types, to be judged (§3). Progress (which words were met, when each is due) stays in the browser (W-16).
 - **Where does AI come in?** At build time and live (the owner's decision, 2026-12-05). At build time AI (Claude Code) writes the bank's sentences, translations and glosses; code checks every one; a separate review pass and the reviewer read them before they ship. Live, a language model on Groq does two things: it **judges what the learner types** (it accepts other correct German with the same meaning, and explains a mistake in one short English sentence), and it **writes fresh sentences** for later tests in a session. The first time a learner meets a word, the sentence is always a checked one from the bank. A fresh sentence is shown only if it passes the code checks and an AI grammar check; otherwise the bank's sentence is shown. Fresh sentences are labelled as made by AI. Daily limits apply per visitor and overall; when one is reached, the site falls back to the bank and the normal check. Each of the two goes on the site only after its test of §4 has passed: the judge has, fresh sentences have not.
 - **Is it the official Klett material?** No. Wortfluss follows the word list of the *Netzwerk neu* A1 glossary as its syllabus, but writes its own sentences and English. It is not affiliated with Klett.
 
@@ -31,7 +31,7 @@ A complete beginner opens wortfluss, taps one button, picks how many new words t
 10. Daily AI limits per visitor and overall. At a limit, or when the AI fails, the bank and the normal check carry on.
 11. A privacy line on the site: what the learner types is sent to Groq to be judged, and nothing is stored by Wortfluss.
 
-**Later:** A2 chapters (the A2 glossary's layout needs a second extractor); remembering seen words in the browser; a light theme.
+**Later:** A2 chapters (the A2 glossary's layout needs a second extractor); a light theme.
 
 **Never:** accounts, tracking or analytics, ads, AI calls from the live site without a check in between.
 

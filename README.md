@@ -10,7 +10,7 @@ How it was built, what went wrong and what is left: [a short case study](docs/CA
 
 ## How a session works
 
-Pick 5, 10 or 20 new words. You meet each word in a sentence, later fill it into that sentence and into a second one, and finally write a whole sentence from its English. Words come back at growing gaps; a wrong answer shows the right one and comes back sooner. Every word of a sentence can be tapped for its meaning, and nothing moves on by itself. At the end you see what you learned, with plurals and verb forms. A second page, "Learn German by typing", is a minute or two of calm typing.
+Pick 5, 10 or 20 new words. You meet each word in a sentence, later fill it into that sentence and into a second one, and finally write a whole sentence from its English. Words come back at growing gaps; a wrong answer shows the right one and comes back sooner. Every word of a sentence can be tapped for its meaning, and nothing moves on by itself. At the end you see what you learned, with plurals and verb forms. A Listen button says a sentence or a word in your device's own German voice, if it has one. The site remembers which words you met and brings them back after 1, 3, 7, 14 and 30 days, with a goal of 10 words a day; this stays in your browser. You can learn chapter by chapter or mixed. A second page, "Learn German by typing", is a minute or two of calm typing.
 
 ![A gap filled correctly: the word under a green highlighter](docs/img/fill-correct.png)
 
@@ -25,7 +25,7 @@ Pick 5, 10 or 20 new words. You meet each word in a sentence, later fill it into
 
 ## Privacy
 
-A "Write the sentence" answer that differs from the course's sentence is sent, with that sentence and its English, to Groq to be judged, and Wortfluss stores nothing you type: [privacy](https://wortfluss-roan.vercel.app/#/privacy).
+A "Write the sentence" answer that differs from the course's sentence is sent, with that sentence and its English, to Groq to be judged, and Wortfluss stores nothing you type (your progress is kept only in your browser): [privacy](https://wortfluss-roan.vercel.app/#/privacy).
 
 ## Run it
 
