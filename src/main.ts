@@ -1,10 +1,15 @@
-import { loadBank } from './content/load.ts';
-import { drawWords } from './engine/draw.ts';
+import { loadBank, loadChapters, loadIndex, hasWord } from './content/load.ts';
+import { chapterOf } from './content/path.ts';
+import { progress } from './device.ts';
+import { drawFromChapter, drawWords } from './engine/draw.ts';
 import { rng } from './engine/random.ts';
 import { Session } from './engine/session.ts';
+import { REVIEW_AT_MOST } from './progress/progress.ts';
 import './tokens.css';
 import './styles.css';
-import { choose } from './ui/choose.ts';
+import { choose, type Choice } from './ui/choose.ts';
+import { h } from './ui/dom.ts';
+import { header } from './ui/header.ts';
 import { home } from './ui/home.ts';
 import { privacy } from './ui/privacy.ts';
 import { sessionScreen } from './ui/session.ts';
@@ -26,14 +31,33 @@ let leave: (() => void) | null = null;
 let first = true;
 let screens = 0;
 
-async function start(count: number): Promise<void> {
+/** A session of these words. Those met before count as reviewed when finished; the others were kept when the learner met them. */
+function begin(ids: readonly string[], seed: number, skipMeet = false): void {
+  const before = new Set(ids.filter((id) => progress.has(id)));
+  session = new Session(ids, seed, { skipMeet, onDone: (id, clean) => before.has(id) && progress.review(id, clean) });
+  location.hash = '#/session';
+}
+
+async function start({ count, from }: Choice): Promise<void> {
   const seed = newSeed();
   const asked = screens;
-  const { words } = await loadBank();
+  // A chapter fetches its own file; all together, every one.
+  const { words } = from === 'mixed' ? await loadBank() : await loadChapters([from]);
   // The learner may have gone elsewhere while the words were on their way.
   if (screens !== asked) return;
-  session = new Session(drawWords(words, count, rng(seed)), seed);
-  location.hash = '#/session';
+  begin(from === 'mixed' ? drawWords(words, count, rng(seed)) : drawFromChapter(words, progress.met, count, rng(seed)), seed);
+}
+
+/** The words that are due: only their chapters are fetched. */
+async function review(): Promise<void> {
+  const asked = screens;
+  const index = await loadIndex();
+  const due = progress.due().slice(0, REVIEW_AT_MOST);
+  await loadChapters(due.flatMap((id) => chapterOf(index, id) ?? []));
+  if (screens !== asked) return;
+  const ids = due.filter(hasWord);
+  if (!ids.length) return location.replace('#/');
+  begin(ids, newSeed(), true);
 }
 
 function render(): void {
@@ -54,6 +78,10 @@ function render(): void {
     if (!session || session.current) return location.replace('#/');
     nodes = summary(session);
     title = TEXT.summaryTitle;
+  } else if (route === 'review') {
+    const failed = h('p', { class: 'note', role: 'alert' });
+    review().catch(() => (failed.textContent = TEXT.loadFailed));
+    nodes = [header(), h('main', {}, failed)];
   } else if (route === 'privacy') {
     nodes = privacy();
     title = TEXT.privacyTitle;

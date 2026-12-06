@@ -1,4 +1,5 @@
 import { loadBank } from '../content/load.ts';
+import { progress } from '../device.ts';
 import type { Random } from '../engine/random.ts';
 import { matchTyping } from '../typing/match.ts';
 import { TypingRun, type Line } from '../typing/run.ts';
@@ -27,15 +28,23 @@ export function typing(random: Random): Screen {
     timer = undefined;
   };
 
+  /** From this many words met on, the learner may type with those words only. */
+  const ENOUGH = 20;
+
   const setup = () => {
+    const mine = progress.met.size >= ENOUGH;
+    const choice = (value: string, label: string) => h('label', { class: 'switch' }, h('input', { type: 'radio', name: 'from', value, checked: value === 'mine' }), h('span', {}, label));
     stage.replaceChildren(
       h('h1', { tabindex: '-1' }, TEXT.typingTitle),
       h('p', { class: 'lead' }, TEXT.typingLine),
-      h('div', { class: 'actions' }, button(TEXT.oneMinute, { class: 'primary', onclick: () => start(1) }), button(TEXT.twoMinutes, { class: 'primary', onclick: () => start(2) })),
+      ...(mine ? [h('fieldset', { class: 'from' }, h('legend', {}, TEXT.typingFrom), choice('mine', TEXT.typingMine), choice('all', TEXT.typingAll))] : []),
+      h('div', { class: 'actions' },
+        button(TEXT.oneMinute, { class: 'primary', onclick: () => start(1, mine && stage.querySelector<HTMLInputElement>('input[name=from]:checked')?.value === 'mine') }),
+        button(TEXT.twoMinutes, { class: 'primary', onclick: () => start(2, mine && stage.querySelector<HTMLInputElement>('input[name=from]:checked')?.value === 'mine') })),
     );
   };
 
-  const start = (minutes: number) => {
+  const start = (minutes: number, mineOnly: boolean) => {
     // Undefined until the words arrive; the field takes the focus at once, so a phone opens its keyboard on the tap.
     let run: TypingRun | undefined;
     let shown: Line | undefined;
@@ -134,10 +143,12 @@ export function typing(random: Random): Screen {
     );
     field.focus();
     loadBank().then(
-      (bank) => {
+      (all) => {
         // The learner may have left meanwhile.
         if (!field.isConnected) return;
-        run = new TypingRun(bank, random, minutes);
+        // "My words": the sentences and the words of the words this browser has met.
+        const words = mineOnly ? all.words.filter((word) => progress.has(word.id)) : all.words;
+        run = new TypingRun({ words, sentences: words.flatMap((word) => word.sentences) }, random, minutes);
         show();
         if (field.value) field.dispatchEvent(new Event('input'));
       },

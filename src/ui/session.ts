@@ -1,12 +1,15 @@
-import { wordById } from '../content/load.ts';
+import { loadForms, wordById } from '../content/load.ts';
 import { answerOf, bare } from '../content/text.ts';
 import type { Sentence, Word } from '../content/types.ts';
+import { progress, speaker } from '../device.ts';
 import { checkSentence, written, type Verdict } from '../engine/answer.ts';
+import { nearMiss, type Near } from '../engine/almost.ts';
 import type { Card, Session } from '../engine/session.ts';
 import { judgeClient, type Opinion } from '../judge/client.ts';
 import { button, h, svg } from './dom.ts';
 import { wordFacts } from './facts.ts';
 import { header } from './header.ts';
+import { listenButton } from './listen.ts';
 import { river, type River } from './river.ts';
 import { nextId, sentenceView } from './sentence.ts';
 import { TEXT } from './text.ts';
@@ -26,6 +29,7 @@ export function sessionScreen(session: Session, finished: () => void): HTMLEleme
       stage.replaceChildren();
       return finished();
     }
+    speaker.stop();
     stream.set(session.progress.passed, session.progress.total);
     const word = wordById(card.wordId);
     const sentence = word.sentences[card.sentence]!;
@@ -33,10 +37,17 @@ export function sessionScreen(session: Session, finished: () => void): HTMLEleme
       session.answer(passed);
       show();
     };
-    const view = card.kind === 'meet' ? meetCard(word, sentence, () => advance(true)) : testCard(card, sentence, advance, stream);
+    // A word is met when the learner says so: it is kept, due tomorrow.
+    const met = () => {
+      progress.meet(word.id);
+      advance(true);
+    };
+    const view = card.kind === 'meet' ? meetCard(word, sentence, met) : testCard(card, sentence, advance, stream);
     stage.replaceChildren(view.element);
     window.scrollTo(0, 0);
     view.focus.focus({ preventScroll: true });
+    // The sentence of a new word may be read out at once. The sentence of a test never is: it would give the answer away.
+    if (card.kind === 'meet' && progress.aloud) speaker.speak(sentence.de);
   };
 
   queueMicrotask(show);
@@ -59,6 +70,17 @@ function cardShell(card: Pick<Card, 'kind' | 'wordId' | 'sentence'>, title: stri
   );
 }
 
+/** The text with the given letters under the highlighter. */
+function marked(text: string, at: readonly number[]): (Node | string)[] {
+  return [...text].map((letter, i) => (at.includes(i) ? h('span', { class: 'diff' }, letter) : letter));
+}
+
+/** What the card says of a slip of one letter: the word as it is written, and what was written, each with the different letter marked. */
+interface Slip {
+  word: (Node | string)[];
+  typed: (Node | string)[];
+}
+
 const tick = () => svg('svg', { class: 'tick', viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, svg('path', { d: 'M4.5 12.5l5 5 10-11' }));
 
 function meetCard(word: Word, sentence: Sentence, done: () => void): View {
@@ -67,7 +89,8 @@ function meetCard(word: Word, sentence: Sentence, done: () => void): View {
   german.id = nextId('german');
   const facts = h('div', { class: 'facts' }, ...wordFacts(word));
   const go = button(TEXT.gotIt, { class: 'primary big', 'aria-describedby': `${german.id} ${english.id}`, onclick: done });
-  return { element: cardShell({ kind: 'meet', wordId: word.id, sentence: 0 }, TEXT.meetTitle, [german, english, facts], go), focus: go };
+  const listen = listenButton(TEXT.listenSentence, () => sentence.de);
+  return { element: cardShell({ kind: 'meet', wordId: word.id, sentence: 0 }, TEXT.meetTitle, [german, english, listen, facts], go), focus: go };
 }
 
 function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => void, stream: River): View {
@@ -113,7 +136,7 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
    * `verdict` is the code check, null when the learner asked to see the answer.
    * `opinion` is the judge's: left out when it was not asked, null when it could not say.
    */
-  function settle(verdict: (Verdict & { as?: string }) | null, opinion?: Opinion | null): void {
+  function settle(verdict: (Verdict & { as?: string }) | null, opinion?: Opinion | null, slip?: Slip | null): void {
     if (answered) return;
     answered = true;
     const another = opinion?.verdict === 'correct';
@@ -121,11 +144,13 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
     const passed = another || (verdict?.correct ?? false);
     const solution = expected.join(' … ');
     const typed = fields.map((f) => f.value.trim()).filter(Boolean).join(' … ');
+    const wrote = slip ? slip.typed : [typed];
     const answer = () => [`${TEXT.theAnswer} `, h('strong', { lang: 'de' }, solution)];
     const message = h('p', { class: `verdict ${passed ? 'is-right' : 'is-wrong'}`, id: nextId('verdict'), role: 'status' });
     if (another) message.append(TEXT.anotherWay);
     else if (passed) message.append(TEXT.correct, ...(verdict!.exact ? [] : [` ${TEXT.written} `, h('span', { lang: 'de' }, written(verdict!, expected))]));
     else if (rejected) message.append(TEXT.notQuite);
+    else if (slip) message.append(`${TEXT.almost} `, h('strong', { lang: 'de' }, ...slip.word));
     else message.append(...(verdict ? [`${TEXT.notQuite} `] : []), ...answer());
     const judged = rejected
       ? [
@@ -143,7 +168,7 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
     result.className = `result ${passed ? 'is-right' : 'is-wrong'}`;
     result.replaceChildren(
       message,
-      ...(!passed && typed ? [h('p', { class: 'typed' }, `${TEXT.youWrote} `, h('span', { lang: 'de' }, typed))] : []),
+      ...(!passed && typed ? [h('p', { class: 'typed' }, `${TEXT.youWrote} `, h('span', { lang: 'de' }, ...wrote))] : []),
       ...(opinion === null ? [h('p', { class: 'note' }, TEXT.aiUnavailable)] : []),
       ...judged,
       ...(!passed && !card.review ? [h('p', { class: 'note' }, TEXT.comesBack)] : []),
@@ -162,6 +187,7 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
     if (passed) solved.classList.add('is-right');
     english.className = 'english';
     english.before(solved);
+    english.after(listenButton(TEXT.listenSentence, () => sentence.de));
     for (const node of [...german, actions, keys, ...(notice ? [notice] : [])]) node.remove();
     if (fill) return;
     const field = fields[0]!;
@@ -170,13 +196,58 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
     field.classList.add('is-right');
   }
 
-  /** The code check said no to a Write answer: the judge may still say yes. The card waits. */
-  async function consult(verdict: Verdict): Promise<void> {
+  /**
+   * Where a wrong answer is one letter off (E): for each gap of a Fill card, a right one or a slip, and at least one slip;
+   * for a Write card, a slip in one word of the course's sentence. `known` are the words of the bank: a slip that
+   * makes another of them is a different word.
+   */
+  function slips(verdicts: Verdict[], known?: ReadonlySet<string>): (Near | 'right')[] | null {
+    const found = fill
+      ? expected.map((want, n) => (verdicts[n]!.correct ? 'right' : nearMiss(want, fields[n]!.value, { known })))
+      : [[sentence.de, ...(sentence.also ?? [])].map((ref) => nearMiss(ref, fields[0]!.value, { known, ignoreCommas: true })).find((near) => near !== null) ?? null];
+    return found.every((one) => one !== null) ? (found as (Near | 'right')[]) : null;
+  }
+
+  /** What the card shows for a slip. */
+  function slipOf(found: (Near | 'right')[]): Slip {
+    const lead = (n: number) => fields[n]!.value.length - fields[n]!.value.trimStart().length;
+    if (!fill) {
+      const near = found[0] as Near;
+      return { word: marked(near.word, near.mark), typed: marked(fields[0]!.value.trim(), near.typedAt.map((i) => i - lead(0))) };
+    }
+    const joined = (parts: (Node | string)[][]) => parts.flatMap((part, n) => (n ? [' … ', ...part] : part));
+    return {
+      word: joined(expected.map((want, n) => marked(want, found[n] === 'right' ? [] : (found[n] as Near).at))),
+      typed: joined(fields.map((field, n) => marked(field.value.trim(), found[n] === 'right' ? [] : (found[n] as Near).typedAt.map((i) => i - lead(n))))),
+    };
+  }
+
+  /** A slip, once the words of the bank have been looked at; null if there is none or they cannot be looked at. */
+  async function slipAfterLooking(verdicts: Verdict[]): Promise<Slip | null> {
+    const known = await loadForms().catch(() => null);
+    const found = known && slips(verdicts, known);
+    return found ? slipOf(found) : null;
+  }
+
+  function lock(): void {
     waiting = true;
     for (const field of fields) field.readOnly = true;
     check.disabled = true;
     reveal.disabled = true;
+  }
+
+  /** A Fill answer one letter off: the card says "Almost", if the slip is not another word. It counts as wrong all the same. */
+  async function looksAlmost(verdict: Verdict, verdicts: Verdict[]): Promise<void> {
+    lock();
+    settle(verdict, undefined, await slipAfterLooking(verdicts));
+  }
+
+  /** The code check said no to a Write answer: a slip is only said so; otherwise the judge may still say yes. The card waits. */
+  async function consult(verdict: Verdict, verdicts: Verdict[]): Promise<void> {
+    lock();
     result.replaceChildren(h('p', { class: 'note', role: 'status' }, TEXT.checking));
+    const slip = slips(verdicts) ? await slipAfterLooking(verdicts) : null;
+    if (slip) return settle(verdict, undefined, slip);
     settle(verdict, await askJudge({ en: sentence.en, ref: sentence.de, answer: fields[0]!.value.trim() }));
   }
 
@@ -192,8 +263,10 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
         // Write may be given with the other article of a noun said with either; a gap has one answer.
         const verdicts = expected.map((want, n) => checkSentence({ de: want, also: fill ? undefined : sentence.also }, fields[n]!.value, { ignoreCommas: !fill }));
         const verdict = { correct: verdicts.every((v) => v.correct), exact: verdicts.every((v) => v.exact), as: fill ? undefined : verdicts[0]!.as };
-        if (fill || verdict.correct) settle(verdict);
-        else void consult(verdict);
+        if (verdict.correct) settle(verdict);
+        else if (!fill) void consult(verdict, verdicts);
+        else if (slips(verdicts)) void looksAlmost(verdict, verdicts);
+        else settle(verdict);
       },
     },
     ...(fill ? [...german, english] : [english, ...fields]),
