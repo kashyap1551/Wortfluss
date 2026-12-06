@@ -102,5 +102,5 @@ unique ids and lemmas; partners that name each other.
 
 ## Where to pick up
 
-Round W-16 (branch `w-16-keep`) added Listen buttons, progress kept in this browser (reviews, a daily goal, a streak), a chapter path, *Almost!* for one wrong letter, and typing with *My words*. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #12 (W-15, the typing page) are merged.
+Round W-16 added Listen buttons, progress kept in this browser (reviews, a daily goal, a streak), a chapter path, *Almost!* for one wrong letter, and typing with *My words*. The A1 bank is complete (1692 words, 3384 sentences); pull requests up to #13 (W-16) are merged. Round W-17 (branch `w-17-answers`) made *Almost!* keep the word's box and put a chapter's new words in the order of how often they are used in the bank.
 **No screen or deploy work for fresh sentences before their retry (`npm run eval:ai -- --fresh-only`, run by the owner) has passed; if it fails, they are dropped.** Next steps and open points: `docs/HANDOFF.md`.

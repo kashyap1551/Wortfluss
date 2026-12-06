@@ -33,8 +33,8 @@ export function sessionScreen(session: Session, finished: () => void): HTMLEleme
     stream.set(session.progress.passed, session.progress.total);
     const word = wordById(card.wordId);
     const sentence = word.sentences[card.sentence]!;
-    const advance = (passed: boolean) => {
-      session.answer(passed);
+    const advance = (passed: boolean, slip = false) => {
+      session.answer(passed, slip);
       show();
     };
     // A word is met when the learner says so: it is kept, due tomorrow.
@@ -93,7 +93,7 @@ function meetCard(word: Word, sentence: Sentence, done: () => void): View {
   return { element: cardShell({ kind: 'meet', wordId: word.id, sentence: 0 }, TEXT.meetTitle, [german, english, listen, facts], go), focus: go };
 }
 
-function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => void, stream: River): View {
+function testCard(card: Card, sentence: Sentence, advance: (passed: boolean, slip?: boolean) => void, stream: River): View {
   const fill = card.kind === 'fill';
   const title = card.review ? TEXT.reviewTitle : fill ? TEXT.fillTitle : TEXT.writeTitle;
   const english = h('p', { class: fill ? 'english' : 'english large', id: nextId('english') }, sentence.en);
@@ -160,7 +160,7 @@ function testCard(card: Card, sentence: Sentence, advance: (passed: boolean) => 
         ]
       : [];
     const describes = [message, ...judged].map((node) => node.id).join(' ');
-    const next = button(TEXT.next, { class: 'primary big', 'aria-describedby': describes, onclick: () => advance(passed) });
+    const next = button(TEXT.next, { class: 'primary big', 'aria-describedby': describes, onclick: () => advance(passed, !passed && Boolean(slip)) });
     if (passed) {
       message.prepend(tick());
       stream.ripple();

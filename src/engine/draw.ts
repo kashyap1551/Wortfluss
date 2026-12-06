@@ -14,10 +14,19 @@ export function drawWords(bank: readonly { id: string; partner?: string }[], cou
 }
 
 /**
- * New words from one chapter, in the chapter's order, leaving out those already met. A word and its partner are not
- * both taken; the partner comes in the next session. A chapter with nothing new left gives random words of itself.
+ * New words from one chapter, leaving out those already met, in `order` (the ids of the chapter, the most used first;
+ * a word it does not name comes last, and equals keep the chapter's order). A word and its partner are not both
+ * taken; the partner comes in the next session. A chapter with nothing new left gives random words of itself.
  */
-export function drawFromChapter(chapter: readonly { id: string; partner?: string }[], met: ReadonlySet<string>, count: number, random: Random): string[] {
-  const fresh = chapter.filter((word) => !met.has(word.id));
+export function drawFromChapter(
+  chapter: readonly { id: string; partner?: string }[],
+  met: ReadonlySet<string>,
+  count: number,
+  random: Random,
+  order: readonly string[] = [],
+): string[] {
+  const place = new Map(order.map((id, n) => [id, n]));
+  const first = (id: string) => place.get(id) ?? order.length;
+  const fresh = chapter.filter((word) => !met.has(word.id)).sort((a, b) => first(a.id) - first(b.id));
   return drawWords(fresh.length ? fresh : chapter, count, random, fresh.length > 0);
 }

@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { cardKey, MAX_ACTIVE, Session, type Card } from '../../src/engine/session';
+import { cardKey, MAX_ACTIVE, Session, type Card, type Outcome } from '../../src/engine/session';
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => `w${i}`);
 
 /** Plays a whole session; `fails` decides which graded cards are answered wrongly. */
-function play(session: Session, fails: (card: Card, turn: number) => boolean = () => false) {
+function play(session: Session, fails: (card: Card, turn: number) => boolean = () => false, slips: (card: Card, turn: number) => boolean = () => false) {
   const log: { card: Card; passed: boolean }[] = [];
   for (let turn = 0; session.current; turn++) {
     if (turn > 2000) throw new Error('the session never ends');
     const card = session.current;
     const passed = card.kind === 'meet' || !fails(card, turn);
     log.push({ card, passed });
-    session.answer(passed);
+    session.answer(passed, !passed && slips(card, turn));
   }
   return log;
 }
@@ -135,7 +135,7 @@ describe('session engine', () => {
 });
 
 describe('a review: words already met, with no New word card', () => {
-  const review = (n: number, seed: number, onDone?: (id: string, clean: boolean) => void) => new Session(ids(n), seed, { skipMeet: true, onDone });
+  const review = (n: number, seed: number, onDone?: (id: string, outcome: Outcome) => void) => new Session(ids(n), seed, { skipMeet: true, onDone });
 
   it('starts at once with a test of a word, and never shows a Meet card', () => {
     for (const seed of seeds) {
@@ -167,28 +167,55 @@ describe('a review: words already met, with no New word card', () => {
   });
 
   it('tells, for each word, when it is finished and whether it had a wrong answer on the way', () => {
-    const done: [string, boolean][] = [];
+    const done: [string, Outcome][] = [];
     let failed = false;
-    const log = play(review(5, 7, (id, clean) => done.push([id, clean])), (card) => card.wordId === 'w2' && card.kind === 'fill' && card.step === 1 && !failed && (failed = true));
+    const log = play(review(5, 7, (id, outcome) => done.push([id, outcome])), (card) => card.wordId === 'w2' && card.kind === 'fill' && card.step === 1 && !failed && (failed = true));
     expect(done).toHaveLength(5);
     expect(new Set(done.map(([id]) => id))).toEqual(new Set(ids(5)));
-    expect(Object.fromEntries(done)).toEqual({ w0: true, w1: true, w2: false, w3: true, w4: true });
+    expect(Object.fromEntries(done)).toEqual({ w0: 'clean', w1: 'clean', w2: 'wrong', w3: 'clean', w4: 'clean' });
     expect(log.length).toBeGreaterThan(15);
   });
 
   it('tells it the same in a session that starts with Meet cards', () => {
-    const done: [string, boolean][] = [];
-    play(new Session(ids(4), 5, { onDone: (id, clean) => done.push([id, clean]) }));
-    expect(done.map(([, clean]) => clean)).toEqual([true, true, true, true]);
+    const done: [string, Outcome][] = [];
+    play(new Session(ids(4), 5, { onDone: (id, outcome) => done.push([id, outcome]) }));
+    expect(done.map(([, outcome]) => outcome)).toEqual(['clean', 'clean', 'clean', 'clean']);
   });
 
   it('counts a word with a wrong answer as not clean even when the retry passes', () => {
-    const done: [string, boolean][] = [];
+    const done: [string, Outcome][] = [];
     let first = true;
-    play(review(3, 1, (id, clean) => done.push([id, clean])), (card) => {
+    play(review(3, 1, (id, outcome) => done.push([id, outcome])), (card) => {
       if (first && card.wordId === 'w0') return (first = false), true;
       return false;
     });
-    expect(done.find(([id]) => id === 'w0')![1]).toBe(false);
+    expect(done.find(([id]) => id === 'w0')![1]).toBe('wrong');
+  });
+
+  it('tells an almost when the only failed answers were one-letter slips, and the word still comes back', () => {
+    const done: [string, Outcome][] = [];
+    let first = true;
+    const log = play(
+      review(3, 1, (id, outcome) => done.push([id, outcome])),
+      (card) => card.wordId === 'w0' && first && !(first = false),
+      () => true,
+    );
+    expect(done.find(([id]) => id === 'w0')![1]).toBe('almost');
+    expect(done.filter(([id]) => id !== 'w0').map(([, outcome]) => outcome)).toEqual(['clean', 'clean']);
+    // The slip came back once more, as a wrong answer does: the word was asked four times, not three.
+    expect(log.filter((e) => e.card.wordId === 'w0' && !e.card.review)).toHaveLength(4);
+  });
+
+  it('lets a wrong answer decide when a word had both an almost and a wrong answer, in either order', () => {
+    for (const slipFirst of [true, false]) {
+      const done: [string, Outcome][] = [];
+      let turns = 0;
+      play(
+        review(1, 1, (id, outcome) => done.push([id, outcome])),
+        (card) => card.wordId === 'w0' && ++turns <= 2 && !card.review,
+        () => (slipFirst ? turns === 1 : turns === 2),
+      );
+      expect(done).toEqual([['w0', 'wrong']]);
+    }
   });
 });

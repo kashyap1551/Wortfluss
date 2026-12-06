@@ -12,6 +12,9 @@ guardForeign(test);
 const STORE = 'wortfluss.progress';
 const forms = new Set(JSON.parse(readFileSync(new URL('../content/a1-forms.json', import.meta.url), 'utf8')) as string[]);
 const chapterWords = (n: number) => bank.filter((w) => w.chapter === n);
+/** A chapter's word ids, the most used first (content/a1-index.json). */
+const index = JSON.parse(readFileSync(new URL('../content/a1-index.json', import.meta.url), 'utf8')) as Record<string, string[]>;
+const orderOf = (n: number) => index[String(n)]!;
 
 interface Voice {
   lang: string;
@@ -367,20 +370,23 @@ test.describe('progress on this device', () => {
 });
 
 test.describe('a chapter path', () => {
-  test('begins with Kapitel 1, in its order, and goes on from where the learner is', async ({ page }) => {
+  test('begins with Kapitel 1, the most used words first, and goes on from where the learner is', async ({ page }) => {
     await page.goto('/#/learn');
     const from = page.getByLabel('From', { exact: true });
     await expect(from).toHaveValue('1');
     await expect(from.locator('option')).toHaveText([...Array.from({ length: 12 }, (_, i) => `Kapitel ${i + 1}`), 'Mixed, all chapters']);
-    const first = drawFromChapter(chapterWords(1), new Set(), 5, rng(1));
+    const first = drawFromChapter(chapterWords(1), new Set(), 5, rng(1), orderOf(1));
     await startSession(page);
     const log = await playThrough(page);
     expect(log.filter((card) => card.kind === 'meet').map((card) => card.word)).toEqual(first);
+    // Not the first five of the chapter's list (Bulgarisch, Deutsch, Englisch ...), but words a beginner uses at once.
+    expect(first).toEqual(orderOf(1).slice(0, 5));
+    expect(first).not.toContain(chapterWords(1)[0]!.id);
 
     // The next session goes on with the words not yet met.
     await page.goto('/#/learn');
     await expect(from).toHaveValue('1');
-    const second = drawFromChapter(chapterWords(1), new Set(first), 5, rng(1));
+    const second = drawFromChapter(chapterWords(1), new Set(first), 5, rng(1), orderOf(1));
     expect(second.some((id) => first.includes(id))).toBe(false);
     await startSession(page);
     expect((await playThrough(page)).filter((card) => card.kind === 'meet').map((card) => card.word)).toEqual(second);
@@ -401,11 +407,11 @@ test.describe('a chapter path', () => {
     await expect(page.getByLabel('From', { exact: true })).toHaveValue('mixed');
   });
 
-  test('a chapter chosen by hand starts from its own first words', async ({ page }) => {
+  test('a chapter chosen by hand starts from its own most used word', async ({ page }) => {
     await page.goto('/#/learn');
     await page.getByLabel('From', { exact: true }).selectOption('4');
     await startSession(page);
-    expect((await currentCard(page)).word.id).toBe(chapterWords(4)[0]!.id);
+    expect((await currentCard(page)).word.id).toBe(orderOf(4)[0]);
   });
 });
 
@@ -445,6 +451,27 @@ test.describe('almost', () => {
     await expect(found.card.locator('.result')).toContainText(`You wrote: ${typo}`);
     await expect(found.card.locator('.result')).not.toContainText('Not quite');
     await checkScreen(page, 'almost');
+  });
+
+  test('a word in box 3 stays in box 3 after an almost, and the word still comes back', async ({ page }) => {
+    const target = (w: Word) => bare(w.sentences[0]!.tokens[w.sentences[0]!.target]!.text);
+    const word = chapterWords(3).find((w) => w.type === 'noun' && target(w).length >= 4 && slip(target(w)) !== null)!;
+    const { typo } = slip(target(word))!;
+    await page.clock.install({ time: new Date(2026, 11, 7, 10, 0) });
+    await keep(page, [word.id], { box: 3, due: '2000-01-01' });
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Review 1 word' }).click();
+    const first = await currentCard(page);
+    expect(first.kind).toBe('fill');
+    expect(first.card).toHaveAttribute('data-sentence', '0');
+    await fillIn(page, [typo]);
+    await expect(first.card.locator('.verdict')).toContainText('Almost!');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await playThrough(page);
+    // Box 3 still, due 7 days from today; the word counted for the day.
+    const kept = (await stored(page))!;
+    expect(kept.words[word.id]).toEqual({ box: 3, due: '2026-12-14' });
+    expect(kept.today).toEqual({ day: '2026-12-07', count: 1 });
   });
 
   test('a Fill answer of a word with 3 letters, or two letters off, is "Not quite"', async ({ page }) => {

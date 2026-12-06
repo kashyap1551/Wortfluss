@@ -6,6 +6,9 @@ export const GAPS = [1, 3, 6] as const;
 /** A failed test comes back after about this many other cards. */
 export const RETRY_GAP = 2;
 
+/** How a word went in a session: `clean` (nothing wrong), `almost` (a one-letter slip, and no other wrong answer) or `wrong`. */
+export type Outcome = 'clean' | 'almost' | 'wrong';
+
 export type CardKind = 'meet' | 'fill' | 'write';
 export type Step = 0 | 1 | 2;
 
@@ -39,8 +42,8 @@ interface Open {
 export interface SessionOptions {
   /** Words already met: no New word card, each word goes straight to its tests. */
   skipMeet?: boolean;
-  /** Called when a word has passed all its tests: `clean` if no answer to it was wrong on the way. */
-  onDone?: (wordId: string, clean: boolean) => void;
+  /** Called when a word has passed all its tests, with how it went: a wrong answer outweighs an almost. */
+  onDone?: (wordId: string, outcome: Outcome) => void;
 }
 
 export class Session {
@@ -51,6 +54,9 @@ export class Session {
   private open: Open[] = [];
   private done: string[] = [];
   private retried = new Set<string>();
+  /** Words with a wrong answer, and words with a one-letter slip; both come back, only the first sends a word to box 1. */
+  private wrong = new Set<string>();
+  private slipped = new Set<string>();
   private shown = 0;
   private readonly options: SessionOptions;
 
@@ -72,8 +78,8 @@ export class Session {
     return this.retried.has(wordId);
   }
 
-  /** Finishes the current card and moves to the next. `passed` is ignored for a Meet card. */
-  answer(passed: boolean): void {
+  /** Finishes the current card and moves to the next. `passed` is ignored for a Meet card. A `slip` is a failed answer that was only one letter off. */
+  answer(passed: boolean, slip = false): void {
     const card = this.current;
     if (!card) return;
     const index = this.shown++;
@@ -83,11 +89,12 @@ export class Session {
     } else if (!card.review && word) {
       if (!passed) {
         this.retried.add(word.id);
+        (slip ? this.slipped : this.wrong).add(word.id);
         word.dueAt = index + 1 + RETRY_GAP;
       } else if (word.passed === 2) {
         this.open = this.open.filter((w) => w !== word);
         this.done.push(word.id);
-        this.options.onDone?.(word.id, !this.retried.has(word.id));
+        this.options.onDone?.(word.id, this.wrong.has(word.id) ? 'wrong' : this.slipped.has(word.id) ? 'almost' : 'clean');
       } else {
         word.passed = (word.passed + 1) as Step;
         word.dueAt = index + 1 + GAPS[word.passed];

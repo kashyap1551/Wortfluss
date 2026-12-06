@@ -39,7 +39,7 @@ describe('the boxes', () => {
     for (const [i, day] of ['2026-12-07', '2026-12-10', '2026-12-17', '2026-12-31', '2027-01-30', '2027-03-01'].entries()) {
       const [y, m, d] = day.split('-').map(Number) as [number, number, number];
       at(y, m, d);
-      progress.review('tisch', true);
+      progress.review('tisch', 'clean');
       days.push(`${progress.boxOf('tisch')}:${progress.dueOf('tisch')}`);
       expect(i).toBeLessThan(6);
     }
@@ -50,17 +50,41 @@ describe('the boxes', () => {
   it('sends a word back to box 1 after a wrong answer, from any box', () => {
     const { progress } = setup();
     progress.meet('tisch');
-    for (let i = 0; i < 3; i++) progress.review('tisch', true);
+    for (let i = 0; i < 3; i++) progress.review('tisch', 'clean');
     expect(progress.boxOf('tisch')).toBe(4);
-    progress.review('tisch', false);
+    progress.review('tisch', 'wrong');
     expect(progress.boxOf('tisch')).toBe(1);
     expect(progress.dueOf('tisch')).toBe('2026-12-07');
+  });
+
+  it('keeps a word in its box after an almost: it does not move up and does not go back to box 1', () => {
+    const { progress, at } = setup();
+    progress.meet('tisch');
+    for (let i = 0; i < 2; i++) progress.review('tisch', 'clean');
+    expect(progress.boxOf('tisch')).toBe(3);
+    at(2026, 12, 7);
+    progress.review('tisch', 'almost');
+    expect(progress.boxOf('tisch')).toBe(3);
+    // Due again after the days of box 3, from the day of the review.
+    expect(progress.dueOf('tisch')).toBe('2026-12-14');
+  });
+
+  it('keeps box 1 and box 5 as they are after an almost, and counts the word for the day', () => {
+    const { progress } = setup();
+    progress.meet('a');
+    progress.review('a', 'almost');
+    expect(progress.boxOf('a')).toBe(1);
+    expect(progress.count).toBe(2);
+    for (let i = 0; i < 5; i++) progress.review('a', 'clean');
+    expect(progress.boxOf('a')).toBe(5);
+    progress.review('a', 'almost');
+    expect(progress.boxOf('a')).toBe(5);
   });
 
   it('leaves a word met before as it is when it is met again', () => {
     const { progress } = setup();
     progress.meet('tisch');
-    progress.review('tisch', true);
+    progress.review('tisch', 'clean');
     progress.meet('tisch');
     expect(progress.boxOf('tisch')).toBe(2);
   });
@@ -85,7 +109,7 @@ describe('the boxes', () => {
     progress.meet('a');
     at(2027, 2, 1);
     expect(progress.due()).toEqual(['a']);
-    progress.review('a', true);
+    progress.review('a', 'clean');
     expect(progress.dueOf('a')).toBe('2027-02-04');
   });
 });
@@ -95,7 +119,7 @@ describe('the day and the streak', () => {
     const { progress, at } = setup();
     progress.meet('a');
     progress.meet('b');
-    progress.review('a', true);
+    progress.review('a', 'clean');
     expect(progress.count).toBe(3);
     at(2026, 12, 7);
     expect(progress.count).toBe(0);
@@ -113,7 +137,7 @@ describe('the day and the streak', () => {
     progress.meet('c');
     expect(progress.streak).toBe(2); // the same day twice is one day
     at(2026, 12, 8);
-    progress.review('a', true);
+    progress.review('a', 'clean');
     expect(progress.streak).toBe(3);
   });
 
@@ -121,11 +145,11 @@ describe('the day and the streak', () => {
     const { progress, at } = setup();
     progress.meet('a');
     at(2026, 12, 7);
-    progress.review('a', true);
+    progress.review('a', 'clean');
     expect(progress.streak).toBe(2);
     at(2026, 12, 9);
     expect(progress.streak).toBe(0);
-    progress.review('a', true);
+    progress.review('a', 'clean');
     expect(progress.streak).toBe(1);
   });
 
@@ -235,7 +259,7 @@ describe('what is kept', () => {
     expect(progress.takeNotice()).toBe(true);
     expect(progress.takeNotice()).toBe(false);
     progress.meet('tisch');
-    progress.review('tisch', true);
+    progress.review('tisch', 'clean');
     expect(progress.boxOf('tisch')).toBe(2);
     expect(progress.count).toBe(2);
     progress.forget();
