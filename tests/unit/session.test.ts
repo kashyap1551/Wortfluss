@@ -133,3 +133,62 @@ describe('session engine', () => {
     expect(seeds.some((s) => run(s).join() !== run(42).join())).toBe(true);
   });
 });
+
+describe('a review: words already met, with no New word card', () => {
+  const review = (n: number, seed: number, onDone?: (id: string, clean: boolean) => void) => new Session(ids(n), seed, { skipMeet: true, onDone });
+
+  it('starts at once with a test of a word, and never shows a Meet card', () => {
+    for (const seed of seeds) {
+      const log = play(review(6, seed), randomFails(seed));
+      expect(log.some((e) => e.card.kind === 'meet')).toBe(false);
+      expect(log[0]!.card.kind).toBe('fill');
+    }
+  });
+
+  it('asks each word Fill with both of its sentences, then Write', () => {
+    const log = play(review(5, 3));
+    for (const id of ids(5)) {
+      const own = log.filter((e) => e.card.wordId === id && !e.card.review).map((e) => [e.card.kind, e.card.sentence]);
+      expect(own).toEqual([['fill', 0], ['fill', 1], ['write', 0]]);
+    }
+  });
+
+  it('keeps at most three words in progress, and takes the words in the order given', () => {
+    const finished: string[] = [];
+    const session = review(8, 2, (id) => finished.push(id));
+    const seen: string[] = [];
+    while (session.current) {
+      const id = session.current.wordId;
+      if (!seen.includes(id)) seen.push(id);
+      expect(seen.filter((s) => !finished.includes(s)).length).toBeLessThanOrEqual(MAX_ACTIVE);
+      session.answer(true);
+    }
+    expect(seen).toEqual(ids(8));
+  });
+
+  it('tells, for each word, when it is finished and whether it had a wrong answer on the way', () => {
+    const done: [string, boolean][] = [];
+    let failed = false;
+    const log = play(review(5, 7, (id, clean) => done.push([id, clean])), (card) => card.wordId === 'w2' && card.kind === 'fill' && card.step === 1 && !failed && (failed = true));
+    expect(done).toHaveLength(5);
+    expect(new Set(done.map(([id]) => id))).toEqual(new Set(ids(5)));
+    expect(Object.fromEntries(done)).toEqual({ w0: true, w1: true, w2: false, w3: true, w4: true });
+    expect(log.length).toBeGreaterThan(15);
+  });
+
+  it('tells it the same in a session that starts with Meet cards', () => {
+    const done: [string, boolean][] = [];
+    play(new Session(ids(4), 5, { onDone: (id, clean) => done.push([id, clean]) }));
+    expect(done.map(([, clean]) => clean)).toEqual([true, true, true, true]);
+  });
+
+  it('counts a word with a wrong answer as not clean even when the retry passes', () => {
+    const done: [string, boolean][] = [];
+    let first = true;
+    play(review(3, 1, (id, clean) => done.push([id, clean])), (card) => {
+      if (first && card.wordId === 'w0') return (first = false), true;
+      return false;
+    });
+    expect(done.find(([id]) => id === 'w0')![1]).toBe(false);
+  });
+});
