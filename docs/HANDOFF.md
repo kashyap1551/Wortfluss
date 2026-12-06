@@ -1,13 +1,13 @@
 # Handoff
 
-## State (2026-12-05, round W-15, branch `w-15-typing`, not merged)
+## State (2026-12-06, round W-16, branch `w-16-keep`, not merged)
 
-- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank, the live judge, the look, the README’s pictures and the approved case study. Pull request #11 (W-13 and W-14) was merged by the reviewer after all 6 checks passed (merge `bf9a088`).
+- **`main`**, from which Vercel builds the live site (<https://wortfluss-roan.vercel.app>), holds v2 with the whole A1 bank, the live judge, the look, the typing page of W-15 and the case study. Pull request #12 (W-15) was merged by the reviewer (merge `f095fe5`).
 - **The A1 bank is complete:** 12 chapters, 1692 words, 3384 sentences.
-- **This branch, the typing page:** punctuation is shown but not typed; the next sentence comes by itself; in the last 15% of the time single words follow, and the end lists sentences and words. The logic is `src/typing/match.ts` and `src/typing/run.ts` (no DOM). Fill and Write are unchanged.
-- **Waiting for the reviewer:** the DRAFT words (*Last seconds: single words.*, *Words you typed*, the typing line, PRD §1 and §3 item 4) and the choices in DECISIONS under W-15.
+- **This branch (W-16):** Listen buttons with the device’s own German voice; progress kept in this browser (`src/progress/`), with reviews, a daily goal and a streak; a chapter path (*From*); *Almost!* for one wrong letter; typing with *My words*. Details and choices: DECISIONS, W-16. The report: `docs/rounds/W-16-report.md`.
+- **Waiting for the reviewer:** every DRAFT in `docs/WORDING.md` (the new English), and the questions in the report.
 - **The owner's standing go:** the reviewer merges each Wortfluss round after reading every new sentence, once all checks are green. Claude Code does not merge.
-- **Loading:** the first page's script is 32 kB (13 kB compressed) and holds no sentence; the home page then fetches Kapitel 1 (118 kB, 23 kB compressed) for its sentence. Four font files, 79 kB in all. Starting a session or the typing fetches the other chapter files.
+- **Loading:** the first page's script is 43 kB (17 kB compressed) and holds no sentence; the home page then fetches Kapitel 1 (118 kB, 23 kB compressed) for its sentence. Four font files, 79 kB in all. The choice page and a review fetch a list of the chapters’ words (15 kB, 7 kB compressed); a session in one chapter fetches that chapter’s file, a Mixed session and the typing fetch all of them; a word one letter off fetches the list of the bank’s words (39 kB, 12 kB compressed).
 - **Judge text** unchanged: version 1, hash `a3f3cbffb8bd`. **Fresh sentences:** version 2, hash `664f74fdd951`; nothing of them is on the site.
 
 ## Next
@@ -18,6 +18,9 @@ Possible steps, for the reviewer to choose; nothing of them is to be built yet.
 2. A2: it needs its own glossary extraction first. The extractor does not support the A2 layout yet.
 
 ## Open points
+
+- **The Listen button and the reading aloud are untested on a real phone and in Safari**, where the list of voices and what `localService` says may differ. In the browser tests a stand-in speech is used. The home page of a learner with no local German voice shows no button at all.
+- **Progress is only in one browser on one device.** Another browser, a private window, or clearing the site’s data starts again. There is no export.
 
 - **Not checked in Safari or on a real phone.** The browser tests run Chromium, on a desktop screen and an emulated phone. Most at risk since W-15: the typing field is emptied the moment a line is finished, which may be while a phone keyboard is still composing the word. A composition faked in Chromium came out clean; a real keyboard (Gboard, iOS) may behave otherwise, for instance by putting the old word into the new line.
 - In the typing’s word phase the field is still named *Type the German sentence* (read aloud only): a change of words was not part of W-15.
